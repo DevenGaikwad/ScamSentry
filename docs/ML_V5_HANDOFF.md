@@ -1,5 +1,7 @@
 # ScamSentry V5 execution and release verification
 
+The [promotion verification follow-up](ML_V5_PROMOTION_CHECK.md) records the exact-bundle replay, the latest source review and the current release decision. The table below is the original V5 study receipt.
+
 | Item | Verified scope | Evidence |
 | --- | --- | --- |
 | Execution specification | Final backend-only prompt, SHA-256 aa94510f6df32c0d4689ea1e5d1275bc37e1a573507437f3debae8eec594374c | Sections 1.3, 5, 6 and 11 controlled the offline work and production decision |

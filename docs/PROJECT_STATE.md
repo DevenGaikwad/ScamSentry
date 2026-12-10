@@ -12,7 +12,7 @@ Distribution is complete within the research preview scope. Physical Android dev
 
 ## V5 offline research checkpoint · 10 December 2026
 
-The offline study completed 28 documented fits. On previously studied development cases, hybrid logistic regression scored 91.87% macro F1. The training-fold selection chose the hybrid SVM, which scored 90.42% macro F1 and missed 10 of 75 smishing-like messages on that development set. The shipped reference scored 90.00% with seven misses. The independent evaluation needs an eligible new held-out source. Browser and Android package promotion is held by their frozen, checksum-bound model manifests. The current Vercel alias and APK downloads were verified against their published bytes. [Research results](ML_V5_RESULTS.md) · [Handoff and verification](ML_V5_HANDOFF.md)
+The offline study completed 28 documented fits. On previously studied development cases, hybrid logistic regression scored 91.87% macro F1. The training-fold selection chose the hybrid SVM, which scored 90.42% macro F1 and missed 10 of 75 smishing-like messages on that development set. The shipped reference scored 90.00% with seven misses. The follow-up verified score parity and reproduced the paired comparison. Promotion requires an eligible new independent cohort and clearance for public weights. The Vercel site and Android preview still serve the checksum-bound C2 model. [Research results](ML_V5_RESULTS.md) · [Current promotion decision](ML_V5_PROMOTION_CHECK.md)
 
 ## Historical v3.1 continuation checkpoint
 
