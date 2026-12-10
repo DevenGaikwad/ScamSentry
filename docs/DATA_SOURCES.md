@@ -18,3 +18,7 @@ Sufficiency decision: this corpus supports a reproducible historical English sho
 Attribution: Mishra, Sandhya; Soni, Devpriya (2022), “SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION”, Mendeley Data, V1. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include identifier minimization, normalization, deduplication, template grouping, conflict quarantine and partitioning. No researcher, university, bank or publisher endorsement is implied. Published permissions do not eliminate every possible privacy or third-party-right concern.
 
 Aggregate length, script/quality heuristic, source URL presence and designated-group-size distributions are in `ml/artifacts/eda.json`. This post-hoc metadata audit did not fit models or tune final-test decisions.
+
+## V5 source review · 10 December 2026
+
+The offline study used the exact registered Mishra–Soni CSV. After the primary publisher download returned HTTP 403, the private recovered copy passed the registered SHA-256 and the frozen per-record checks. The reviewed additional sources supplied zero training rows and zero independent evaluation groups. The machine-readable record states dispositions by purpose, including derived-weight release. [Source review](../ml/manifests/reliability_v5_sources.json) · [V5 results](ML_V5_RESULTS.md)

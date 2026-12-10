@@ -21,3 +21,7 @@ See the gate report for what was actually verified. This card must not be used t
 The estimator and its historical reports remain unchanged. Application orchestration is now schema 2 / `ordinal_v2`, with local context v2 and lexical URL v2. The model's embedded ordinal-v1 thresholds remain .62/.18; the application explicitly adds quality, standalone-URL and unavailable-model precedence. These are separate versioned contracts.
 
 New exploratory word/character/hybrid comparisons are documented in [MODEL_COMPARISON.md](MODEL_COMPARISON.md). Their development improvements and synthetic-noise gains are not attached to this baseline's historical test score. The approved browser asset is byte-identical to the same baseline. Actual complete-domain fixtures compare Python, Kotlin and TypeScript; physical-phone and contemporary external evidence remain separate.
+
+## V5 offline comparison · 10 December 2026
+
+The live model card continues to apply to the original C2 artifact. The completed V5 study compared 28 fits from the same historical source using training-group cross-validation, distinct calibration groups and known development. The strongest observed development macro F1 was 91.87% with character/word logistic regression. The archived test metrics above describe the serving model. The web and Android manifests bind that serving classifier to the exact digest. [V5 results and deployment decision](ML_V5_RESULTS.md)

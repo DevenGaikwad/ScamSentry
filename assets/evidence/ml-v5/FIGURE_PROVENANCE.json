@@ -1,0 +1,175 @@
+{
+  "schema_version": 3,
+  "evidence_commit": "01765677ea3e7a95b8983498168604cfec83090c",
+  "model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+  "protocol_id": "ss-group-v1",
+  "default_mode": "saved public aggregates",
+  "figure_count": 14,
+  "csv_count": 9,
+  "v5_protocol_id": "ss-reliability-v5-dev-1",
+  "figures": {
+    "01_dataset_and_splits.png": "1a22b596fd617128814240d0e6334fb7eb854c9608eee8cd6f012007ac3ed59b",
+    "02_training_length.png": "d1fe1a34c02e034c6ee7d2dd0601ebd73ecc97fcdc8ed530e5ee0a0307830029",
+    "03_training_feature_correlation.png": "65cb39d8849e037f03aac3ce09c0e5d7817c792a3cd7914f4c3127b3dda60865",
+    "04_historical_confusion.png": "3fdd078a82180da5e5bcd30c703297954aa7063d37aee53df308f4646406aab5",
+    "05_historical_class_performance.png": "5fa69f2d6def652d856a49b40b35e052a1a064af5915cafd6b61528b2e59981f",
+    "06_development_ranking.png": "f73b6ec0cdb6c80f54958c2aa5561151bdc870e7d592b7a4b5946afba8312795",
+    "07_historical_calibration.png": "63ea7aa4ab69ee07912bd9c15ef5a9942d76397278ca9d675e8f78918101dbe3",
+    "08_historical_robustness.png": "6e2f95b6ecb4a6a877c29988216e28403b3ef5ea46e27b8e9902acbd473b4bc3",
+    "09_training_comparisons.png": "57c328e1a5aaaa4852a72fd2a3932222ab04f381ad0febda1ff4b36cf5f6f256",
+    "10_v4_candidate_screen.png": "6deab98f3ef68c3d61bb639f9042e08710f7e5f4dedfc470d6274420e53350c7",
+    "11_v5_selection_and_intervals.png": "61089535d76eadd1d7118a11ba6d30dc8d3fd3531de2a05d2b2b1976460184f5",
+    "12_v5_development_confusion.png": "a0a71067bd1276cc2d3484c5972fe7506a6e32108806a3b54ca667a7fe1019cb",
+    "13_v5_development_calibration.png": "9cb152f5a21bdd24e8cb30cc0d4cd0abe572cd7c786a7c0c1a1076953edf1854",
+    "14_v5_policy_counts.png": "555de7fa3b16ae1ee2a2648a9bc56dafc409cf1a0454e3dacfecf2785413527f"
+  },
+  "figure_partitions": {
+    "01_dataset_and_splits.png": {
+      "partition": "corpus audit and frozen splits",
+      "records": 5740,
+      "groups": 5411
+    },
+    "02_training_length.png": {
+      "partition": "train",
+      "records": 3444,
+      "groups": 3244
+    },
+    "03_training_feature_correlation.png": {
+      "partition": "train",
+      "records": 3444,
+      "groups": 3244
+    },
+    "04_historical_confusion.png": {
+      "partition": "historical test",
+      "records": 861,
+      "groups": 813
+    },
+    "05_historical_class_performance.png": {
+      "partition": "historical test",
+      "records": 861,
+      "groups": 813
+    },
+    "06_development_ranking.png": {
+      "partition": "development",
+      "records": 861,
+      "groups": 813
+    },
+    "07_historical_calibration.png": {
+      "partition": "historical test",
+      "records": 861,
+      "groups": 813
+    },
+    "08_historical_robustness.png": {
+      "partition": "historical test",
+      "records": 861,
+      "groups": 813
+    },
+    "09_training_comparisons.png": {
+      "partition": "development",
+      "records": 861,
+      "groups": 813
+    },
+    "10_v4_candidate_screen.png": {
+      "partition": "grouped cross-validation within train",
+      "records": 3444,
+      "groups": 3244
+    },
+    "11_v5_selection_and_intervals.png": {
+      "partition": "training cross-validation and known development",
+      "records": 861,
+      "groups": 813,
+      "training_records": 3444,
+      "training_groups": 3244,
+      "bootstrap_seed": 42,
+      "bootstrap_replicates": 4000
+    },
+    "12_v5_development_confusion.png": {
+      "partition": "known historical development",
+      "records": 861,
+      "groups": 813
+    },
+    "13_v5_development_calibration.png": {
+      "partition": "known historical development",
+      "records": 861,
+      "groups": 813
+    },
+    "14_v5_policy_counts.png": {
+      "partition": "known historical development",
+      "records": 861,
+      "groups": 813
+    }
+  },
+  "sources": {
+    "data": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/data_summary.json",
+      "sha256": "157ced55c5b2cfb3c675c79a38017c201609b5d05bfd935e796e59a9a1b06516"
+    },
+    "splits": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/split_summary.json",
+      "sha256": "774fe36dda99ec8f2b70478e1461f977fc18596aad0f30980d513b3879123395"
+    },
+    "run": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/runs/baseline_char_lr_001/run.json",
+      "sha256": "a296455b02011ae6bfaffb37ede7290cd9f64a51bd375c242f8eb5b370d54996"
+    },
+    "final": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/runs/baseline_char_lr_001/final_test.json",
+      "sha256": "4175c9d4b19f30d157009b0f4592aff30f4bfb571baf478ad886ebdc0d501118"
+    },
+    "comparison": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/runs/baseline_char_lr_001/comparison.json",
+      "sha256": "1517bf9c2344e8095d7fdfe3c47bb37de48429af612316dce5f8a7cb611286e4"
+    },
+    "learning": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/research_comparison.json",
+      "sha256": "9ab1fa93e1338f305b375dec1f6df94ed6bcf9ec39a815048691f758685cf37b"
+    },
+    "robustness": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/robustness.json",
+      "sha256": "3c1db16c9601a630457018e110cbb9cb28cd75bbbe45b67d1cc5daaed4b1fe78"
+    },
+    "cv": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/v4/robust_hybrid_20261118_01/cv.json",
+      "sha256": "3d2416116a64c4f8c3bcf82221b7018b3a0b9f489c6ddb412d75619f8d646231"
+    },
+    "cv_summary": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/v4/robust_hybrid_20261118_01/summary.json",
+      "sha256": "4ac19995e8be326ec614668de7a73dface5794db0a5ee806cf2221c4fe6e15f9"
+    },
+    "cv_plan": {
+      "ref": "01765677ea3e7a95b8983498168604cfec83090c",
+      "path": "ml/artifacts/v4/robust_hybrid_20261118_01/preregistration.json",
+      "sha256": "3ec9325be1869eba93a9ea74c106289f4750732f5e6b8d53dcdc74f4ec47d4fa"
+    },
+    "aggregates": {
+      "ref": "9414d86a7472425b99d9af5fb20398c55e64a693",
+      "path": "ml/notebooks/presentation_aggregates.json",
+      "sha256": "242b732427ed23423f377fb1ba644c2ccc15158b2457a78998cb9b9f08c0b8a2"
+    },
+    "reliability_v5": {
+      "ref": "fb2d0ee76236184f46729545e680ae79e031b719",
+      "path": "ml/artifacts/v5/reliability_20261209_01/summary.json",
+      "sha256": "208124106539c9fe650e11c98381dd9d3ed4b6dd1bdaadc9d7ff15c4122a2396"
+    },
+    "reliability_v5_diagnostics": {
+      "ref": "fb2d0ee76236184f46729545e680ae79e031b719",
+      "path": "ml/artifacts/v5/reliability_20261209_01/diagnostics.json",
+      "sha256": "2881a9e997f8d88eaaefee21777acaceb257d44aeaa1c0f309631a7d2c86c497"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  }
+}

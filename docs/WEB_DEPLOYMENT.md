@@ -59,3 +59,7 @@ For another connector deployment, use a reviewed passing CI production artifact,
 If Git integration is deliberately installed later, configure repository `DevenGaikwad/ScamSentry`, source root `web`, framework `Vite`, install `npm ci`, build `npm run build`, output `dist`, Node 24 and reviewed production branch `main`. These source-build settings differ from the current precompiled upload. Verify actual free-team entitlement, usage, deployed commit and privacy after that change. Do not infer an automatic pipeline from today's standalone deployment.
 
 Local source reproduction from `web/`: `npm ci`, `npm run build`, `npm run preview`. Public model assets are approved and attributed; no raw corpus is hosted. Account authorization links, passwords, keys and browser profiles are not deployment artifacts.
+
+## V5 research checkpoint
+
+The 10 December verification compared the current static output against all 27 public file digests, the published cache and security headers, plus the five recorded redirect and missing-path cases. The offline research candidates are outside this standalone deployment. The production alias still resolves to the original 0.4.0 deployment recorded above. [Verification and model hold](ML_V5_HANDOFF.md)

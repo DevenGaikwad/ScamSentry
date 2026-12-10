@@ -14,3 +14,7 @@ Use the exact APK and model identifiers in the release inventory. A rehearsal ha
 Fallback: use a local recording of this same release after recording has actually been made. No recording is bundled until it exists. If live OCR fails, show the editable manual workflow and record the failure; do not claim an unobserved success.
 
 Viva anchors: TF-IDF downweights common fragments; logistic regression produces logits; temperature changes probability sharpness without changing argmax; group isolation reduces repeated-template leakage; calibration does not transfer automatically to new populations; native inference must match the evaluated preprocessing; HTTPS is not authenticity; Room does not encrypt automatically; metadata-only history avoids collecting raw content; a checksum checks bytes but does not itself authenticate a replaced manifest.
+
+## Add the V5 evidence notebook
+
+After the existing local analysis demonstration, compare the frozen historical test with the V5 known-development table. Use the grouped fold chart for model selection, the paired interval to show uncertainty and the policy counts to show why a change in classifier precision need not change the application's warning rate. Demonstrate on the published, checksum-verified C2 model. [Notebook and figures](../ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [V5 results](ML_V5_RESULTS.md)

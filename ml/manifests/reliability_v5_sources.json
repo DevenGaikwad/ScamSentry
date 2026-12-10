@@ -1,0 +1,163 @@
+{
+  "review_date_ist": "2026-12-10",
+  "new_training_records": 0,
+  "new_independent_groups": 0,
+  "sources": [
+    {
+      "id": "mendeley-original",
+      "url": "https://doi.org/10.17632/f45bkkt8pr.1",
+      "licence_metadata": "CC BY 4.0",
+      "disposition": {
+        "private_research_rows": "eligible",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "aggregates_only"
+      },
+      "basis": "Verified exact historical CSV SHA-256 after the publisher download returned HTTP 403. DataCite confirms licence and version 1. The prior registered archive had one file. Acquisition date, geography, third-party rights and candidate-weight release require separate evidence.",
+      "csv_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e",
+      "prior_archive_sha256": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
+      "source_rows": 5971,
+      "retained_rows": 5740,
+      "labels": {
+        "ham": "ordinary",
+        "spam": "promotional-or-spam",
+        "smishing": "smishing-like"
+      },
+      "changes": "Identifier minimization, grouping, duplicate removal and label-conflict quarantine",
+      "attribution": "Sandhya Mishra and Devpriya Soni, 2022, SMS Phishing Dataset for Machine Learning and Pattern Recognition, doi:10.17632/f45bkkt8pr.1, CC BY 4.0."
+    },
+    {
+      "id": "uci-sms",
+      "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+      "licence_metadata": "CC BY 4.0 on UCI with a separate bundled notice",
+      "disposition": {
+        "private_research_rows": "hold",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Reviewed the official archive member list and readme. The prior project audit recorded 5,200 exact normalized overlaps among 5,574 parsed rows. Binary ham/spam labels lack scam-versus-promotion adjudication.",
+      "archive_review_sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    },
+    {
+      "id": "mendeley-generated",
+      "url": "https://doi.org/10.17632/vmg875v4xs.1",
+      "licence_metadata": "CC BY 4.0 on the DOI record",
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "The publisher describes generated data derived from Mishra\u2013Soni. This cannot support independent real-world validation."
+    },
+    {
+      "id": "bangla-candidate",
+      "url": "https://doi.org/10.17632/jfkfbw3gzh.2",
+      "licence_metadata": "CC BY-NC-SA 4.0 on the DOI record",
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Bangla requires a separate evaluated scope. Exact member rights, class mapping and derived-weight obligations need review."
+    },
+    {
+      "id": "roman-urdu",
+      "url": "https://doi.org/10.5281/zenodo.21810885",
+      "licence_metadata": "CC BY 4.0 on the DOI record",
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "The description lists template IDs and source types. Exact member provenance, human versus constructed examples and reviewer eligibility remain unresolved."
+    },
+    {
+      "id": "ncsu-gateway",
+      "url": "https://github.com/wspr-ncsu/sms-phishing",
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "hold",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Research on public SMS gateways does not establish exact file-level third-party message rights or a comparable independent three-class population."
+    },
+    {
+      "id": "report-archives",
+      "url": null,
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Public reports such as SmishTank have unresolved exact message reuse rights, heterogeneous report quality and no matched ordinary population."
+    },
+    {
+      "id": "url-feature-audit",
+      "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "exclude",
+        "training_for_public_weights": "exclude",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "The website-derived feature table has a different task, acquisition and runtime. The local app treats URL input as text."
+    },
+    {
+      "id": "advisories",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams",
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "exclude",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Advisory themes can inform a taxonomy. No individual case text entered model inputs."
+    },
+    {
+      "id": "fictional",
+      "url": null,
+      "licence_metadata": "Author-controlled fixtures",
+      "disposition": {
+        "private_research_rows": "functional_fixtures_only",
+        "training_for_public_weights": "exclude",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "fictional_fixtures_only"
+      },
+      "basis": "Authors supplied benign fictional text and reserved addresses for testing. These supply zero efficacy records."
+    },
+    {
+      "id": "consented",
+      "url": null,
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "hold",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "hold",
+        "public_derived_artifact_for_this_run": "hold"
+      },
+      "basis": "No authorized cohort or licensed handoff was available. Future intake needs reviewed consent, retention, role-specific rights and independent groups."
+    },
+    {
+      "id": "immunodefender",
+      "url": "https://github.com/ahlamcod/ImmunoDefender_Data",
+      "licence_metadata": null,
+      "disposition": {
+        "private_research_rows": "metadata_only",
+        "training_for_public_weights": "hold",
+        "independent_three_class_validation": "exclude",
+        "public_derived_artifact_for_this_run": "metadata_only"
+      },
+      "basis": "Public metadata names Mendeley SMS and public case reports as upstream materials. It provides no proof of source independence or downstream member rights."
+    }
+  ]
+}

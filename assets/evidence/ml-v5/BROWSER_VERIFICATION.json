@@ -1,0 +1,314 @@
+{
+  "chromium": "158.0.8127.0",
+  "scopes": [
+    {
+      "path": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "db38b2d7c15e87d84ab48243274256adc5dee03ad68bd7500ccec131e4acd221",
+      "production_sha256": "db38b2d7c15e87d84ab48243274256adc5dee03ad68bd7500ccec131e4acd221"
+    },
+    {
+      "path": "/evidence",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "8f30b1f1d782fd7b8bc18fb061313194a4a6d00b30e92d596255118df4dfa2b3",
+      "production_sha256": "8f30b1f1d782fd7b8bc18fb061313194a4a6d00b30e92d596255118df4dfa2b3"
+    },
+    {
+      "path": "/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "b2225eed1cfc8459a34ba14377dbbc944da9e48efd2201c952597cf8a9148832",
+      "production_sha256": "b2225eed1cfc8459a34ba14377dbbc944da9e48efd2201c952597cf8a9148832"
+    },
+    {
+      "path": "/android",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "108f6bb7b8aff4743f681f2592cbc6ba68f13bdbb84de9d785c1c6495d470d17",
+      "production_sha256": "108f6bb7b8aff4743f681f2592cbc6ba68f13bdbb84de9d785c1c6495d470d17"
+    },
+    {
+      "path": "/analyze",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "3ca0bf5f71226df763eb7ffb1db8614196fb9ac80ef2de507d8c2d9480e9e834",
+      "production_sha256": "3ca0bf5f71226df763eb7ffb1db8614196fb9ac80ef2de507d8c2d9480e9e834"
+    },
+    {
+      "path": "/learn/actual-host",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "1ed5bbe1075ad5ac0b776b3716adf50902311c94f0cb920d46a8de5d72b6f4a7",
+      "production_sha256": "1ed5bbe1075ad5ac0b776b3716adf50902311c94f0cb920d46a8de5d72b6f4a7"
+    },
+    {
+      "path": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "e7125deee695ff05d8b25335f5dfb3d03dedb8c8cf4fb0c5ea9d5a66e18127ca",
+      "production_sha256": "e7125deee695ff05d8b25335f5dfb3d03dedb8c8cf4fb0c5ea9d5a66e18127ca"
+    },
+    {
+      "path": "/evidence",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "76f323de32ead17e0cfdee3a449c9c300fd6a154bca9f39fa7453649af6f39a0",
+      "production_sha256": "76f323de32ead17e0cfdee3a449c9c300fd6a154bca9f39fa7453649af6f39a0"
+    },
+    {
+      "path": "/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "1e4399c7e295371dd25d5c5d18e112e70426e774b3004491c0181aa9b3402a9b",
+      "production_sha256": "1e4399c7e295371dd25d5c5d18e112e70426e774b3004491c0181aa9b3402a9b"
+    },
+    {
+      "path": "/android",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "076a6088ca4c1ba343deaf2b9b0396545ce9e2f63048fac3788b00835d9d1463",
+      "production_sha256": "076a6088ca4c1ba343deaf2b9b0396545ce9e2f63048fac3788b00835d9d1463"
+    },
+    {
+      "path": "/analyze",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "cce680a18422383e8a2d3de85a9500505cb8a2c595b2fdffce8320a822640439",
+      "production_sha256": "cce680a18422383e8a2d3de85a9500505cb8a2c595b2fdffce8320a822640439"
+    },
+    {
+      "path": "/learn/actual-host",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "48b84b26a2dada84b18b2a5be4c5a2617f97e9efe9ab887835cd098e01ce046a",
+      "production_sha256": "48b84b26a2dada84b18b2a5be4c5a2617f97e9efe9ab887835cd098e01ce046a"
+    },
+    {
+      "path": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "59f8fabd13439947696717505ebaaadbb2359d81e28c8ea5288f51421d5c1ebe",
+      "production_sha256": "59f8fabd13439947696717505ebaaadbb2359d81e28c8ea5288f51421d5c1ebe"
+    },
+    {
+      "path": "/evidence",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "153194f3e43b724232b993a606e6b81d27d133a29ef5f742b5339a4c5273035f",
+      "production_sha256": "153194f3e43b724232b993a606e6b81d27d133a29ef5f742b5339a4c5273035f"
+    },
+    {
+      "path": "/privacy",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "b7d7019344cbecd947a7d0531714848bb9dd687308e8174fcb6bb9615c8807bc",
+      "production_sha256": "b7d7019344cbecd947a7d0531714848bb9dd687308e8174fcb6bb9615c8807bc"
+    },
+    {
+      "path": "/android",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "f29ba24be8a0bfbc16c7c349305036b90c01fa2a10e33e20087a639c716763df",
+      "production_sha256": "f29ba24be8a0bfbc16c7c349305036b90c01fa2a10e33e20087a639c716763df"
+    },
+    {
+      "path": "/analyze",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "a1bd31239fa7bd35eeb71e2e2d312cadbaf33ad272f992ddfd7104ab0b347fe6",
+      "production_sha256": "a1bd31239fa7bd35eeb71e2e2d312cadbaf33ad272f992ddfd7104ab0b347fe6"
+    },
+    {
+      "path": "/learn/actual-host",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "088aad377917f52bdb0b91762071037979d61fcb19849d50a8371afc8fdd2684",
+      "production_sha256": "088aad377917f52bdb0b91762071037979d61fcb19849d50a8371afc8fdd2684"
+    },
+    {
+      "path": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "e5a2214fb09c838189434be473abb99c27cf7c5ff5ecb5575d5d8b6085a62435",
+      "production_sha256": "e5a2214fb09c838189434be473abb99c27cf7c5ff5ecb5575d5d8b6085a62435"
+    },
+    {
+      "path": "/evidence",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "3bdebb025be0aa79963b9364220f7d905a05c693c1ab33a8fb77e937fe158ad5",
+      "production_sha256": "3bdebb025be0aa79963b9364220f7d905a05c693c1ab33a8fb77e937fe158ad5"
+    },
+    {
+      "path": "/privacy",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "f8aca6c9996a23aad6e32d3a8ad8c524ea8323c5908d8358b4b7b293757ea2e2",
+      "production_sha256": "f8aca6c9996a23aad6e32d3a8ad8c524ea8323c5908d8358b4b7b293757ea2e2"
+    },
+    {
+      "path": "/android",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "ad9704aef4b696c04dae8afd3cdd4af862d0d4496de412f9d7de01bd5ad0698d",
+      "production_sha256": "ad9704aef4b696c04dae8afd3cdd4af862d0d4496de412f9d7de01bd5ad0698d"
+    },
+    {
+      "path": "/analyze",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "7b9d2e9a51ae7e1fa7c2e4f60b48af38f10be4533a6df228c84bb18ba396afcf",
+      "production_sha256": "7b9d2e9a51ae7e1fa7c2e4f60b48af38f10be4533a6df228c84bb18ba396afcf"
+    },
+    {
+      "path": "/learn/actual-host",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "copy_and_layout_match": true,
+      "exact_screenshot": true,
+      "local_sha256": "fbcea347c0c176fa8e0b1dfefb5de8a42f11f3d0dddbb3a5c5a6cfe73b6a5ee6",
+      "production_sha256": "fbcea347c0c176fa8e0b1dfefb5de8a42f11f3d0dddbb3a5c5a6cfe73b6a5ee6"
+    }
+  ],
+  "analysis": {
+    "online_then_offline_loaded_model": true,
+    "only_same_origin_gets": true,
+    "total_requests": 8,
+    "model_downloads": 1,
+    "single_cold_worker_measurement": {
+      "analysis_ms": 15.099999999976717,
+      "worker_total_ms": 10916.20000000007
+    }
+  },
+  "date_ist": "2026-12-10",
+  "baseline": "9414d86a7472425b99d9af5fb20398c55e64a693",
+  "scope": "Local baseline build versus live Vercel, reduced motion, matched viewports and themes",
+  "tls_verification": "Exact release HTTPS verification separately used the OS trust store. The rendering harness accepted the managed proxy certificate.",
+  "navigation_sampling": {
+    "unchanged_full_browser_suite": {
+      "passed": 65,
+      "total": 66
+    },
+    "repeat_firefox_test": "Failed in unchanged baseline on incoming-plane timing assertion"
+  }
+}

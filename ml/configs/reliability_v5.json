@@ -1,0 +1,28 @@
+{
+  "protocol": "ss-reliability-v5-dev-1",
+  "base_commit": "9414d86a7472425b99d9af5fb20398c55e64a693",
+  "csv_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e",
+  "split_sha256": "34781f082c5b76e75b8ada075a7dec1385e90f58d104444a4810e1491ead6cf9",
+  "champion_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+  "seed": 42,
+  "folds": 3,
+  "threads": 2,
+  "bootstrap_repetitions": 4000,
+  "sparse": [
+    {"name": "control", "family": "char", "loss": "logistic", "C": 2, "min_df": 2, "budget": 20000},
+    {"name": "wide", "family": "char", "loss": "logistic", "C": 4, "min_df": 1, "budget": 55000},
+    {"name": "margin", "family": "char", "loss": "svm", "C": 1, "min_df": 2, "budget": 30000},
+    {"name": "hybrid", "family": "hybrid", "weights": [1.0, 0.75], "loss": "logistic", "C": 4, "min_df": 2, "budget": 30000},
+    {"name": "hybrid_margin", "family": "hybrid", "weights": [1.0, 0.75], "loss": "svm", "C": 1, "min_df": 2, "budget": 30000}
+  ],
+  "cnn": {"seeds": [42, 73, 101], "max_epochs": 12, "epoch_tolerance": 0.002, "length": 384, "embedding": 24, "channels": 32, "kernels": [3, 5, 7], "batch_size": 64, "learning_rate": 0.003},
+  "distill": {"minimum_oof_gain": 0.01, "teacher_fraction": 0.35},
+  "external_requirements": {
+    "min_macro_gain": 0.02,
+    "min_smishing_recall": 0.90,
+    "min_smishing_recall_lower": 0.85,
+    "max_ordinary_high": 0.01,
+    "max_ordinary_high_upper": 0.02,
+    "max_ordinary_high_delta_upper": 0.005
+  }
+}

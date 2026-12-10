@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "engine": "isolated CPU IPython process",
+  "cells": [
+    "configure",
+    "verified-inputs",
+    "dataset-figures",
+    "feature-correlation",
+    "test-confusion",
+    "development-curves",
+    "calibration-robustness",
+    "cv-figures",
+    "v5-study-evidence",
+    "scratch-training",
+    "write-manifest"
+  ],
+  "date_ist": "2026-12-10",
+  "notebook_sha256": "9fe479f22c1e976758f5716b301debd89b1304e86760567a18a380edd5bee164",
+  "verification_routes": [
+    "isolated CPU IPython with local repository inputs",
+    "isolated CPU IPython with pinned GitHub raw inputs"
+  ],
+  "figures_checked": 14,
+  "csv_files_checked": 9,
+  "all_figures_and_csvs_byte_identical": true,
+  "csv_hashes": {
+    "historical_class_metrics.csv": "bb83ecaaf2caf0ba7c0c52fe8563ff7795c782fcdecf498684030655b097834e",
+    "historical_confusion_counts.csv": "6f9736063aa44bfd91b44164ec851f6d7ac0606c8ff5cff685d526fa84414805",
+    "historical_confusion_row_rates.csv": "23fbd85b05f0678f392b6c17eec4cfcf50ce1c02f78a441c73056213f018de41",
+    "split_support.csv": "601609e15875b8002e91214c3285ba410f4ead46c0577cf798565f20e9413b0f",
+    "training_pearson.csv": "c7e242f4a7eb3beb677e8179b8c48c8b864a1750636f36f4f92759d621ac3cd1",
+    "training_spearman.csv": "d3e163ae6e808507ec4b299d5fb345992bb2af4ff7a4157098ecb69a0575e815",
+    "v4_training_fold_summary.csv": "0c9011ee0af4018f030060589c0e2e32a2907a7a248725cdda2802d4b3e3f607",
+    "v5_class_counts.csv": "c45d4ebb4a4b9e733329ad0b9ba0fd1ea3e89e88fdd7d25da01b2286daa3a608",
+    "v5_development_metrics.csv": "ea0e754f7f179fb0ef7c479fbde525f0beb2cfc610b30c3059909efaa447d33c"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  },
+  "earlier_hosted_receipt": "../ml-notebook/EXECUTION_VERIFICATION.json"
+}
