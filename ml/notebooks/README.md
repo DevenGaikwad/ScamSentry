@@ -1,6 +1,6 @@
 # ScamSentry ML evidence notebook
 
-[Open in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook source](ScamSentry_ML_Evidence.ipynb) · [README figures](../../assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
+[Open in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook source](ScamSentry_ML_Evidence.ipynb) · [V5 figure gallery](../../README.md#v5-development-figures) · [Historical figure provenance](../../assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
 
 Use a CPU runtime and choose **Runtime → Run all**. The default run reads hash-checked, aggregate evidence from the checkout or public repository. It exports fourteen PNGs, nine CSVs and a SHA-256 figure manifest under **scamsentry_evidence/**. The manifest records each chart’s partition and sample counts, the source SHA-256 values, and the runtime versions. Local Jupyter can run the same notebook with NumPy, pandas, Matplotlib and IPython.
 
@@ -38,4 +38,4 @@ The builder verifies the split and processed-data digests, then cross-checks lab
 
 Set **RUN_TRAINING_DEMO** in the notebook when you want to run a separate C2 fit. Use a Python 3.12 CPU runtime with access to GitHub, PyPI and the registered dataset publisher. If the publisher download fails, set **TRAINING_CSV** to a runtime copy of the exact registered CSV. The SHA-256 check applies to either route. Training recreates the frozen split and uses an isolated pinned environment. The aggregate **optional_training_demo.json** records the run ID, checked hashes, development metrics, calibration scope and runtime versions. The temporary checkout and trained files are cleaned up when the cell completes.
 
-For a short faculty demo, show the split chart, historical confusion and training correlation, then point to the OCR-like substitution result and V4 screening decision. The original model's reported test metrics come from its frozen release record.
+For a short faculty demo, start with the V5 comparison table and matched confusion matrices. Use the split chart to explain which records went into training, calibration, development and the historical test. Then show the training correlation and the archived C2 confusion and OCR-like robustness figures with their original scopes. [Matched confusion figure](../../assets/evidence/ml-v5/12_v5_development_confusion.png)

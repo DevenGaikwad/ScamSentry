@@ -1,6 +1,6 @@
 # Editorial frontend validation
 
-[Current browser 0.4.0 verification](V4_ACCEPTANCE.md)
+[Current browser deployment and V5 evidence](WEB_DEPLOYMENT.md) · [Browser 0.4.0 and native acceptance baseline](V4_ACCEPTANCE.md)
 
 Verified continuation: 18 November 2026. The v3 application is complete; this handoff preserves its original passing build before the separately requested motion follow-up.
 

@@ -26,6 +26,15 @@ def comparison():
     if any(model["model"]["records"] != support["records"] for model in models):
         raise ValueError("V5 comparisons must use the same development support")
     a, b = [item["model"] for item in models]
+    class_order = ["ordinary", "promotional-or-spam", "smishing-like"]
+    matrices = []
+    for model in (a, b):
+        counts = model["confusion_matrix"]
+        if (model["class_order"] != class_order
+                or any(len(row) != len(class_order) for row in counts)
+                or [sum(row) for row in counts] != support["classes"]):
+            raise ValueError("V5 confusion matrices must use the same class order and row supports")
+        matrices.append(counts)
     smishing = [model["one_vs_rest"]["smishing-like"] for model in (a, b)]
     rows = [
         ["Macro F1", f"{a['macro_f1']:.2%}", f"{b['macro_f1']:.2%}"],
@@ -44,6 +53,7 @@ def comparison():
     paired = models[1]["paired_vs_shipped"]
     if paired["groups"] != support["groups"]:
         raise ValueError("Paired interval must use the same development groups")
+    lo, hi = paired["macro_f1_delta_95"]
     return {
         "protocol": summary["protocol"],
         "population": "known development",
@@ -52,8 +62,10 @@ def comparison():
         "serving_model": summary["live_model"],
         "columns": [BASELINE, CANDIDATE],
         "rows": rows,
+        "confusion_matrices": matrices,
         "gain_pp": points(b["macro_f1"] - a["macro_f1"]),
-        "interval_pp": [points(x) for x in paired["macro_f1_delta_95"]],
+        "interval_pp": [points(lo), points(hi)],
+        "interval_includes_zero": lo <= 0 <= hi,
         "bootstrap_draws": paired["valid"],
         "negative_automatic_warnings": warning_totals,
         "negative_support": sum(support["classes"][:2]),
@@ -65,6 +77,7 @@ def markdown(data):
     low, high = data["interval_pp"]
     old, new = data["negative_automatic_warnings"]
     rows = "\n".join("| " + " | ".join(row) + " |" for row in data["rows"])
+    interval_note = "The interval includes zero. " if data["interval_includes_zero"] else ""
     return (
         f"Both columns use the same **{data['records']} known development messages "
         f"across {data['groups']} groups**.\n\n"
@@ -73,7 +86,7 @@ def markdown(data):
         f"{rows}\n\n"
         f"Paired macro-F1 gain **{data['gain_pp']} percentage points** "
         f"(95% group-bootstrap interval **{low} to {high} percentage points**, "
-        f"{data['bootstrap_draws']:,} draws). The interval includes zero. "
+        f"{data['bootstrap_draws']:,} draws). {interval_note}"
         f"The live analyzer serves **{data['serving_model']}**. "
         "The hybrid is the research candidate.\n\n"
         f"Automatic higher warnings among {data['negative_support']} ordinary or promotional "

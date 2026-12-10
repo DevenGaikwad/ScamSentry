@@ -1,6 +1,8 @@
 # Verification matrix
 
-[Browser 0.4.0 and Android 0.3.0-preview acceptance results](V4_ACCEPTANCE.md)
+[Current browser verification and deployment](WEB_DEPLOYMENT.md) · [Browser 0.4.0 and Android 0.3.0-preview acceptance baseline](V4_ACCEPTANCE.md)
+
+GitHub runs the full validation workflow for a pull request and again on the resulting main-branch commit. Feature-branch pushes use the pull-request trigger once a PR is open. An explicit manual run is also available. Preview APK publishing is conditional on a separate release request. Check the commit and job conclusion before interpreting a cancelled or skipped historical check.
 
 ## Historical v2 verification
 

@@ -52,7 +52,7 @@ Android blocks in-place updates from the previous preview because the two releas
 
 </details>
 
-[Motion recording](https://github.com/DevenGaikwad/ScamSentry/releases/download/v0.3.0-preview/ScamSentry_Editorial_Motion.webm) · [Capture provenance](assets/evidence/v4/README_BROWSER_CAPTURES.json)
+[Motion recording](https://github.com/DevenGaikwad/ScamSentry/releases/download/v0.3.0-preview/ScamSentry_Editorial_Motion.webm) · [Home and analyzer capture provenance](assets/evidence/v4/README_BROWSER_CAPTURES.json) · [Evidence release notes](docs/WEB_DEPLOYMENT.md)
 
 ### Android 0.3.0-preview
 
@@ -95,7 +95,15 @@ Automatic higher warnings among 786 ordinary or promotional messages went from *
 
 [V5 results and aggregate provenance](docs/ML_V5_RESULTS.md) · [Promotion verification](docs/ML_V5_PROMOTION_CHECK.md)
 
+#### V5 development figures
+
+The left selection panel uses training-fold scores. The paired intervals and confusion matrices use the matched known development split of 861 messages in 813 groups. In each confusion matrix, rows are true classes and columns are predicted classes.
+
 ![Matched V5 model selection and paired development intervals](assets/evidence/ml-v5/11_v5_selection_and_intervals.png)
+
+![Two V5 development confusion matrices for C2 and hybrid logistic regression, showing counts and row percentages](assets/evidence/ml-v5/12_v5_development_confusion.png)
+
+[V5 precision–recall and calibration](assets/evidence/ml-v5/13_v5_development_calibration.png) · [V5 warning policy counts](assets/evidence/ml-v5/14_v5_policy_counts.png) · [Figure provenance](assets/evidence/ml-v5/FIGURE_PROVENANCE.json)
 
 ### Archived C2 held-out benchmark
 
@@ -117,6 +125,6 @@ The [v4 model comparison](docs/ML_V4_RESULTS.md) completed 12 grouped fold fits.
 
 - [Android setup and test commands](docs/SETUP_WINDOWS.md) · [Browser build and deployment](docs/WEB_DEPLOYMENT.md)
 - [Android privacy](docs/PRIVACY.md) · [Browser privacy](docs/WEB_PRIVACY.md) · [Dataset and attribution](docs/DATA_SOURCES.md)
-- [Physical-device checklist](docs/DEVICE_CHECKLIST.md) · [Release audit](docs/V4_ACCEPTANCE.md) · [Project checkpoint](docs/PROJECT_STATE.md) · [Release history](https://github.com/DevenGaikwad/ScamSentry/releases)
+- [Physical-device checklist](docs/DEVICE_CHECKLIST.md) · [Native release audit](docs/V4_ACCEPTANCE.md) · [Current project checkpoint](docs/PROJECT_STATE.md) · [Release history](https://github.com/DevenGaikwad/ScamSentry/releases)
 
 Deven Sachin Gaikwad · B.Tech Electronics and Communication Engineering (AI and ML) · DES Pune University.

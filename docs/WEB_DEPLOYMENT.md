@@ -1,6 +1,8 @@
 # Current browser deployment
 
-[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) is the public ScamSentry origin. The evidence update leads with the matched V5 hybrid result and C2 comparison. The browser and Android continue to use the approved C2 bundle. Check the public evidence route and the actual Vercel alias when verifying a rollout. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [V5 study and measurement scope](ML_V5_RESULTS.md)
+[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) is the public ScamSentry origin. The Evidence page presents the 91.87% V5 hybrid result, the matched C2 comparison and both development confusion matrices. The browser and Android use the approved C2 bundle. Verify the public page and actual Vercel alias for each rollout. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [V5 figures and measurement scope](../README.md#v5-development-figures)
+
+The first public V5 comparison went live in the 10 December release from PR #6. That release receipt binds the GitHub merge, checked public file inventory and Vercel production deployment. Use the project's newest production receipt and alias for the current deployment ID. [First V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Current project checkpoint](PROJECT_STATE.md)
 
 The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The pre-comparison deployment `dpl_2JiT261gaKJEote3xTvuHtxnkCDx` is the verified rollback baseline. Its earlier artifact and 27 public file checks are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
 
@@ -62,4 +64,4 @@ Local source reproduction from `web/`: `npm ci`, `npm run build`, `npm run previ
 
 ## V5 research checkpoint
 
-The 10 December verification compared the current static output against all 27 public file digests, the published cache and security headers, plus the five recorded redirect and missing-path cases. The offline research candidates are outside this standalone deployment. The production alias still resolves to the original 0.4.0 deployment recorded above. [Verification and model hold](ML_V5_HANDOFF.md)
+The offline V5 study and exact-bundle replay preceded the public Evidence release. That replay verified the then-active build, including all 27 public files, cache and security headers and five redirect or missing-path cases. The completed study and archived replay are available alongside the current Evidence release records above. [Study and archived replay](ML_V5_HANDOFF.md)
