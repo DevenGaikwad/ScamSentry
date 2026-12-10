@@ -41,6 +41,22 @@ test('public routes, native history, not-found and exact creator credit', async 
   await capture(page, 'not-found')
 })
 
+test('the latest evidence leads with the matched hybrid result and identifies the serving model', async ({ page }) => {
+  await page.goto('/evidence')
+  const lead = page.getByRole('region', { name: 'Hybrid logistic regression · macro F1' })
+  await expect(lead.locator('.benchmark-number')).toHaveText('91.87%')
+  await expect(lead).toContainText('90.00% macro F1')
+  await expect(lead).toContainText('861 known development messages across 813 groups')
+  await expect(lead).toContainText('C2 serves the live analyzer')
+  await expect(lead).toContainText('−0.38 to +4.47 percentage points')
+  const table = page.getByRole('table', { name: 'V5 model comparison on known development' })
+  await expect(table.getByRole('row', { name: /^Macro F1/ }).getByRole('cell')).toHaveText(['90.00%', '91.87%'])
+  await expect(table.getByRole('row', { name: /^Accuracy/ }).getByRole('cell')).toHaveText(['97.10%', '97.56%'])
+  await expect(table.getByRole('row', { name: /^Smishing-like false positives/ }).getByRole('cell')).toHaveText(['9', '7'])
+  await expect(page.getByText(/Archived C2 held-out test under/)).toContainText('Macro F1 90.38%')
+  await expect(page.getByRole('link', { name: 'Open the comparison in Colab' })).toHaveAttribute('href', /colab\.research\.google\.com.*ScamSentry_ML_Evidence\.ipynb/)
+})
+
 test('cancel, route-away and model retry never accept stale work', async ({ page }) => {
   let release: () => void = () => {}; let start: () => void = () => {}
   const gate = new Promise<void>(resolve => release = resolve), requested = new Promise<void>(resolve => start = resolve)

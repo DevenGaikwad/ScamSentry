@@ -66,7 +66,36 @@ The home and OCR captures show the release-like emulator build. The dark editor 
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb)
 
-[View the notebook on GitHub](ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Run and reproduction notes](ml/notebooks/README.md) · [Notebook verification](assets/evidence/ml-notebook/EXECUTION_VERIFICATION.json)
+[Live model evidence](https://scamsentry-inspect.vercel.app/evidence) · [View the notebook on GitHub](ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Run and reproduction notes](ml/notebooks/README.md)
+
+### Latest V5 head-to-head comparison
+
+<!-- v5-comparison:start -->
+
+Both columns use the same **861 known development messages across 813 groups**.
+
+| Metric | C2 baseline | Hybrid logistic regression |
+| --- | ---: | ---: |
+| Macro F1 | 90.00% | 91.87% |
+| Accuracy | 97.10% | 97.56% |
+| Smishing-like precision | 88.31% | 90.67% |
+| Smishing-like recall | 90.67% | 90.67% |
+| Smishing-like true positives | 68 | 68 |
+| Smishing-like false positives | 9 | 7 |
+| Smishing-like false negatives | 7 | 7 |
+| Smishing-like true negatives | 777 | 779 |
+
+Paired macro-F1 gain **+1.87 percentage points** (95% group-bootstrap interval **−0.38 to +4.47 percentage points**, 4,000 draws). The interval includes zero. The live analyzer serves **ss-char-lr-0.1.0**. The hybrid is the research candidate.
+
+Automatic higher warnings among 786 ordinary or promotional messages went from **4 to 5** under ordinal v2. The table's confusion counts describe model predictions.
+
+<!-- v5-comparison:end -->
+
+[V5 results and aggregate provenance](docs/ML_V5_RESULTS.md) · [Promotion verification](docs/ML_V5_PROMOTION_CHECK.md)
+
+![Matched V5 model selection and paired development intervals](assets/evidence/ml-v5/11_v5_selection_and_intervals.png)
+
+### Archived C2 held-out benchmark
 
 The shipping estimator is **ss-char-lr-0.1.0**, a character TF-IDF model with multinomial logistic regression and scalar-temperature calibration. The frozen historical test had 861 records across 813 groups. Macro F1 was **90.38%**, accuracy **96.98%**, and smishing-like recall **65 / 75**. These figures describe the historical evaluation.
 
@@ -81,12 +110,6 @@ The shipping estimator is **ss-char-lr-0.1.0**, a character TF-IDF model with mu
 [Robustness chart](assets/evidence/ml-notebook/08_historical_robustness.png) · [Figure provenance](assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
 
 The [v4 model comparison](docs/ML_V4_RESULTS.md) completed 12 grouped fold fits. Each configuration missed the predefined smishing recall floor. The shipping model remains the approved baseline. The research scope is English short messages. See the [model card](docs/MODEL_CARD.md) and [historical results](docs/EVALUATION_RESULTS.md) for severe noise sensitivity, evaluation limits, and class counts.
-
-### Offline V5 model study
-
-The 28-fit comparison covered calibrated logistic regression, linear SVM, a character CNN and distillation. On 861 known development messages, hybrid logistic regression scored **91.87% macro F1** versus **90.00%** for the shipping C2 model. The paired group-bootstrap interval was **−0.38 to +4.47 percentage points**. Both classifiers caught 68 of 75 smishing-like cases by argmax. The website and APK serve C2. The follow-up reproduced the V5 comparison and verified the model scores across all three research runtimes. Serving-model promotion requires independent validation and a cleared public bundle. [V5 results](docs/ML_V5_RESULTS.md) · [Promotion verification](docs/ML_V5_PROMOTION_CHECK.md)
-
-![Matched V5 model selection and paired development intervals](assets/evidence/ml-v5/11_v5_selection_and_intervals.png)
 
 ## Build and review
 
