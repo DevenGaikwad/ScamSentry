@@ -82,6 +82,6 @@ test('scope limits, standalone link and evidence navigation',async({page})=>{
  await page.goto('/analyze');await page.getByLabel('Your message').fill('a'.repeat(4001));await expect(page.getByRole('button',{name:'Analyze message',exact:true})).toBeDisabled()
  await page.getByLabel('Your message').fill('HTTP://Example.ORG:80/notes');await page.getByRole('button',{name:'Analyze message',exact:true}).click()
  await expect(page.getByRole('heading',{name:'Needs checking',exact:true})).toBeVisible();await expect(page.getByText('example.org',{exact:true})).toBeVisible()
- await page.goto('/evidence');await expect(page.getByRole('heading',{name:'Three-class macro-F1',exact:true})).toBeVisible()
+ await page.goto('/evidence');await expect(page.getByRole('heading',{name:'Hybrid logistic regression · macro F1',exact:true})).toBeVisible()
  await page.goto('/privacy');await expect(page.getByRole('heading',{name:'Memory, not a message database',exact:true})).toBeVisible()
 })

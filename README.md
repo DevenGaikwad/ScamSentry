@@ -44,9 +44,11 @@ Android blocks in-place updates from the previous preview because the two releas
 
 ![ScamSentry local-analysis screen showing the higher-risk result and its supporting observations](assets/evidence/v4/browser-analysis-result.png)
 
-**Model evidence and historical evaluation**
+**Latest V5 model comparison**
 
-![ScamSentry Evidence page showing the model card, historical metrics and evaluation limitations](assets/evidence/v4/browser-model-evidence.png)
+![ScamSentry Evidence page showing the 91.87% hybrid macro F1 headline and the C2 head-to-head comparison table](assets/evidence/ml-v5/browser-v5-evidence.jpg)
+
+[Open the live Evidence page](https://scamsentry-inspect.vercel.app/evidence)
 
 </details>
 
