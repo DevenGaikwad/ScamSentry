@@ -1,0 +1,214 @@
+{
+  "checked_date_ist": "2026-12-10",
+  "origin": "https://scamsentry-inspect.vercel.app",
+  "release_source": "01765677ea3e7a95b8983498168604cfec83090c",
+  "deployment": "dpl_2JiT261gaKJEote3xTvuHtxnkCDx",
+  "recovery_deployment": "dpl_DPMbrs8DMDG7nni1AKRZNSRsaQCV",
+  "model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+  "static_files": [
+    {
+      "path": "404.html",
+      "size": 1538,
+      "sha256": "92efeecf715cfb9de9b5aaece4fcb30401ba46dc082d3264797dabab5165314e",
+      "headers_match": true
+    },
+    {
+      "path": "analyze.html",
+      "size": 1598,
+      "sha256": "df1ff5cef4f60a1931e993b95cc0965e579a91e14c049167e4829804a86402c3",
+      "headers_match": true
+    },
+    {
+      "path": "android.html",
+      "size": 1650,
+      "sha256": "58768634dfcc2adfc395a37983697aa1b84aabd6382bcc266a458ec9e1c4561b",
+      "headers_match": true
+    },
+    {
+      "path": "assets/analysis.worker-RwoWKVhw.js",
+      "size": 12512,
+      "sha256": "0f1071fb13024ec2a45dd3397e6f62ffdf915fc1ffca9dd5227a54efed8f8304",
+      "headers_match": true
+    },
+    {
+      "path": "assets/index-DvVKTYzW.js",
+      "size": 297837,
+      "sha256": "1222def11c66ba5010a4f4f62b1dda50c6fedd47a94064134915e9ea2856419c",
+      "headers_match": true
+    },
+    {
+      "path": "assets/index-dzUUdtjT.css",
+      "size": 40432,
+      "sha256": "a17ac923912cebd350ad5be67b6a617ea53ab6055b7b85b92b62a8e0d13c0470",
+      "headers_match": true
+    },
+    {
+      "path": "evidence.html",
+      "size": 1680,
+      "sha256": "16706f755dfbb31037304265012fa0b69dd778a3449c36d958198bf2417600ef",
+      "headers_match": true
+    },
+    {
+      "path": "favicon.svg",
+      "size": 288,
+      "sha256": "f51dcf7e156c4f9d4197a31e13478e77907dabd2379c9981c82255944dd1f9cd",
+      "headers_match": true
+    },
+    {
+      "path": "fonts/archivo-OFL.txt",
+      "size": 4388,
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "headers_match": true
+    },
+    {
+      "path": "fonts/archivo-latin-variable.67c657ffeb2b.woff2",
+      "size": 89152,
+      "sha256": "67c657ffeb2b35e51eeebd9695bb3d56e386abc43ca840ea4205293c48e5511b",
+      "headers_match": true
+    },
+    {
+      "path": "fonts/geistmono-OFL.txt",
+      "size": 4384,
+      "sha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+      "headers_match": true
+    },
+    {
+      "path": "fonts/geistmono-latin-variable.0ec1b9a7c184.woff2",
+      "size": 34768,
+      "sha256": "0ec1b9a7c18409c5739ad65eaf769c31369b96eab4140f02b9925b0db839c754",
+      "headers_match": true
+    },
+    {
+      "path": "index.html",
+      "size": 1648,
+      "sha256": "4669dd9bdf3e49a575e75643c127245144da913aefc39225f51a8520b1d5103b",
+      "headers_match": true
+    },
+    {
+      "path": "learn/actual-host.html",
+      "size": 1566,
+      "sha256": "bff27bdc0bb5abe9d03146ed2ab80922d8b15e139951b253e965101b61d3801e",
+      "headers_match": true
+    },
+    {
+      "path": "learn/authentication-codes.html",
+      "size": 1612,
+      "sha256": "667d0e224390b149ac9eee64cc4dfb5d7ecdddaf338ccdb9b9d661e1dea286da",
+      "headers_match": true
+    },
+    {
+      "path": "learn/promotion-and-smishing.html",
+      "size": 1626,
+      "sha256": "0b443bc9af9f5c11be5d4910a4478f97d342f2d8e817822aa02cf18b603ed69d",
+      "headers_match": true
+    },
+    {
+      "path": "learn/sender-identity.html",
+      "size": 1648,
+      "sha256": "7635499be7c6781f83392df87f61f64f9064e30551724d9b56449ba6006b9af5",
+      "headers_match": true
+    },
+    {
+      "path": "learn/unexpected-payments.html",
+      "size": 1604,
+      "sha256": "f70c78eebd9c85442fad69940f04227c2e5e1e4f3e6c4e52456232c7ebfe0e39",
+      "headers_match": true
+    },
+    {
+      "path": "learn/useful-uncertainty.html",
+      "size": 1626,
+      "sha256": "9bb8012c8c8671a17838a0caac123f51f177bcabac0d6c42d49f9a13277515ed",
+      "headers_match": true
+    },
+    {
+      "path": "learn.html",
+      "size": 1658,
+      "sha256": "4e15b16608800c917f2979012e11c48fb5fd9adfb6b0c10b772c2568c89889ab",
+      "headers_match": true
+    },
+    {
+      "path": "model/model-14927b442dc9f33a.json",
+      "size": 2369544,
+      "sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+      "headers_match": true
+    },
+    {
+      "path": "preferences-init.js",
+      "size": 513,
+      "sha256": "d931797cc3b2d37ef953abb96a24963e849dd7ef0e47d9f8dcc426c4b0786787",
+      "headers_match": true
+    },
+    {
+      "path": "privacy.html",
+      "size": 1630,
+      "sha256": "7ff593ad923e174afc116cfd6318856a88e5ca027bd4f3304e1837d31f448771",
+      "headers_match": true
+    },
+    {
+      "path": "robots.txt",
+      "size": 82,
+      "sha256": "ed1844bff527efb26435638982435c5f7a8994292742b50a07186919c8815832",
+      "headers_match": true
+    },
+    {
+      "path": "signal-aperture.svg",
+      "size": 272,
+      "sha256": "0f08a8e3f797e0c8de1279435af2f981816e5ff80dc66ea91e7e807cb5e1ceea",
+      "headers_match": true
+    },
+    {
+      "path": "sitemap.xml",
+      "size": 1003,
+      "sha256": "3eb283bc844e357c923f9e9e3bf8cc92c2c281ed2370513b9cce90991f828f60",
+      "headers_match": true
+    },
+    {
+      "path": "social-preview.png",
+      "size": 32343,
+      "sha256": "1a0f0dccf4bbc208f99485a15fc56ce5239242c83669288014a74c6dcec4f113",
+      "headers_match": true
+    }
+  ],
+  "routes": {
+    "https://scamsentry-bay.vercel.app/": {
+      "status": 307,
+      "location": "https://scamsentry-inspect.vercel.app/"
+    },
+    "https://scamsentry-bay.vercel.app/learn/actual-host": {
+      "status": 307,
+      "location": "https://scamsentry-inspect.vercel.app/learn/actual-host"
+    },
+    "https://scamsentry-bay.vercel.app/privacy?source=verification&read=1": {
+      "status": 307,
+      "location": "https://scamsentry-inspect.vercel.app/privacy?source=verification&read=1"
+    },
+    "https://scamsentry-inspect.vercel.app/missing-v4-route": {
+      "status": 404,
+      "location": null
+    },
+    "https://scamsentry-inspect.vercel.app/assets/missing-v4-asset.js": {
+      "status": 404,
+      "location": null
+    }
+  },
+  "apks": [
+    {
+      "name": "ScamSentry_0.3.0-preview_arm64-v8a_TEST-SIGNED.apk",
+      "bytes": 15276765,
+      "sha256": "6f7eaa3ea338c665025851f17eb9419e8a767be1baa35ccdbcd0ca02ce8c79f9",
+      "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+    },
+    {
+      "name": "ScamSentry_0.3.0-preview_universal_TEST-SIGNED.apk",
+      "bytes": 45362671,
+      "sha256": "4e1381001612dceebdb7d5cbc92188fef6d6dc9ed1170c0f37671e64d916de30",
+      "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+    },
+    {
+      "name": "ScamSentry_0.3.0-preview_x86_64_TEST-SIGNED.apk",
+      "bytes": 15837908,
+      "sha256": "e4b75ba12e3d637bdeee7582407942ad4a35777f0baf4d5cf4339fc1e2922aad",
+      "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+    }
+  ]
+}

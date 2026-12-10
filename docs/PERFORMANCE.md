@@ -37,3 +37,7 @@ Original values and automation roundtrips are in [web_desktop-chromium_timings.j
 The arm64 download meets the provisional 20 MB goal. Sizes refer to signed APK downloads. The universal fallback contains arm64-v8a, armeabi-v7a, x86 and x86_64. [Artifact inventory](https://github.com/DevenGaikwad/ScamSentry/releases/download/v0.3.0-preview/ARTIFACT_INVENTORY.json)
 
 APK signature, ZIP alignment and packaged 64-bit ELF PT_LOAD alignment checks passed. Execution on a device with 16 KB pages remains open. [Release audit](V4_ACCEPTANCE.md)
+
+## Offline V5 comparison timings
+
+The experimental sparse and neural candidates were measured in a Python CPU harness across 861 known development messages. The shipping reference measured 0.364 ms median and 1.036 ms p95. The hybrid logistic candidate measured 0.558 ms median and 1.522 ms p95, including local feature extraction. The published browser worker and APK run the C2 bundle identified above. Physical-phone measurements require a separate run. [Benchmark scope and results](ML_V5_RESULTS.md)

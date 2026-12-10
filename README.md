@@ -82,6 +82,12 @@ The shipping estimator is **ss-char-lr-0.1.0**, a character TF-IDF model with mu
 
 The [v4 model comparison](docs/ML_V4_RESULTS.md) completed 12 grouped fold fits. Each configuration missed the predefined smishing recall floor. The shipping model remains the approved baseline. The research scope is English short messages. See the [model card](docs/MODEL_CARD.md) and [historical results](docs/EVALUATION_RESULTS.md) for severe noise sensitivity, evaluation limits, and class counts.
 
+### Offline V5 model study
+
+The 28-fit comparison covered calibrated logistic regression, linear SVM, a character CNN and distillation. On 861 known development messages, the highest hybrid logistic score was **91.87% macro F1**, compared with **90.00%** for the shipping model on the same messages. The paired group-bootstrap interval for the difference was **−0.38 to +4.47 percentage points**. Both models caught 68 of 75 smishing-like cases by model argmax. The published website and APK use the pinned C2 model above. [V5 protocol and results](docs/ML_V5_RESULTS.md)
+
+![Matched V5 model selection and paired development intervals](assets/evidence/ml-v5/11_v5_selection_and_intervals.png)
+
 ## Build and review
 
 - [Android setup and test commands](docs/SETUP_WINDOWS.md) · [Browser build and deployment](docs/WEB_DEPLOYMENT.md)

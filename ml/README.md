@@ -23,3 +23,18 @@ python -m pytest
 These are the executed command contracts. The archived `baseline_char_lr_001` is frozen; to run training again, use a new run ID in a copied config and an appropriate new protocol identity. Do not overwrite the archived test report. Export currently copies to the single app bundle destination, so review before replacing a release artifact. Existing source hashes must match; no toy data fallback exists.
 
 Report files contain aggregates and stable local identifiers, never raw message examples. The local reference joblib and neural checkpoint are trusted developer outputs only and are not distributed; the phone uses validated JSON. Core tests can run against the exported bundle without a dataset. The sklearn-reference comparison test skips when the ignored private joblib is absent; the checked-in Kotlin golden suite remains available.
+
+## Reproduce the offline V5 comparison
+
+Use Python 3.12 with the pinned repository ML requirements and a private copy of the exact registered CSV. The current experiment used PyTorch 2.8.0+cpu with two threads. It loads only the train, calibration and development roles of the fixed partition membership. The optional research dependency is used by the CPU experiment and is independent of both clients.
+
+~~~sh
+# Run from the repository root in an activated research virtual environment.
+python -m pip install -r ml/requirements-lock.txt
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+python scripts/fetch_source.py
+PYTHONPATH=ml/src python -m scamsentry_ml.research_v5 --run v5-reproduction
+PYTHONPATH=ml/src python -m scamsentry_ml.reliability_evidence --run-dir ml/artifacts/private/v5/v5-reproduction
+~~~
+
+If the primary publisher is unavailable, place a permitted byte-identical CSV at **ml/data/raw/Dataset_5971.csv**. The loader checks the registered digest and the identities of each admitted row. Run names are unique and the runner rejects an existing output folder. Numeric model files and raw inputs stay in ignored private paths. The research evaluator writes aggregates, calibration evidence and run provenance. [Protocol](../docs/ML_V5_PROTOCOL.md) · [Results](../docs/ML_V5_RESULTS.md)

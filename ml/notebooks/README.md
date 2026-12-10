@@ -2,9 +2,9 @@
 
 [Open in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook source](ScamSentry_ML_Evidence.ipynb) · [README figures](../../assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
 
-Use a CPU runtime and choose **Runtime → Run all**. The default run reads hash-checked, aggregate evidence from the checkout or public repository. It exports ten PNGs, seven CSVs and a SHA-256 figure manifest under **scamsentry_evidence/**. The manifest records each chart’s partition and sample counts, the source SHA-256 values, and the runtime versions. Local Jupyter can run the same notebook with NumPy, pandas, Matplotlib and IPython.
+Use a CPU runtime and choose **Runtime → Run all**. The default run reads hash-checked, aggregate evidence from the checkout or public repository. It exports fourteen PNGs, nine CSVs and a SHA-256 figure manifest under **scamsentry_evidence/**. The manifest records each chart’s partition and sample counts, the source SHA-256 values, and the runtime versions. Local Jupyter can run the same notebook with NumPy, pandas, Matplotlib and IPython.
 
-The published notebook passed both local input routes and a Google-hosted Colab CPU run. The execution record links the tested commit and records the generated files, the optional local C2 fit, and the source-archive checks. [Notebook verification](../../assets/evidence/ml-notebook/EXECUTION_VERIFICATION.json)
+The archived ten-plot revision passed both local input routes and a Google-hosted Colab CPU run. The execution record links the tested commit and records the generated files, the optional local C2 fit, and the source-archive checks. [Notebook verification](../../assets/evidence/ml-notebook/EXECUTION_VERIFICATION.json)
 
 | Notebook view | Exact scope |
 | --- | --- |
@@ -14,8 +14,11 @@ The published notebook passed both local input routes and a Google-hosted Colab 
 | ROC and precision–recall | Archived baseline on known development, 861 records and 75 smishing-like positives |
 | Learning and estimator comparison | Earlier known development evaluation and three single-seed training sizes |
 | V4 gate | Training-only grouped cross-validation with 12 fits and an 82% clean smishing recall floor |
+| V5 comparison | 28 fits, training-group selection, and matched known-development charts on 861 messages across 813 designated groups |
 
 The training correlation export includes both Pearson and Spearman values. The ranking figure shows a 101-point threshold grid and exact summary scores from the archived probabilities. Historical test AP and AUROC remain separate. The model card gives the interpretation and limits. [Model card](../../docs/MODEL_CARD.md) · [Historical results](../../docs/EVALUATION_RESULTS.md) · [V4 results](../../docs/ML_V4_RESULTS.md)
+
+The updated fourteen-plot notebook ran in separate local CPU IPython processes using repository and pinned GitHub inputs. Both produced matching outputs. [V5 execution and figure evidence](../../assets/evidence/ml-v5/EXECUTION_VERIFICATION.json)
 
 ## Rebuild the aggregate input
 

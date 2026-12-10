@@ -53,3 +53,33 @@ def test_probability_boundaries_and_zero_warning_precision():
     assert curve[0]["precision"] == pytest.approx(1 / 3)
     assert curve[-1]["precision"] == curve[-1]["recall"] == 1.
     assert fit_temperature(labels, np.eye(3)) > 0
+
+
+def test_public_research_receipt_binds_current_baseline_and_notebook():
+    from pathlib import Path
+    from scamsentry_ml.common import ROOT, digest, read_json
+
+    repo = ROOT.parent
+    study_dir = ROOT / "artifacts/v5/reliability_20261209_01"
+    summary_path = study_dir / "summary.json"
+    report = read_json(summary_path)
+    data = read_json(study_dir / "diagnostics.json")
+    assert data["summary_sha256"] == digest(summary_path)
+    config = read_json(ROOT / "configs/reliability_v5.json")
+    manifest = read_json(ROOT / "artifacts/bundle/manifest.json")
+    assert report["protocol"] == config["protocol"]
+    assert report["historical_test_scored"] is False
+    assert report["live_model"] == manifest["model_id"]
+    assert report["development"]["shipped"]["artifact_sha256"] == manifest["model_sha256"]
+    assert report["independent_evaluation"] == "unavailable"
+    published = repo / "assets/evidence/ml-v5"
+    notebook = ROOT / "notebooks/ScamSentry_ML_Evidence.ipynb"
+    execution = read_json(published / "EXECUTION_VERIFICATION.json")
+    figures = read_json(published / "FIGURE_PROVENANCE.json")
+    assert execution["notebook_sha256"] == digest(notebook)
+    assert execution["all_figures_and_csvs_byte_identical"] is True
+    for name, record in figures["sources"].items():
+        path = repo / Path(record["path"])
+        assert digest(path) == record["sha256"], name
+    for image in published.glob("*.png"):
+        assert digest(image) == figures["figures"][image.name]
