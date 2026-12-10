@@ -4,6 +4,30 @@ import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
 class ResearchBlockParityTest {
+    private fun fixtureBundle() =
+        JSONObject(File(System.getProperty("parity.dir"), "research_blocks_synthetic_v2.json").readText())
+            .getJSONArray("models").getJSONObject(0).getJSONObject("bundle")
+
+    @Test fun rejectsCoercedAndIncompleteResearchFields() {
+        val changes: List<(JSONObject) -> Unit> = listOf(
+            { it.put("schema_version", "2") },
+            { it.put("final_l2", "false") },
+            { it.put("model_id", "") },
+            { it.put("temperature", "1") },
+            { it.getJSONArray("intercept").put(0, "0.1") },
+            { it.getJSONObject("policy").put("confidence", "0.6") },
+            { it.getJSONArray("blocks").getJSONObject(0).put("weight", "1") },
+            { it.getJSONArray("blocks").getJSONObject(0).getJSONArray("vocabulary").put(0, "") },
+            { it.getJSONArray("coefficients").put(0, JSONArray(listOf(0.0))) },
+        )
+        for (change in changes) {
+            val bundle = fixtureBundle()
+            change(bundle)
+            assertThrows(RuntimeException::class.java) { ResearchBlockModel(bundle.toString()) }
+        }
+        assertThrows(RuntimeException::class.java) { ResearchBlockModel(fixtureBundle().toString() + " {}") }
+    }
+
     @Test fun realSyntheticFitWordAndHybridParity() {
         val models=JSONObject(File(System.getProperty("parity.dir"),"research_blocks_synthetic_v2.json").readText()).getJSONArray("models")
         for(i in 0 until models.length()) {

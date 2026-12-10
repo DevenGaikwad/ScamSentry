@@ -22,3 +22,5 @@ Aggregate length, script/quality heuristic, source URL presence and designated-g
 ## V5 source review · 10 December 2026
 
 The offline study used the exact registered Mishra–Soni CSV. After the primary publisher download returned HTTP 403, the private recovered copy passed the registered SHA-256 and the frozen per-record checks. The reviewed additional sources supplied zero training rows and zero independent evaluation groups. The machine-readable record states dispositions by purpose, including derived-weight release. [Source review](../ml/manifests/reliability_v5_sources.json) · [V5 results](ML_V5_RESULTS.md)
+
+The promotion follow-up reviewed metadata for five additional published collections. None qualified for the current independent three-class study, and the existing aggregate-only public scope still applies to V5. [Follow-up source decisions](ML_V5_PROMOTION_CHECK.md#source-review)

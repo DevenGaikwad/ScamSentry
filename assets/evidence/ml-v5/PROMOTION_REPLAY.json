@@ -1,0 +1,503 @@
+{
+  "scope": "known development and neutral functional fixtures, CPU host",
+  "preregistration": "ss-reliability-v5-dev-1",
+  "summary_sha256": "208124106539c9fe650e11c98381dd9d3ed4b6dd1bdaadc9d7ff15c4122a2396",
+  "base_git_revision": "22f880298674d6fee3d381ab2cbb36daaff6547e",
+  "records": 861,
+  "groups": 813,
+  "neutral_fixtures": 8,
+  "archived_test_scored": false,
+  "runtime_tolerance_max_absolute": 1e-08,
+  "platform": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "node": "v24.22.3"
+  },
+  "scorers": {
+    "shipped": {
+      "artifact_bytes": 2369544,
+      "artifact_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+      "policy_replayed_exactly": true,
+      "parity": {
+        "typescript_node": {
+          "maximum_absolute_error": {
+            "logits": 9.769962616701378e-15,
+            "probabilities": 2.1649348980190553e-15,
+            "norm": 1.4210854715202004e-13
+          },
+          "normalized_mismatches": 0,
+          "active_count_mismatches": 0,
+          "argmax_mismatches": 0
+        },
+        "kotlin_jvm": {
+          "maximum_absolute_error": {
+            "logits": 8.881784197001252e-15,
+            "probabilities": 1.5543122344752192e-15,
+            "norm": 1.4210854715202004e-13
+          },
+          "normalized_mismatches": 0,
+          "active_count_mismatches": 0,
+          "argmax_mismatches": 0
+        }
+      },
+      "host_timings": {
+        "python": {
+          "cold_load_parse_constructor_ms": 68.409253,
+          "first_safe_score_ms": 0.46113,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.362486,
+            "p95": 1.626824,
+            "p99": 3.0454289999999977
+          }
+        },
+        "typescript_node": {
+          "cold_load_parse_constructor_ms": 60.43743900000001,
+          "first_safe_score_ms": 17.63187099999999,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.16818299999999908,
+            "p95": 0.8030980000000341,
+            "p99": 1.7701211999999928
+          }
+        },
+        "kotlin_jvm": {
+          "cold_load_parse_constructor_ms": 712.236305,
+          "first_safe_score_ms": 71.127077,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.456752,
+            "p95": 2.872637,
+            "p99": 6.674394999999978
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.900010567109748,
+        "accuracy": 0.9709639953542393,
+        "confusion_matrix": [
+          [
+            720,
+            3,
+            2
+          ],
+          [
+            6,
+            48,
+            7
+          ],
+          [
+            1,
+            6,
+            68
+          ]
+        ]
+      }
+    },
+    "hybrid": {
+      "artifact_bytes": 4981570,
+      "artifact_sha256": "eded349c6129608ba5d14174a0e1600d91acdc1cae2aa300bf3f534799e298c0",
+      "policy_replayed_exactly": true,
+      "parity": {
+        "typescript_node": {
+          "maximum_absolute_error": {
+            "logits": 1.0658141036401503e-14,
+            "probabilities": 1.609823385706477e-15,
+            "norm": 1.5543122344752192e-15,
+            "block_norms": 2.2737367544323206e-13
+          },
+          "normalized_mismatches": 0,
+          "active_count_mismatches": 0,
+          "argmax_mismatches": 0
+        },
+        "kotlin_jvm": {
+          "maximum_absolute_error": {
+            "logits": 1.0658141036401503e-14,
+            "probabilities": 1.5543122344752192e-15,
+            "norm": 1.5543122344752192e-15,
+            "block_norms": 2.2737367544323206e-13
+          },
+          "normalized_mismatches": 0,
+          "active_count_mismatches": 0,
+          "argmax_mismatches": 0
+        }
+      },
+      "host_timings": {
+        "python": {
+          "cold_load_parse_constructor_ms": 143.366538,
+          "first_safe_score_ms": 0.50941,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.482399,
+            "p95": 1.779128,
+            "p99": 3.233287599999997
+          }
+        },
+        "typescript_node": {
+          "cold_load_parse_constructor_ms": 94.27062299999999,
+          "first_safe_score_ms": 9.734972999999997,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.2694330000000491,
+            "p95": 1.0025699999999915,
+            "p99": 2.246491199999968
+          }
+        },
+        "kotlin_jvm": {
+          "cold_load_parse_constructor_ms": 843.129931,
+          "first_safe_score_ms": 125.372882,
+          "record_count": 861,
+          "warm_ms": {
+            "p50": 0.613474,
+            "p95": 3.323247,
+            "p99": 9.049896399999987
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.91874632670228,
+        "accuracy": 0.975609756097561,
+        "confusion_matrix": [
+          [
+            721,
+            1,
+            3
+          ],
+          [
+            6,
+            51,
+            4
+          ],
+          [
+            1,
+            6,
+            68
+          ]
+        ]
+      }
+    }
+  },
+  "paired_vs_shipped": {
+    "groups": 813,
+    "seed": 42,
+    "requested": 4000,
+    "valid": 4000,
+    "macro_f1_delta_95": [
+      -0.0037618104355225637,
+      0.044678888390900236
+    ],
+    "smishing_recall_delta_95": [
+      -0.037741819918796264,
+      0.040000000000000036
+    ],
+    "both_correct": 834,
+    "both_wrong": 19,
+    "recovered": 6,
+    "newly_wrong": 2,
+    "smishing_recovered": 1,
+    "smishing_newly_wrong": 1
+  },
+  "schema_version": 1,
+  "verified_date_ist": "2026-12-10",
+  "promotion_decision": {
+    "state": "held",
+    "serving_model": "ss-char-lr-0.1.0",
+    "candidate_model": "ss-offline-v5-hybrid",
+    "qualified_independent_groups": 0,
+    "new_admitted_training_records": 0,
+    "additional_sources_metadata_screened": 5,
+    "independent_test": "unavailable",
+    "candidate_public_weights": "hold",
+    "approved_public_evidence": "aggregates_only"
+  },
+  "public_serving": {
+    "checked_date_ist": "2026-12-10",
+    "origin": "https://scamsentry-inspect.vercel.app",
+    "release_source": "01765677ea3e7a95b8983498168604cfec83090c",
+    "deployment": "dpl_2JiT261gaKJEote3xTvuHtxnkCDx",
+    "recovery_deployment": "dpl_DPMbrs8DMDG7nni1AKRZNSRsaQCV",
+    "model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+    "static_files": [
+      {
+        "path": "404.html",
+        "size": 1538,
+        "sha256": "92efeecf715cfb9de9b5aaece4fcb30401ba46dc082d3264797dabab5165314e",
+        "headers_match": true
+      },
+      {
+        "path": "analyze.html",
+        "size": 1598,
+        "sha256": "df1ff5cef4f60a1931e993b95cc0965e579a91e14c049167e4829804a86402c3",
+        "headers_match": true
+      },
+      {
+        "path": "android.html",
+        "size": 1650,
+        "sha256": "58768634dfcc2adfc395a37983697aa1b84aabd6382bcc266a458ec9e1c4561b",
+        "headers_match": true
+      },
+      {
+        "path": "assets/analysis.worker-RwoWKVhw.js",
+        "size": 12512,
+        "sha256": "0f1071fb13024ec2a45dd3397e6f62ffdf915fc1ffca9dd5227a54efed8f8304",
+        "headers_match": true
+      },
+      {
+        "path": "assets/index-DvVKTYzW.js",
+        "size": 297837,
+        "sha256": "1222def11c66ba5010a4f4f62b1dda50c6fedd47a94064134915e9ea2856419c",
+        "headers_match": true
+      },
+      {
+        "path": "assets/index-dzUUdtjT.css",
+        "size": 40432,
+        "sha256": "a17ac923912cebd350ad5be67b6a617ea53ab6055b7b85b92b62a8e0d13c0470",
+        "headers_match": true
+      },
+      {
+        "path": "evidence.html",
+        "size": 1680,
+        "sha256": "16706f755dfbb31037304265012fa0b69dd778a3449c36d958198bf2417600ef",
+        "headers_match": true
+      },
+      {
+        "path": "favicon.svg",
+        "size": 288,
+        "sha256": "f51dcf7e156c4f9d4197a31e13478e77907dabd2379c9981c82255944dd1f9cd",
+        "headers_match": true
+      },
+      {
+        "path": "fonts/archivo-OFL.txt",
+        "size": 4388,
+        "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+        "headers_match": true
+      },
+      {
+        "path": "fonts/archivo-latin-variable.67c657ffeb2b.woff2",
+        "size": 89152,
+        "sha256": "67c657ffeb2b35e51eeebd9695bb3d56e386abc43ca840ea4205293c48e5511b",
+        "headers_match": true
+      },
+      {
+        "path": "fonts/geistmono-OFL.txt",
+        "size": 4384,
+        "sha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17",
+        "headers_match": true
+      },
+      {
+        "path": "fonts/geistmono-latin-variable.0ec1b9a7c184.woff2",
+        "size": 34768,
+        "sha256": "0ec1b9a7c18409c5739ad65eaf769c31369b96eab4140f02b9925b0db839c754",
+        "headers_match": true
+      },
+      {
+        "path": "index.html",
+        "size": 1648,
+        "sha256": "4669dd9bdf3e49a575e75643c127245144da913aefc39225f51a8520b1d5103b",
+        "headers_match": true
+      },
+      {
+        "path": "learn/actual-host.html",
+        "size": 1566,
+        "sha256": "bff27bdc0bb5abe9d03146ed2ab80922d8b15e139951b253e965101b61d3801e",
+        "headers_match": true
+      },
+      {
+        "path": "learn/authentication-codes.html",
+        "size": 1612,
+        "sha256": "667d0e224390b149ac9eee64cc4dfb5d7ecdddaf338ccdb9b9d661e1dea286da",
+        "headers_match": true
+      },
+      {
+        "path": "learn/promotion-and-smishing.html",
+        "size": 1626,
+        "sha256": "0b443bc9af9f5c11be5d4910a4478f97d342f2d8e817822aa02cf18b603ed69d",
+        "headers_match": true
+      },
+      {
+        "path": "learn/sender-identity.html",
+        "size": 1648,
+        "sha256": "7635499be7c6781f83392df87f61f64f9064e30551724d9b56449ba6006b9af5",
+        "headers_match": true
+      },
+      {
+        "path": "learn/unexpected-payments.html",
+        "size": 1604,
+        "sha256": "f70c78eebd9c85442fad69940f04227c2e5e1e4f3e6c4e52456232c7ebfe0e39",
+        "headers_match": true
+      },
+      {
+        "path": "learn/useful-uncertainty.html",
+        "size": 1626,
+        "sha256": "9bb8012c8c8671a17838a0caac123f51f177bcabac0d6c42d49f9a13277515ed",
+        "headers_match": true
+      },
+      {
+        "path": "learn.html",
+        "size": 1658,
+        "sha256": "4e15b16608800c917f2979012e11c48fb5fd9adfb6b0c10b772c2568c89889ab",
+        "headers_match": true
+      },
+      {
+        "path": "model/model-14927b442dc9f33a.json",
+        "size": 2369544,
+        "sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+        "headers_match": true
+      },
+      {
+        "path": "preferences-init.js",
+        "size": 513,
+        "sha256": "d931797cc3b2d37ef953abb96a24963e849dd7ef0e47d9f8dcc426c4b0786787",
+        "headers_match": true
+      },
+      {
+        "path": "privacy.html",
+        "size": 1630,
+        "sha256": "7ff593ad923e174afc116cfd6318856a88e5ca027bd4f3304e1837d31f448771",
+        "headers_match": true
+      },
+      {
+        "path": "robots.txt",
+        "size": 82,
+        "sha256": "ed1844bff527efb26435638982435c5f7a8994292742b50a07186919c8815832",
+        "headers_match": true
+      },
+      {
+        "path": "signal-aperture.svg",
+        "size": 272,
+        "sha256": "0f08a8e3f797e0c8de1279435af2f981816e5ff80dc66ea91e7e807cb5e1ceea",
+        "headers_match": true
+      },
+      {
+        "path": "sitemap.xml",
+        "size": 1003,
+        "sha256": "3eb283bc844e357c923f9e9e3bf8cc92c2c281ed2370513b9cce90991f828f60",
+        "headers_match": true
+      },
+      {
+        "path": "social-preview.png",
+        "size": 32343,
+        "sha256": "1a0f0dccf4bbc208f99485a15fc56ce5239242c83669288014a74c6dcec4f113",
+        "headers_match": true
+      }
+    ],
+    "routes": {
+      "https://scamsentry-bay.vercel.app/": {
+        "status": 307,
+        "location": "https://scamsentry-inspect.vercel.app/"
+      },
+      "https://scamsentry-bay.vercel.app/learn/actual-host": {
+        "status": 307,
+        "location": "https://scamsentry-inspect.vercel.app/learn/actual-host"
+      },
+      "https://scamsentry-bay.vercel.app/privacy?source=verification&read=1": {
+        "status": 307,
+        "location": "https://scamsentry-inspect.vercel.app/privacy?source=verification&read=1"
+      },
+      "https://scamsentry-inspect.vercel.app/missing-v4-route": {
+        "status": 404,
+        "location": null
+      },
+      "https://scamsentry-inspect.vercel.app/assets/missing-v4-asset.js": {
+        "status": 404,
+        "location": null
+      }
+    },
+    "apks": [
+      {
+        "name": "ScamSentry_0.3.0-preview_arm64-v8a_TEST-SIGNED.apk",
+        "bytes": 15276765,
+        "sha256": "6f7eaa3ea338c665025851f17eb9419e8a767be1baa35ccdbcd0ca02ce8c79f9",
+        "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+      },
+      {
+        "name": "ScamSentry_0.3.0-preview_universal_TEST-SIGNED.apk",
+        "bytes": 45362671,
+        "sha256": "4e1381001612dceebdb7d5cbc92188fef6d6dc9ed1170c0f37671e64d916de30",
+        "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+      },
+      {
+        "name": "ScamSentry_0.3.0-preview_x86_64_TEST-SIGNED.apk",
+        "bytes": 15837908,
+        "sha256": "e4b75ba12e3d637bdeee7582407942ad4a35777f0baf4d5cf4339fc1e2922aad",
+        "embedded_model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+      }
+    ]
+  },
+  "interactive_browser": {
+    "origin": "https://scamsentry-inspect.vercel.app",
+    "route": "/analyze",
+    "neutral_fixture": "Class reminder",
+    "visible_outcome": "Lower observed risk",
+    "visible_model": "ss-char-lr-0.1.0",
+    "visible_policy": "ordinal_v2"
+  },
+  "local_browser_same_public_build": {
+    "origin": "local deterministic build of verified public bytes",
+    "context": "fresh Chromium viewport 1440 \u00d7 1050",
+    "chromium": "158.0.8127.0",
+    "actual_model": "ss-char-lr-0.1.0",
+    "model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+    "model_status": 200,
+    "bytes": 2369544,
+    "online_result": true,
+    "offline_result": true,
+    "request_count_before_offline": 8,
+    "same_origin_gets_only": true,
+    "synthetic_input_transmitted": false,
+    "application_exception_count": 0
+  },
+  "notebook": {
+    "git_blob_sha": "c5b27a02eafe9c82dcd4b496d15f8c599786766a",
+    "hosted_tested_ref": "b9fd3fe9dbc9cd31e7cd07b0bfe211b2c414653a",
+    "default_mode": "aggregate-only CPU",
+    "local_executed_code_cells": 11,
+    "outputs_matching_prior_local_run": {
+      "01_dataset_and_splits.png": "1a22b596fd617128814240d0e6334fb7eb854c9608eee8cd6f012007ac3ed59b",
+      "02_training_length.png": "d1fe1a34c02e034c6ee7d2dd0601ebd73ecc97fcdc8ed530e5ee0a0307830029",
+      "03_training_feature_correlation.png": "65cb39d8849e037f03aac3ce09c0e5d7817c792a3cd7914f4c3127b3dda60865",
+      "04_historical_confusion.png": "3fdd078a82180da5e5bcd30c703297954aa7063d37aee53df308f4646406aab5",
+      "05_historical_class_performance.png": "5fa69f2d6def652d856a49b40b35e052a1a064af5915cafd6b61528b2e59981f",
+      "06_development_ranking.png": "f73b6ec0cdb6c80f54958c2aa5561151bdc870e7d592b7a4b5946afba8312795",
+      "07_historical_calibration.png": "63ea7aa4ab69ee07912bd9c15ef5a9942d76397278ca9d675e8f78918101dbe3",
+      "08_historical_robustness.png": "6e2f95b6ecb4a6a877c29988216e28403b3ef5ea46e27b8e9902acbd473b4bc3",
+      "09_training_comparisons.png": "57c328e1a5aaaa4852a72fd2a3932222ab04f381ad0febda1ff4b36cf5f6f256",
+      "10_v4_candidate_screen.png": "6deab98f3ef68c3d61bb639f9042e08710f7e5f4dedfc470d6274420e53350c7",
+      "11_v5_selection_and_intervals.png": "61089535d76eadd1d7118a11ba6d30dc8d3fd3531de2a05d2b2b1976460184f5",
+      "12_v5_development_confusion.png": "a0a71067bd1276cc2d3484c5972fe7506a6e32108806a3b54ca667a7fe1019cb",
+      "13_v5_development_calibration.png": "9cb152f5a21bdd24e8cb30cc0d4cd0abe572cd7c786a7c0c1a1076953edf1854",
+      "14_v5_policy_counts.png": "555de7fa3b16ae1ee2a2648a9bc56dafc409cf1a0454e3dacfecf2785413527f",
+      "historical_class_metrics.csv": "bb83ecaaf2caf0ba7c0c52fe8563ff7795c782fcdecf498684030655b097834e",
+      "historical_confusion_counts.csv": "6f9736063aa44bfd91b44164ec851f6d7ac0606c8ff5cff685d526fa84414805",
+      "historical_confusion_row_rates.csv": "23fbd85b05f0678f392b6c17eec4cfcf50ce1c02f78a441c73056213f018de41",
+      "split_support.csv": "601609e15875b8002e91214c3285ba410f4ead46c0577cf798565f20e9413b0f",
+      "training_pearson.csv": "c7e242f4a7eb3beb677e8179b8c48c8b864a1750636f36f4f92759d621ac3cd1",
+      "training_spearman.csv": "d3e163ae6e808507ec4b299d5fb345992bb2af4ff7a4157098ecb69a0575e815",
+      "v4_training_fold_summary.csv": "0c9011ee0af4018f030060589c0e2e32a2907a7a248725cdda2802d4b3e3f607",
+      "v5_class_counts.csv": "c45d4ebb4a4b9e733329ad0b9ba0fd1ea3e89e88fdd7d25da01b2286daa3a608",
+      "v5_development_metrics.csv": "ea0e754f7f179fb0ef7c479fbde525f0beb2cfc610b30c3059909efaa447d33c"
+    },
+    "current_colab_url_http_status": 200,
+    "pinned_colab_url_http_status": 200
+  },
+  "tested_research_source_sha256": {
+    "web/src/core/research-blocks.ts": "3f3650b82c382f621f4ea5605a0bd55b6e63a4811e1b1dfce5dce0805b7fd787",
+    "web/tests/research.test.ts": "411555fd72a0e04daedb9007f8f5f139e131496a301930c4f817164a4338d417",
+    "android/core-analysis/src/main/kotlin/in/deven/scamsentry/core/ResearchBlockModel.kt": "ddf073ea7b98965132fd710652f260702ed3eaf09057887f4ef6e30eda6aa0bb",
+    "android/core-analysis/src/test/kotlin/in/deven/scamsentry/core/ResearchBlockParityTest.kt": "e1778e8a4b9578fb8648040e5e1859346034b7cc5b772857e6e0084878c77584"
+  },
+  "local_verification": {
+    "appendix_c_arithmetic": "pass",
+    "python_tests_passed": 81,
+    "web_unit_tests_passed": 89,
+    "kotlin_core_tests_passed": 10,
+    "native_contrast_pairs_passed": 44,
+    "browser_contrast_pairs_passed": 14,
+    "browser_dependency_audits": {
+      "full_total": 0,
+      "production_total": 0
+    },
+    "chromium_targeted_e2e_passed": 12
+  }
+}
