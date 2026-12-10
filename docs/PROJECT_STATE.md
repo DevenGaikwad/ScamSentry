@@ -1,12 +1,12 @@
 # Current continuation checkpoint
 
-ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/). Android 0.3.0-preview, versionCode 3, is published. The shipping model remains ss-char-lr-0.1.0 after the bounded v4 comparison.
+ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/). Its Evidence page presents the V5 matched comparison of C2 and hybrid logistic regression. Android 0.3.0-preview, versionCode 3, is published. The live analyzer uses the verified C2 bundle, `ss-char-lr-0.1.0`.
 
-- [Source integration](https://github.com/DevenGaikwad/ScamSentry/pull/3)
+- [Live model comparison](https://scamsentry-inspect.vercel.app/evidence) · [V5 development figures](../README.md#v5-development-figures)
+- [V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Deployment and verification](WEB_DEPLOYMENT.md)
 - [Native preview and checksums](https://github.com/DevenGaikwad/ScamSentry/releases/tag/v0.3.0-preview)
-- [Current verification and open device checks](V4_ACCEPTANCE.md)
-- [Deployment and artifact receipt](../assets/evidence/v4/RELEASE_RECEIPT.json)
-- [New experiment results](ML_V4_RESULTS.md)
+- [Native acceptance and open device checks](V4_ACCEPTANCE.md)
+- [V5 research comparison](ML_V5_RESULTS.md) · [Earlier V4 experiment](ML_V4_RESULTS.md)
 
 Distribution is complete within the research preview scope. Physical Android device work and independent prospective model evaluation are tracked as open. The legacy hostname redirects to the preferred origin, and repository pushes require the separate precompiled Vercel upload.
 

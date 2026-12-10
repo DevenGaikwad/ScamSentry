@@ -24,7 +24,9 @@ const summary = {
   unresolved: direct.map(({ name, url, range, severity }) => ({ name, url, range, severity })),
   disposition: findings.length ? 'KNOWN UNPATCHED DEVELOPMENT-TOOL ISSUE — retained, not a zero-vulnerability claim' : 'No reported advisories',
   exposure: 'Picomatch 4.0.7 is used by pinned Vite/Vitest/globbing tooling, not by the delivered browser or worker. Builds/tests use repository-owned patterns; message input is never a glob. Production serves precompiled static files and only React/React DOM are production npm dependencies.',
-  remediation: 'Upstream latest 4.0.7 has no published fixed version as checked 17 November 2026. Upgrade when a compatible official fix is available; no force downgrade, hidden advisory, registry failure or unreviewed patch is accepted.',
+  remediation: findings.length
+    ? 'Check the current upstream advisory and use a compatible official fix when available.'
+    : 'The current audit returned no remediation items.',
 }
 writeFileSync('unit-results/dependency-review.json', JSON.stringify(summary, null, 2) + '\n')
 console.log(JSON.stringify(summary, null, 2))

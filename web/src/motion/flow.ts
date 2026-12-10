@@ -12,8 +12,8 @@ export function flowGraph(kind:FlowKind):FlowGraph {
   if(kind==='evidence')return {
     nodes:[node('groups',4,128,128,['GROUPED','TRAINING']),node('calibration',198,128,132,['SEPARATE','CALIBRATION']),node('historical',400,128,132,['HISTORICAL','TEST']),node('read',590,128,126,['READ COUNTS','+ LIMITS'])],
     edges:[{id:'fit-calibrate',from:'groups',to:'calibration',points:[[132,152],[198,152]]},{id:'frozen-evaluate',from:'calibration',to:'historical',points:[[330,152],[400,152]]},{id:'report',from:'historical',to:'read',points:[[532,152],[590,152]]}],
-    label:'Conceptual research method: grouped training, separate calibration, a historical test, then counts and limitations.',
-    caption:'A conceptual view of the preserved research protocol. Animation is illustrative; no training, rescoring or live measurement is running.' }
+    label:'Archived C2 protocol: grouped training, separate calibration, a historical test, then counts and limitations.',
+    caption:'Archived C2 held-out protocol. The V5 comparison used the known development split. The animation illustrates the steps.' }
   return {
     nodes:[node('input',4,128,126,['YOUR INPUT']),node('inspect',290,128,140,['LOCAL','INSPECTION']),node('observations',582,34,134,['OBSERVATIONS']),node('estimate',582,128,134,['TEXT ESTIMATE']),node('limits',582,222,134,['SCOPE + LIMITS'])],
     edges:[{id:'input-inspection',from:'input',to:'inspect',points:[[130,152],[202,152],[250,152],[290,152]]},{id:'observation-branch',from:'inspect',to:'observations',points:[[430,152],[484,152],[536,58],[582,58]]},{id:'estimate-branch',from:'inspect',to:'estimate',points:[[430,152],[582,152]]},{id:'limits-branch',from:'inspect',to:'limits',points:[[430,152],[484,152],[536,246],[582,246]]}],

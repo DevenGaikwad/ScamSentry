@@ -46,8 +46,8 @@ Promotion/smishing confusion is a significant remaining error source: 9/75 smish
 
 Runtime in this report is the Linux Python CPU reference only: warm p50 0.38 ms, p95 1.32 ms. It cannot be reported as phone latency. Actual Android execution, cold loading, OCR, memory, physical-device performance, fresh offline behavior and usability have independent gates.
 
-![Frozen confusion matrix](../assets/evidence/confusion_matrix.png)
+![Frozen confusion matrix](../../../assets/evidence/confusion_matrix.png)
 
-![Controlled robustness](../assets/evidence/robustness.png)
+![Controlled robustness](../../../assets/evidence/robustness.png)
 
-![Calibration reliability](../assets/evidence/calibration.png)
+![Calibration reliability](../../../assets/evidence/calibration.png)

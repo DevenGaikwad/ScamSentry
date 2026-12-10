@@ -36,8 +36,26 @@ export function Article({ slug }: { slug: string }) {
   return <><PageIntro number="02" label={article.label} title={article.title} lead={article.lead} /><article className="article-layout"><div className="article-side"><Link href="/learn" className="underlined">All six guides</Link><p className="eyebrow">READ / CONSIDER / VERIFY</p></div><div className="prose"><h2>A practical second look.</h2><p>{article.body}</p><section className="fictional-example"><span className="eyebrow">ILLUSTRATION / FICTIONAL CONTENT</span><blockquote dir="auto">{article.example}</blockquote><p>{article.explanation}</p></section><h2>What you can do.</h2><ol className="practical-steps">{article.steps.map(step => <li key={step}>{step}</li>)}</ol><p className="muted">A tool result supports inspection. It does not prove authenticity or replace an independent check.</p><Link href="/analyze" className="primary link-button">Inspect a message <Arrow /></Link></div></article><Chapter number="02 / 06" to="/evidence" label="See how we measure." /></>
 }
 const pct = (value: number) => `${(value * 100).toFixed(2)}%`
+const classes = ['Ordinary', 'Promotion / spam', 'Smishing-like']
+
+function ConfusionMatrix({ caption, counts }: { caption: string; counts: number[][] }) {
+  const support = counts.map(row => row.reduce((sum, count) => sum + count, 0))
+  return <table className="matrix">
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">True ↓ / Predicted →</th>{classes.map(label => <th scope="col" key={label}>{label}</th>)}<th scope="col">Total</th></tr></thead>
+    <tbody>{counts.map((row, i) => <tr key={classes[i]}>
+      <th scope="row">{classes[i]}</th>
+      {row.map((value, j) => <td className={i === j ? 'diagonal' : ''} key={classes[j]}>{value}</td>)}
+      <td>{support[i]}</td>
+    </tr>)}</tbody>
+    <tfoot><tr><th scope="row">Total</th>
+      {classes.map((label, j) => <td key={label}>{counts.reduce((sum, row) => sum + row[j], 0)}</td>)}
+      <td>{support.reduce((sum, count) => sum + count, 0)}</td>
+    </tr></tfoot>
+  </table>
+}
+
 export function Evidence() {
-  const classes = ['Ordinary', 'Promotion / spam', 'Smishing-like']
   const [[, baselineMacro, hybridMacro], [, baselineAccuracy, hybridAccuracy]] = comparison.rows
   const [macroWhole, macroFraction] = hybridMacro.slice(0, -1).split('.')
   const matrix = benchmark.confusion_matrix
@@ -52,7 +70,7 @@ export function Evidence() {
         <span className="eyebrow">LATEST V5 RESEARCH RESULT</span>
         <h2 id="latest-evidence-title">Hybrid logistic regression · macro F1</h2>
         <p>C2 scored {baselineMacro} macro F1 on the same {comparison.records} known development messages across {comparison.groups} groups. Accuracy went from {baselineAccuracy} to {hybridAccuracy}.</p>
-        <p className="muted">Paired macro-F1 gain {comparison.gain_pp} percentage points. The 95% interval runs from {comparison.interval_pp[0]} to {comparison.interval_pp[1]} percentage points and includes zero. C2 serves the live analyzer.</p>
+        <p className="muted">Paired macro-F1 gain {comparison.gain_pp} percentage points. The 95% interval runs from {comparison.interval_pp[0]} to {comparison.interval_pp[1]} percentage points{comparison.interval_includes_zero && ' and includes zero'}. C2 serves the live analyzer.</p>
       </div>
     </section>
     <section className="editorial-section reveal" aria-labelledby="v5-comparison-title">
@@ -67,12 +85,21 @@ export function Evidence() {
           <thead><tr><th scope="col">Metric</th>{comparison.columns.map(name => <th scope="col" key={name}>{name}</th>)}</tr></thead>
           <tbody>{comparison.rows.map(([label, baseline, hybrid]) => <tr key={label}><th scope="row">{label}</th><td>{baseline}</td><td>{hybrid}</td></tr>)}</tbody>
         </table>
-        <p><External href="https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb">Open the comparison in Colab</External></p>
+        <details>
+          <summary>Matched development confusion matrices</summary>
+          {comparison.confusion_matrices.map((counts, index) => <ConfusionMatrix
+            key={comparison.columns[index]}
+            caption={`${comparison.columns[index]} · known development · ${comparison.records} messages`}
+            counts={counts}
+          />)}
+        </details>
+        <p><External href="https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb">Open the comparison in Colab</External>{' · '}
+          <External href={`${site.repository}#v5-development-figures`}>View the V5 study figures</External></p>
       </div>
     </section>
     <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">01 / APPROVED BASELINE</span><h2>Small model.<br />Clear contract.</h2></div><div className="prose"><p>Character TF–IDF and multinomial logistic regression, with scalar-temperature calibration. Python, Kotlin and this browser use the same approved JSON parameters.</p><dl className="metadata"><div><dt>Model</dt><dd>{manifest.model_id}</dd></div><div><dt>Protocol</dt><dd>{manifest.protocol_id}</dd></div><div><dt>Analysis policy</dt><dd>ordinal_v2</dd></div><div><dt>Format / bytes</dt><dd>{manifest.format} / {manifest.byte_size.toLocaleString('en-US')}</dd></div><div><dt>SHA-256</dt><dd className="digest">{manifest.model_sha256}</dd></div></dl><External href={`${site.repository}/blob/main/docs/MODEL_CARD.md`}>Read the model card</External></div></section>
     <SignalDiagram kind="evidence" />
-    <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">02 / CLASSIFICATION COUNTS</span><h2>Every class.<br />Every count.</h2><p>Rows are the true class. Columns are the predicted class. The diagonal counts correct classifications.</p></div><div className="table-area"><table className="matrix"><caption>Historical test confusion matrix — {benchmark.records} records</caption><thead><tr><th scope="col">True ↓ / Predicted →</th>{classes.map(c => <th scope="col" key={c}>{c}</th>)}<th scope="col">Total</th></tr></thead><tbody>{matrix.map((row, i) => <tr key={i}><th scope="row">{classes[i]}</th>{row.map((value, j) => <td className={i === j ? 'diagonal' : ''} key={j}>{value}</td>)}<td>{row.reduce((a, b) => a + b, 0)}</td></tr>)}</tbody><tfoot><tr><th scope="row">Total</th>{classes.map((_, j) => <td key={j}>{matrix.reduce((sum, row) => sum + row[j], 0)}</td>)}<td>{benchmark.records}</td></tr></tfoot></table><p className="muted">Archived C2 held-out test under {manifest.protocol_id}. Macro F1 {pct(benchmark.macro_f1)}, accuracy {pct(benchmark.accuracy)}. The 95% group-bootstrap macro-F1 interval spans {pct(benchmark.group_bootstrap_macro_f1_95ci[0])} to {pct(benchmark.group_bootstrap_macro_f1_95ci[1])}.</p></div></section>
+    <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">02 / HISTORICAL CLASSIFICATION COUNTS</span><h2>Every class.<br />Every count.</h2><p>Rows are the true class. Columns are the predicted class. The diagonal counts correct classifications.</p></div><div className="table-area"><ConfusionMatrix caption={`Historical test confusion matrix — ${benchmark.records} records`} counts={matrix} /><p className="muted">Archived C2 held-out test under {manifest.protocol_id}. Macro F1 {pct(benchmark.macro_f1)}, accuracy {pct(benchmark.accuracy)}. The 95% group-bootstrap macro-F1 interval spans {pct(benchmark.group_bootstrap_macro_f1_95ci[0])} to {pct(benchmark.group_bootstrap_macro_f1_95ci[1])}.</p></div></section>
     <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">03 / SUPPORTS & DENOMINATORS</span><h2>Read beneath<br />the average.</h2></div><div className="table-area"><table><caption>Class metrics from the preserved benchmark</caption><thead><tr><th scope="col">Class</th><th scope="col">Support</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead><tbody>{(['0', '1', '2'] as const).map((key, i) => <tr key={key}><th scope="row">{classes[i]}</th><td>{benchmark.class_report[key].support}</td><td>{pct(benchmark.class_report[key].precision)}</td><td>{pct(benchmark.class_report[key].recall)}</td><td>{pct(benchmark.class_report[key]['f1-score'])}</td></tr>)}</tbody></table><h3>Smishing-like, one versus rest.</h3><dl className="count-grid">{[['True positives', tp], ['False negatives', fn], ['False positives', fp], ['True negatives', tn]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p>Recall = {tp}/{tp + fn}; precision = {tp}/{tp + fp}; false positive rate = {fp}/{fp + tn}. Ordinary messages predicted smishing-like: {matrix[0][2]}/{benchmark.class_report['0'].support}. These denominators describe different questions.</p></div></section>
     <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">04 / UNCERTAINTY & CALIBRATION</span><h2>A range,<br />with a context.</h2></div><div className="prose"><p>The macro-F1 interval uses {benchmark.bootstrap.repetitions} {benchmark.bootstrap.method} bootstrap repetitions, seed {benchmark.bootstrap.seed}, resampling the {benchmark.bootstrap.unit}. Heuristic grouping can leave latent campaign overlap. A single-source historical interval does not establish future performance.</p><dl className="metadata"><div><dt>Log loss</dt><dd>{benchmark.log_loss.toFixed(5)}</dd></div><div><dt>Multiclass Brier, sum</dt><dd>{benchmark.brier_multiclass_sum.toFixed(5)}</dd></div><div><dt>ECE, 10 equal-width bins</dt><dd>{benchmark.ece_10_equal_width.toFixed(5)}</dd></div></dl><p>Calibration belongs to this benchmark distribution. It is not the probability that a message is authentic.</p><details><summary>Historical reliability bins</summary><div className="table-area"><table><caption>Observed accuracy and mean confidence by populated bin</caption><thead><tr><th scope="col">Lower edge</th><th scope="col">Records</th><th scope="col">Accuracy</th><th scope="col">Confidence</th></tr></thead><tbody>{benchmark.reliability.map(bin => <tr key={bin.lower}><th scope="row">{bin.lower.toFixed(1)}</th><td>{bin.n}</td><td>{pct(bin.accuracy)}</td><td>{pct(bin.confidence)}</td></tr>)}</tbody></table></div></details></div></section>
     <section className="editorial-section reveal"><div className="section-heading"><span className="eyebrow">05 / PRODUCT POLICY, SEPARATELY</span><h2>More than<br />a model score.</h2></div><div className="prose"><p>The browser combines independent observations, scope checks and estimates into four ordinal categories. These category counts are distinct from the model confusion matrix.</p><dl className="count-grid">{[['Higher risk', benchmark.policy_categories.higher], ['Needs checking', benchmark.policy_categories.checking], ['Lower observed risk', benchmark.policy_categories.lower], ['Unable to assess reliably', benchmark.policy_categories.unable]].map(([name, count]) => <div key={name}><dt>{name}</dt><dd>{count}</dd></div>)}</dl><p>Historical selective coverage: {accepted}/{benchmark.records} = {pct(benchmark.selective_coverage)}. The accepted subset contains Higher risk and Lower observed risk results. Errors in that subset: {acceptedErrors}/{accepted} = {pct(benchmark.accepted_error)}. Errors among the remaining checking/unable results: {abstainedErrors}/{abstained} = {pct(benchmark.abstained_error)}. These are historical subset measurements, not authenticity probabilities.</p><External href={`${site.repository}/blob/main/docs/METRIC_DEFINITIONS.md`}>Metric definitions and policy denominators</External></div></section>

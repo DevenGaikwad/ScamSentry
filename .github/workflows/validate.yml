@@ -1,6 +1,7 @@
 name: Verify ScamSentry preview
 on:
   push:
+    branches: [main]
     paths-ignore:
       - 'assets/evidence/**'
   pull_request:

@@ -1,6 +1,6 @@
 # Priorities after the research preview
 
-Browser 0.4.0 is live, and Android 0.3.0-preview provides three verified TEST-signed APKs. The release audit records exact source, public downloads, tests and outstanding device and model validation. [Live app](https://scamsentry-inspect.vercel.app/) · [Release audit](V4_ACCEPTANCE.md)
+Browser 0.4.0 is live, and Android 0.3.0-preview provides three verified TEST-signed APKs. The native acceptance record covers source, downloads, tests and open device checks. The V5 study and live Evidence page document the current research comparison. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [Browser deployment](WEB_DEPLOYMENT.md) · [Native acceptance](V4_ACCEPTANCE.md)
 
 | Priority | Entry requirement | Exit evidence |
 |---|---|---|
