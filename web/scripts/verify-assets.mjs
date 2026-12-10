@@ -1,5 +1,6 @@
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
+import { join, relative, sep } from 'node:path'
 import { gzipSync, brotliCompressSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 const checkpoint = JSON.parse(await readFile('../assets/evidence/v3/STARTING_CHECKPOINT.json', 'utf8'))
@@ -27,4 +28,17 @@ for (const file of files) {
 assert(sizes.filter(f => f.file.endsWith('.js') && !f.file.startsWith('analysis.worker')).reduce((n, f) => n + f.gzip, 0) < 250 * 1024)
 assert(sizes.filter(f => f.file.endsWith('.css')).reduce((n, f) => n + f.gzip, 0) < 50 * 1024)
 assert.equal((await stat('dist/model/model-14927b442dc9f33a.json')).size, 2369544)
-console.log(JSON.stringify({ immutable_boundaries: 'PASS', prompt_preserved: 'PASS', fonts_bytes: fonts.reduce((n, f) => n + f.bytes, 0), build: sizes }, null, 2))
+const outputFiles = (await readdir('dist', { recursive: true, withFileTypes: true }))
+  .filter(entry => entry.isFile())
+  .map(entry => relative('dist', join(entry.parentPath, entry.name)).split(sep).join('/'))
+  .sort()
+const outputDigest = createHash('sha256')
+for (const path of outputFiles) {
+  const data = await readFile(join('dist', path))
+  outputDigest.update(JSON.stringify([path, data.length, createHash('sha256').update(data).digest('hex')]) + '\n')
+}
+console.log(JSON.stringify({
+  immutable_boundaries: 'PASS', prompt_preserved: 'PASS',
+  fonts_bytes: fonts.reduce((sum, f) => sum + f.bytes, 0), build: sizes,
+  static_file_count: outputFiles.length, static_output_sha256: outputDigest.digest('hex'),
+}, null, 2))

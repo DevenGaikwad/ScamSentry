@@ -1,8 +1,8 @@
 # Current browser deployment
 
-[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) runs ScamSentry 0.4.0 from production deployment `dpl_2JiT261gaKJEote3xTvuHtxnkCDx`. It serves the exact passing browser artifact from [GitHub Actions](https://github.com/DevenGaikwad/ScamSentry/actions/runs/44296081682). Preview and production used the same 28 deployment inputs, including the static hosting configuration. The [receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) maps the tested build, signed Android release and production identities.
+[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) is the public ScamSentry origin. The evidence update leads with the matched V5 hybrid result and C2 comparison. The browser and Android continue to use the approved C2 bundle. Check the public evidence route and the actual Vercel alias when verifying a rollout. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [V5 study and measurement scope](ML_V5_RESULTS.md)
 
-The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The [public verification](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json) records all 27 public file hashes, security and cache headers, and real missing-page and missing-asset responses.
+The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The pre-comparison deployment `dpl_2JiT261gaKJEote3xTvuHtxnkCDx` is the verified rollback baseline. Its earlier artifact and 27 public file checks are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
 
 Use a passing precompiled browser artifact and the existing hosting configuration for future releases. Keep the prior healthy deployment as rollback and verify the live alias, worker, model, static files and paths after publishing.
 

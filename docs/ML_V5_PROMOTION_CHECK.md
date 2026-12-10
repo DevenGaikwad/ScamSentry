@@ -1,5 +1,7 @@
 # V5 promotion verification · 10 December 2026
 
+This record captures the pre-publication deployment verification. The subsequent public evidence update presents the same V5 study results and the C2 comparison. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [README comparison](../README.md#latest-v5-head-to-head-comparison)
+
 **ScamSentry production continues to serve ss-char-lr-0.1.0.** The review permits the existing V5 aggregate publication and private research replay. The hybrid's learned bundle needs a public distribution decision, and an independent three-class cohort has yet to qualify. The development metrics and runtime checks below support research and integration readiness within their measured scope. [V5 results](ML_V5_RESULTS.md) · [Registered source decisions](../ml/manifests/reliability_v5_sources.json)
 
 ## Exact model replay

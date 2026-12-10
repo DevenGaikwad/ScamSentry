@@ -63,7 +63,7 @@ export function routeInfo(path: string) {
     '/': ['A second look before you act.', 'Inspect messages and links locally. Clear observations, an English research model and your independent judgment.'],
     '/analyze': ['Analyze a message', 'Inspect a message or link in your browser. Your draft stays in memory and no link is opened.'],
     '/learn': ['Build your second-look instinct', 'Six practical guides to sender identity, private codes, payments, links, uncertainty and promotional messages.'],
-    '/evidence': ['Know the model. Know its limits.', 'Historical benchmark, class supports, confusion matrix, uncertainty and provenance for the approved ScamSentry model.'],
+    '/evidence': ['Know the model. Know its limits.', 'See the matched C2 and hybrid logistic regression comparison, uncertainty and the archived C2 benchmark.'],
     '/privacy': ['Your input stays here.', 'Understand local browser processing, public asset downloads, preferences and reviewed redacted exports.'],
     '/android': ['A second look, on Android.', 'Download the existing test-signed Android research preview with local screenshot text recognition and review.'],
   }

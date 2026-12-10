@@ -57,6 +57,8 @@ def test_probability_boundaries_and_zero_warning_precision():
 
 def test_public_research_receipt_binds_current_baseline_and_notebook():
     from pathlib import Path
+    import subprocess
+    import sys
     from scamsentry_ml.common import ROOT, digest, read_json
 
     repo = ROOT.parent
@@ -75,9 +77,15 @@ def test_public_research_receipt_binds_current_baseline_and_notebook():
     published = repo / "assets/evidence/ml-v5"
     notebook = ROOT / "notebooks/ScamSentry_ML_Evidence.ipynb"
     execution = read_json(published / "EXECUTION_VERIFICATION.json")
+    comparison_execution = read_json(published / "COMPARISON_NOTEBOOK_VERIFICATION.json")
     figures = read_json(published / "FIGURE_PROVENANCE.json")
-    assert execution["notebook_sha256"] == digest(notebook)
+    assert execution["notebook_sha256"] == comparison_execution["archived_notebook_sha256"]
+    assert comparison_execution["current_notebook_sha256"] == digest(notebook)
+    assert comparison_execution["summary_sha256"] == digest(summary_path)
+    assert comparison_execution["figures_checked"] == 14
+    assert comparison_execution["csv_files_checked"] == 9
     assert execution["all_figures_and_csvs_byte_identical"] is True
+    subprocess.run([sys.executable, str(repo / "scripts/sync_v5_public_evidence.py"), "--check"], check=True)
     for name, record in figures["sources"].items():
         path = repo / Path(record["path"])
         assert digest(path) == record["sha256"], name

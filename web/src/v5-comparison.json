@@ -1,0 +1,65 @@
+{
+  "protocol": "ss-reliability-v5-dev-1",
+  "population": "known development",
+  "records": 861,
+  "groups": 813,
+  "serving_model": "ss-char-lr-0.1.0",
+  "columns": [
+    "C2 baseline",
+    "Hybrid logistic regression"
+  ],
+  "rows": [
+    [
+      "Macro F1",
+      "90.00%",
+      "91.87%"
+    ],
+    [
+      "Accuracy",
+      "97.10%",
+      "97.56%"
+    ],
+    [
+      "Smishing-like precision",
+      "88.31%",
+      "90.67%"
+    ],
+    [
+      "Smishing-like recall",
+      "90.67%",
+      "90.67%"
+    ],
+    [
+      "Smishing-like true positives",
+      "68",
+      "68"
+    ],
+    [
+      "Smishing-like false positives",
+      "9",
+      "7"
+    ],
+    [
+      "Smishing-like false negatives",
+      "7",
+      "7"
+    ],
+    [
+      "Smishing-like true negatives",
+      "777",
+      "779"
+    ]
+  ],
+  "gain_pp": "+1.87",
+  "interval_pp": [
+    "−0.38",
+    "+4.47"
+  ],
+  "bootstrap_draws": 4000,
+  "negative_automatic_warnings": [
+    4,
+    5
+  ],
+  "negative_support": 786,
+  "summary_sha256": "208124106539c9fe650e11c98381dd9d3ed4b6dd1bdaadc9d7ff15c4122a2396"
+}
