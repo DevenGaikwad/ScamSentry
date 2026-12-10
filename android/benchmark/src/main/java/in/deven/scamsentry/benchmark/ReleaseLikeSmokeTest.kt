@@ -8,7 +8,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.UiScrollable
 import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
@@ -29,6 +28,13 @@ class ReleaseLikeSmokeTest {
         return (additional?.let { File(it) } ?: File(context.getExternalFilesDir(null),"screenshots")).apply { mkdirs() }
     }
     private fun device()=UiDevice.getInstance(instrumentation)
+    private fun messageEditor() = By.clazz("android.widget.EditText").pkg(target)
+    private fun setMessage(device: UiDevice, message: String) {
+        val editor = device.findObject(UiSelector().className("android.widget.EditText").packageName(target))
+        assertTrue("The review editor must accept the message", editor.setText(message))
+        assertTrue("The review editor must show the edited message",
+            device.wait(Until.hasObject(messageEditor().text(message)), 5000))
+    }
     private fun capture(name:String) { assertTrue(device().takeScreenshot(File(output(),name))) }
     private fun checkedJourney(name:String,body:()->Unit) {
         try { body() }
@@ -58,10 +64,9 @@ class ReleaseLikeSmokeTest {
         val device=startClean()
         assertTrue(device.wait(Until.hasObject(By.text("A second look. Before you act.")), 10000))
         capture("minified_analyze_home.png")
-        val editor=requireNotNull(device.wait(Until.findObject(By.clazz("android.widget.EditText").pkg(target)),15000))
+        assertTrue(device.wait(Until.hasObject(messageEditor()), 15000))
         val message="Fictional account team: send your OTP immediately to confirm access."
-        editor.text=message
-        assertTrue(editor.wait(Until.textEquals(message),5000))
+        setMessage(device, message)
         analyzeCredential(device)
         capture("minified_credential_result.png")
     }
@@ -87,25 +92,22 @@ class ReleaseLikeSmokeTest {
             }
             thumbnail.click()
             val deadline=SystemClock.uptimeMillis()+30000
-            var recognized:UiObject2?=null
-            while(SystemClock.uptimeMillis()<deadline && recognized==null) {
-                val editor=device.findObject(By.clazz("android.widget.EditText").pkg(target))
-                if(editor!=null && editor.text.orEmpty().contains("OTP",ignoreCase=true)) {
-                    recognized=editor
-                } else {
-                    val scroll=UiScrollable(UiSelector().scrollable(true).packageName(target))
-                    if(scroll.exists()) {
-                        scroll.scrollToBeginning(4)
-                        scroll.scrollTextIntoView("Your message")
-                    }
-                    SystemClock.sleep(100)
+            // Match the OCR text during lookup so the accessibility node is not retained during recomposition.
+            val recognizedText = messageEditor().text(
+                Pattern.compile(".*OTP.*", Pattern.CASE_INSENSITIVE or Pattern.DOTALL))
+            while (SystemClock.uptimeMillis() < deadline && !device.hasObject(recognizedText)) {
+                val scroll=UiScrollable(UiSelector().scrollable(true).packageName(target))
+                if(scroll.exists()) {
+                    scroll.scrollToBeginning(4)
+                    scroll.scrollTextIntoView("Your message")
                 }
+                SystemClock.sleep(100)
             }
-            val editor=requireNotNull(recognized) { "Bundled OCR did not populate the review editor with the fixture's OTP text" }
+            assertTrue("Bundled OCR must populate the review editor with the fixture's OTP text",
+                device.hasObject(recognizedText))
             capture("minified_ocr_review.png")
             val corrected="Fictional user-corrected message: send your OTP immediately."
-            editor.text=corrected
-            assertTrue("The OCR review must accept a user correction",editor.wait(Until.textEquals(corrected),5000))
+            setMessage(device, corrected)
             analyzeCredential(device)
             capture("minified_ocr_result.png")
         } finally { resolver.delete(uri,null,null) }
