@@ -1,0 +1,20 @@
+{
+  "protocol": "ss-reliability-v6-group-representatives-01",
+  "v5_registry": "configs/reliability_v5.json",
+  "reference_study": "artifacts/v5/reliability_20261209_01/summary.json",
+  "seed": 42,
+  "folds": 3,
+  "threads": 2,
+  "maximum_fits": 56,
+  "wall_seconds": 960,
+  "bootstrap_repetitions": 4000,
+  "learning_fractions": [0.5, 0.75],
+  "minimum_slice_per_class": 20,
+  "reference_recipes": ["control", "hybrid", "hybrid_margin"],
+  "challengers": [
+    {"name": "hybrid_compact", "family": "hybrid", "loss": "logistic", "weights": [1.0, 0.5], "C": 3, "min_df": 2, "budget": 12000},
+    {"name": "hybrid_word_weighted", "family": "hybrid", "loss": "logistic", "weights": [0.8, 1.15], "C": 4, "min_df": 2, "budget": 24000},
+    {"name": "nb_ratio_char", "family": "char", "loss": "nb_ratio", "C": 2, "min_df": 2, "budget": 20000},
+    {"name": "nb_ratio_hybrid", "family": "hybrid", "loss": "nb_ratio", "weights": [1.0, 0.75], "C": 4, "min_df": 2, "budget": 26000}
+  ]
+}

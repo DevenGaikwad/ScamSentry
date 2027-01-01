@@ -1,0 +1,434 @@
+[
+  {
+    "name": "base/control/fold-0",
+    "recipe": "control",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.407755963999989
+  },
+  {
+    "name": "base/control/fold-1",
+    "recipe": "control",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.7837182250000296
+  },
+  {
+    "name": "base/control/fold-2",
+    "recipe": "control",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.234220811999876
+  },
+  {
+    "name": "base/hybrid/fold-0",
+    "recipe": "hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.5374461989999872
+  },
+  {
+    "name": "base/hybrid/fold-1",
+    "recipe": "hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.8349251170000116
+  },
+  {
+    "name": "base/hybrid/fold-2",
+    "recipe": "hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.8953561610001088
+  },
+  {
+    "name": "base/hybrid_margin/fold-0",
+    "recipe": "hybrid_margin",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.846457483999984
+  },
+  {
+    "name": "base/hybrid_margin/fold-1",
+    "recipe": "hybrid_margin",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3066800419999254
+  },
+  {
+    "name": "base/hybrid_margin/fold-2",
+    "recipe": "hybrid_margin",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3928909189999104
+  },
+  {
+    "name": "base/hybrid_compact/fold-0",
+    "recipe": "hybrid_compact",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.4189237260000027
+  },
+  {
+    "name": "base/hybrid_compact/fold-1",
+    "recipe": "hybrid_compact",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.8037625109998316
+  },
+  {
+    "name": "base/hybrid_compact/fold-2",
+    "recipe": "hybrid_compact",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.3942016860000876
+  },
+  {
+    "name": "base/hybrid_word_weighted/fold-0",
+    "recipe": "hybrid_word_weighted",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.372277985999972
+  },
+  {
+    "name": "base/hybrid_word_weighted/fold-1",
+    "recipe": "hybrid_word_weighted",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.1599143820001245
+  },
+  {
+    "name": "base/hybrid_word_weighted/fold-2",
+    "recipe": "hybrid_word_weighted",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.7876929640001435
+  },
+  {
+    "name": "base/nb_ratio_char/fold-0",
+    "recipe": "nb_ratio_char",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.8370469540000158
+  },
+  {
+    "name": "base/nb_ratio_char/fold-1",
+    "recipe": "nb_ratio_char",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.5221082560001378
+  },
+  {
+    "name": "base/nb_ratio_char/fold-2",
+    "recipe": "nb_ratio_char",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.5979918919999818
+  },
+  {
+    "name": "base/nb_ratio_hybrid/fold-0",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.022047584999882
+  },
+  {
+    "name": "base/nb_ratio_hybrid/fold-1",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.4365695369999685
+  },
+  {
+    "name": "base/nb_ratio_hybrid/fold-2",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2296,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.816967427999998
+  },
+  {
+    "name": "medoids/control/fold-0",
+    "recipe": "control",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.35731100299995
+  },
+  {
+    "name": "medoids/control/fold-1",
+    "recipe": "control",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.7672310529999322
+  },
+  {
+    "name": "medoids/control/fold-2",
+    "recipe": "control",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.6744629400000122
+  },
+  {
+    "name": "medoids/hybrid/fold-0",
+    "recipe": "hybrid",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.0906202640001084
+  },
+  {
+    "name": "medoids/hybrid/fold-1",
+    "recipe": "hybrid",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.0701460029999907
+  },
+  {
+    "name": "medoids/hybrid/fold-2",
+    "recipe": "hybrid",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.3222724959998686
+  },
+  {
+    "name": "medoids/hybrid_margin/fold-0",
+    "recipe": "hybrid_margin",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.4358987479999996
+  },
+  {
+    "name": "medoids/hybrid_margin/fold-1",
+    "recipe": "hybrid_margin",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.6567904009998529
+  },
+  {
+    "name": "medoids/hybrid_margin/fold-2",
+    "recipe": "hybrid_margin",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.083730675999959
+  },
+  {
+    "name": "medoids/hybrid_compact/fold-0",
+    "recipe": "hybrid_compact",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.5504939170000398
+  },
+  {
+    "name": "medoids/hybrid_compact/fold-1",
+    "recipe": "hybrid_compact",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.4654832220001026
+  },
+  {
+    "name": "medoids/hybrid_compact/fold-2",
+    "recipe": "hybrid_compact",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.48125320500003
+  },
+  {
+    "name": "medoids/hybrid_word_weighted/fold-0",
+    "recipe": "hybrid_word_weighted",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.5238213139998606
+  },
+  {
+    "name": "medoids/hybrid_word_weighted/fold-1",
+    "recipe": "hybrid_word_weighted",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3072128679998514
+  },
+  {
+    "name": "medoids/hybrid_word_weighted/fold-2",
+    "recipe": "hybrid_word_weighted",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3693079500001204
+  },
+  {
+    "name": "medoids/nb_ratio_char/fold-0",
+    "recipe": "nb_ratio_char",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.6160226930001045
+  },
+  {
+    "name": "medoids/nb_ratio_char/fold-1",
+    "recipe": "nb_ratio_char",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3778036280000379
+  },
+  {
+    "name": "medoids/nb_ratio_char/fold-2",
+    "recipe": "nb_ratio_char",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.6175222980000399
+  },
+  {
+    "name": "medoids/nb_ratio_hybrid/fold-0",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.873533431999931
+  },
+  {
+    "name": "medoids/nb_ratio_hybrid/fold-1",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2163,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.9918811789998472
+  },
+  {
+    "name": "medoids/nb_ratio_hybrid/fold-2",
+    "recipe": "nb_ratio_hybrid",
+    "records": 2162,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.2769104330000118
+  },
+  {
+    "name": "learning-0.5/fold-0",
+    "recipe": "hybrid_word_weighted",
+    "records": 1081,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.5818384020001304
+  },
+  {
+    "name": "learning-0.5/fold-1",
+    "recipe": "hybrid_word_weighted",
+    "records": 1082,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 0.7756174009998631
+  },
+  {
+    "name": "learning-0.5/fold-2",
+    "recipe": "hybrid_word_weighted",
+    "records": 1082,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.6937968629999887
+  },
+  {
+    "name": "learning-0.75/fold-0",
+    "recipe": "hybrid_word_weighted",
+    "records": 1623,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.0201152829999955
+  },
+  {
+    "name": "learning-0.75/fold-1",
+    "recipe": "hybrid_word_weighted",
+    "records": 1622,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.3148475360001157
+  },
+  {
+    "name": "learning-0.75/fold-2",
+    "recipe": "hybrid_word_weighted",
+    "records": 1621,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 0.8686063760001161
+  },
+  {
+    "name": "refit/A",
+    "recipe": "control",
+    "records": 3444,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.39287927700002
+  },
+  {
+    "name": "refit/B",
+    "recipe": "control",
+    "records": 3244,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.273737310999877
+  },
+  {
+    "name": "refit/C",
+    "recipe": "hybrid_word_weighted",
+    "records": 3444,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 3.7341535470000053
+  },
+  {
+    "name": "refit/D",
+    "recipe": "hybrid_word_weighted",
+    "records": 3244,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 1.833217004999824
+  },
+  {
+    "name": "refit/V5_hybrid_refit",
+    "recipe": "hybrid",
+    "records": 3444,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.2805799359998673
+  },
+  {
+    "name": "refit/V5_margin_refit",
+    "recipe": "hybrid_margin",
+    "records": 3444,
+    "status": "passed",
+    "warnings": [],
+    "seconds": 2.343491985000128
+  }
+]

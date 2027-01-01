@@ -1,0 +1,92 @@
+{
+  "scope": "Design scenarios only. Independent group analogues, not a power claim or a registered sample requirement.",
+  "assumptions": [
+    "One observation per independent group in the binomial examples.",
+    "True external gains, rates, prevalence and within-group dependence may differ.",
+    "Macro F1 approximation transfers a historical paired standard error and class mix, with an assumed true gain of three points.",
+    "A future joint design must simulate the paired three-class end points, the observed enrollment mix and cluster structure before unblinding."
+  ],
+  "macro_f1_group_scenario": {
+    "assumed_true_gain": 0.03,
+    "point_floor": 0.02,
+    "target_power": 0.8,
+    "historical_width_based_se": 0.01279685524718256,
+    "rough_independent_groups": 1162
+  },
+  "class_precision_scenarios": [
+    {
+      "label": "ordinary",
+      "assumed_recall": 0.98,
+      "target_half_width": 0.05,
+      "independent_groups_normal_approximation": 31
+    },
+    {
+      "label": "promotional-or-spam",
+      "assumed_recall": 0.85,
+      "target_half_width": 0.05,
+      "independent_groups_normal_approximation": 196
+    },
+    {
+      "label": "smishing-like",
+      "assumed_recall": 0.95,
+      "target_half_width": 0.05,
+      "independent_groups_normal_approximation": 73
+    }
+  ],
+  "smishing_recall_gate": [
+    {
+      "independent_groups": 102,
+      "assumed_recall": 0.93,
+      "pass_probability": 0.8232656304670807
+    },
+    {
+      "independent_groups": 59,
+      "assumed_recall": 0.95,
+      "pass_probability": 0.8281329264418923
+    },
+    {
+      "independent_groups": 40,
+      "assumed_recall": 0.97,
+      "pass_probability": 0.8821711334898773
+    }
+  ],
+  "ordinary_warning_gate": [
+    {
+      "independent_groups": 236,
+      "assumed_group_warning_rate": 0.002,
+      "pass_probability": 0.9183210454228489
+    },
+    {
+      "independent_groups": 313,
+      "assumed_group_warning_rate": 0.004,
+      "pass_probability": 0.8683563920872626
+    },
+    {
+      "independent_groups": 456,
+      "assumed_group_warning_rate": 0.006,
+      "pass_probability": 0.85808130021801
+    }
+  ],
+  "ordinary_paired_noninferiority": [
+    {
+      "discordance_probability": 0.004,
+      "assumed_rate_difference": 0,
+      "independent_groups_normal_approximation": 990
+    },
+    {
+      "discordance_probability": 0.006,
+      "assumed_rate_difference": 0,
+      "independent_groups_normal_approximation": 1484
+    },
+    {
+      "discordance_probability": 0.01,
+      "assumed_rate_difference": 0,
+      "independent_groups_normal_approximation": 2474
+    }
+  ],
+  "fixed_event_examples": {
+    "0": 149,
+    "1": 236,
+    "2": 313
+  }
+}

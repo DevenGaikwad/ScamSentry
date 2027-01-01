@@ -1,0 +1,225 @@
+{
+  "review_date_ist": "2027-01-01",
+  "search_tracks": [
+    "Data registries including UCI, Mendeley, Zenodo and Hugging Face",
+    "Academic primary sources including ACL Anthology, IEEE, ScienceDirect and arXiv",
+    "Public GitHub source code, dataset README and revision metadata",
+    "Independent English SMS acquisition compared with multilingual and report-only leads",
+    "Sparse classifiers, compact local encoders and training-label review"
+  ],
+  "query_families": [
+    "English real SMS independent three-class ordinary promotional smishing data 2025 2026",
+    "Singapore and India SMS corpus, Hinglish short-text detection, Turkish or Bengali smishing",
+    "SMS phishing source lineage NCSU SmishTank SpamHunter and MIMICS-3500",
+    "grouped leakage V5 comparator, NB-SVM, fastText, SetFit, confident learning and ONNX browser CPU"
+  ],
+  "new_training_rows": 0,
+  "new_independent_evaluation_groups": 0,
+  "source_decisions": [
+    {
+      "id": "mendeley-v1",
+      "url": "https://doi.org/10.17632/f45bkkt8pr.1",
+      "edition": "1",
+      "evidence": "Exact original publisher archive and CSV matched the existing checksums. Historical three-class corpus, same source as both prior studies.",
+      "research_data": "existing_private_training_and_development",
+      "public_weights": "held",
+      "independent_validation": "ineligible_historical",
+      "publishable_material": "verified aggregates only"
+    },
+    {
+      "id": "uci-sms",
+      "url": "https://archive.ics.uci.edu/dataset/228/sms",
+      "edition": "1",
+      "evidence": "Binary task. The previous source audit counted 5,200 exact normalized overlaps among 5,574 parsed rows.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_overlap_and_labels",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "mendeley-llm-balanced",
+      "url": "https://doi.org/10.17632/vmg875v4xs.1",
+      "edition": "1",
+      "evidence": "Publisher identifies Mishra–Soni v1 as an upstream generation source. No separable record lineage was established.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_derivative",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "mimics-3500",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0952197625028957",
+      "edition": "paper S0952197625028957",
+      "evidence": "Smishing-subtype task. Multiple upstream sources include Mendeley, SmishTank and SpamHunter. Exact independent subsets and permission need separate review.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_assembled_subtypes",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "smishtank",
+      "url": "https://arxiv.org/abs/2402.18430",
+      "edition": "arXiv 2402.18430",
+      "evidence": "Submitted smishing samples give positive-class hypotheses. The report collection cannot supply matched ordinary and promotional populations.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_selected_report_population",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "spamhunter",
+      "url": "https://github.com/opmusic/SpamHunter",
+      "edition": "CCS 2022 project",
+      "evidence": "Multilingual user-reported spam extracted from screenshots. The public description does not establish an independently adjudicated, matched three-class SMS sample.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_selected_report_population",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://api.github.com/repos/opmusic/SpamHunter/commits?per_page=1",
+      "commit": "3ef8a44f3aa65d986e5b8cf114da541657f3dd01"
+    },
+    {
+      "id": "ncsu-sms-phishing",
+      "url": "https://github.com/wspr-ncsu/sms-phishing",
+      "edition": "IEEE S&P 2024 project",
+      "evidence": "The primary repository documents phishing-message and campaign releases. README and paper do not establish a matched three-class acquisition frame.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_release_scope",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://api.github.com/repos/wspr-ncsu/sms-phishing/commits?per_page=1",
+      "commit": "a4f18cedc9909cbf8234eea3c2028080a1e95cd4"
+    },
+    {
+      "id": "imc-smishing-reports",
+      "url": "https://dspace.networks.imdea.org/handle/20.500.12761/2003",
+      "edition": "IMC 2025",
+      "evidence": "Study uses volunteered public reports. The collection mechanism and review evidence do not establish an English three-class test population.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_selected_report_population",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "scam-shield-sms",
+      "url": "https://huggingface.co/datasets/rasheq/scam-shield-sms",
+      "edition": "public dataset card",
+      "evidence": "Card includes Mishra–Soni, SMS reports, other text channels and written examples. The pooled split is ineligible. Provenance and rights for separable subsets remain unresolved.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_mixed_lineage",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://huggingface.co/api/datasets/rasheq/scam-shield-sms",
+      "commit": "596ea9aab799041e8629e77b22e43909c008bc36"
+    },
+    {
+      "id": "turkish-three-class",
+      "url": "https://zenodo.org/records/23374309",
+      "edition": "Zenodo record 23374309",
+      "evidence": "Primary record describes a Turkish-language corpus and restricted access. It is outside the English serving scope.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_language_and_access",
+      "publishable_material": "metadata only"
+    },
+    {
+      "id": "bulwark-bench-tr",
+      "url": "https://huggingface.co/datasets/SavienWalker/bulwark-bench-tr",
+      "edition": "public dataset card",
+      "evidence": "The card separates real and synthetic subsets. Real SMS are sourced from one Turkish inbox with four real non-betting fraud messages reported.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_language_and_real_support",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://huggingface.co/api/datasets/SavienWalker/bulwark-bench-tr",
+      "commit": "f9ef0b0f0e3de378b6a1760043d962e280e6b1a5"
+    },
+    {
+      "id": "cosem",
+      "url": "https://github.com/wdwgonzales/CoSEM",
+      "edition": "project README",
+      "evidence": "Singapore messaging corpus is useful for language-coverage discovery. The reviewed description does not establish three-class scam annotations.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_task",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://api.github.com/repos/wdwgonzales/CoSEM/commits?per_page=1",
+      "commit": "b70cfc96266f36fbabd9d6dec96064e22bd54cbc"
+    },
+    {
+      "id": "hcic",
+      "url": "https://github.com/arush4213/HCIC",
+      "edition": "project README",
+      "evidence": "The documented Hinglish detector distinguishes phishing from legitimate messages. The binary task and language differ from ScamSentry.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_task_and_language",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://api.github.com/repos/arush4213/HCIC/commits?per_page=1",
+      "commit": "2134785402df454796cf039152099eb5db6ee1e6"
+    },
+    {
+      "id": "bengali-sms-smishing",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "edition": "public dataset card",
+      "evidence": "Multilingual phishing detection is documented. No independent SMS subset with adjudicated ordinary, promotional and smishing-like labels was established.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_unverified_subpopulation",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://huggingface.co/api/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "commit": "9d7c131cc63187c54dfd069d8070776c82f0be45"
+    },
+    {
+      "id": "india-scam-classification",
+      "url": "https://huggingface.co/datasets/Shade63/scam-classification-multiclass",
+      "edition": "public dataset card",
+      "evidence": "The repository extends a binary dataset to five categories. Exact acquisition, overlap and the three-way mapping required for a comparable SMS cohort were not established.",
+      "research_data": "metadata_only",
+      "public_weights": "held",
+      "independent_validation": "ineligible_label_mapping",
+      "publishable_material": "metadata only",
+      "metadata_url": "https://huggingface.co/api/datasets/Shade63/scam-classification-multiclass",
+      "commit": "048a5e00093e37c5935575a171f2a23bc0e9377c"
+    }
+  ],
+  "methods": [
+    {
+      "name": "NB-SVM and log-count ratios",
+      "url": "https://aclanthology.org/P12-2018/",
+      "decision": "Test a related one-vs-rest TF-IDF linear head with class log-count ratios folded into the exported coefficients."
+    },
+    {
+      "name": "fastText",
+      "url": "https://aclanthology.org/E17-2068/",
+      "metadata_url": "https://api.github.com/repos/facebookresearch/fastText/commits?per_page=1",
+      "commit": "1142dc4c4ecbc19cc16eee5cdd28472e689267e6",
+      "decision": "Compare subword and word-weight ideas within the existing sparse runtime. Retain native fastText as an optional future research route."
+    },
+    {
+      "name": "SetFit",
+      "url": "https://github.com/huggingface/setfit",
+      "metadata_url": "https://api.github.com/repos/huggingface/setfit/commits?per_page=1",
+      "commit": "d70dad84de757d30f03465d120e0d3fad2c725b0",
+      "decision": "Defer extra dependency, tokenizer and rights review while the sparse hypotheses remain viable."
+    },
+    {
+      "name": "Local quantized DistilRoBERTa reference",
+      "url": "https://huggingface.co/hamadurrehman62/sms-scam-distilroberta",
+      "metadata_url": "https://huggingface.co/api/models/hamadurrehman62/sms-scam-distilroberta",
+      "commit": "c0a3150d421ee9b3b9b3e88868e594e22d3dac6f",
+      "decision": "Published comparison and runtime are on different data and hardware. Use as an architecture reference only."
+    },
+    {
+      "name": "Confident learning",
+      "url": "https://arxiv.org/abs/1911.00068",
+      "decision": "Record training-only grouped out-of-fold disagreements as human review leads. Keep all registered labels."
+    },
+    {
+      "name": "ONNX Runtime Web",
+      "url": "https://onnxruntime.ai/docs/get-started/with-javascript/web.html",
+      "decision": "Browser engine alternative for future qualified models. Preserve the current user-facing worker and static dependencies."
+    }
+  ],
+  "coverage_limit": "Purpose-specific metadata review. No systematic census of every repository or corpus, and no ingestion of third-party message text."
+}
