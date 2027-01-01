@@ -32,3 +32,24 @@ def test_paired_interaction_cancels_identical_model_effects():
     assert result["delta"] == 0
     assert result["interval_95"] == [0, 0]
     assert 0 < result["valid"] < result["requested"]
+
+
+def test_notebook_binds_the_aggregate_and_keeps_the_research_scope():
+    from scamsentry_ml.common import ROOT, digest, read_json
+
+    receipts = ROOT / "artifacts/v6/v6-20270101-01"
+    study_path = receipts / "summary.json"
+    study = read_json(study_path)
+    verification = read_json(receipts / "notebook_verification.json")
+    path = ROOT / "notebooks/ScamSentry_ML_Evidence.ipynb"
+    assert digest(path) == verification["notebook_sha256"]
+    assert digest(study_path) == verification["verified_aggregate_sha256"]
+    assert study["historical_test_scored"] is False
+    assert study["live_model"] == "ss-char-lr-0.1.0"
+    assert study["development"][study["primary_arm"]]["schema_version"] == 2
+    assert verification["all_outputs_byte_identical_between_routes"] is True
+    assert verification["v6_figures"] == 3 and verification["v6_csv"] == 4
+    appendix = next(cell for cell in read_json(path)["cells"] if cell["id"] == "v6-research-code-1")
+    source = "".join(appendix["source"])
+    assert verification["verified_remote_input_commit"] in source
+    assert verification["verified_aggregate_sha256"] in source

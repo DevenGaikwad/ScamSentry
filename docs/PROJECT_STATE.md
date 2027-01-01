@@ -10,6 +10,10 @@ ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](htt
 
 Distribution is complete within the research preview scope. Physical Android device work and independent prospective model evaluation are tracked as open. The legacy hostname redirects to the preferred origin, and repository pushes require the separate precompiled Vercel upload.
 
+## V6 offline research checkpoint · 1 January 2027
+
+The V6 study completed 54 fits and froze its selected arm before scoring known development. The candidate reached 92.62% macro F1 against 90.00% for serving C2. C2 remains the browser and Android default. V6 is reported in the notebook and repository as research on the known development cohort. The website's V5 evidence and both released model bundles retain their previous identities. [V6 results](ML_V6_RESULTS.md)
+
 ## V5 offline research checkpoint · 10 December 2026
 
 The offline study completed 28 documented fits. On previously studied development cases, hybrid logistic regression scored 91.87% macro F1. The training-fold selection chose the hybrid SVM, which scored 90.42% macro F1 and missed 10 of 75 smishing-like messages on that development set. The shipped reference scored 90.00% with seven misses. The follow-up verified score parity and reproduced the paired comparison. Promotion requires an eligible new independent cohort and clearance for public weights. The Vercel site and Android preview still serve the checksum-bound C2 model. [Research results](ML_V5_RESULTS.md) · [Current promotion decision](ML_V5_PROMOTION_CHECK.md)

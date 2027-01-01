@@ -70,6 +70,10 @@ The home and OCR captures show the release-like emulator build. The dark editor 
 
 [Live model evidence](https://scamsentry-inspect.vercel.app/evidence) · [View the notebook on GitHub](ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Run and reproduction notes](ml/notebooks/README.md)
 
+### V6 grouped reliability research
+
+The locked word-weighted hybrid reached **92.62% macro F1** and **97.79% accuracy** on 861 known development messages in 813 designated groups. The exact C2 bundle scored **90.00% macro F1** on the same cases. The paired gain was **+2.62 percentage points** (95% whole-group interval **+0.34 to +5.36 points**). The paired comparison with a V5 hybrid refit was inconclusive. Automatic higher warnings among ordinary or promotional messages rose from 4 to 6. C2 serves the live analyzer while independent validation, weight clearance and runtime integration remain open. [V6 results](docs/ML_V6_RESULTS.md) · [Study protocol](docs/ML_V6_RESEARCH_PROTOCOL.md) · [Dataset decisions](ml/artifacts/v6/v6-20270101-01/source_review.json)
+
 ### Latest V5 head-to-head comparison
 
 <!-- v5-comparison:start -->

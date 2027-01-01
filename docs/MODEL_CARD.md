@@ -25,3 +25,7 @@ New exploratory word/character/hybrid comparisons are documented in [MODEL_COMPA
 ## V5 offline comparison · 10 December 2026
 
 The live model card applies to the original C2 artifact. The completed V5 study compared 28 fits from the same historical source using training-group cross-validation, distinct calibration groups and known development. The strongest observed development macro F1 was 91.87% with character/word logistic regression. The archived test metrics above describe the serving model. The web and Android manifests bind that serving classifier to the exact digest. The follow-up reproduced the V5 comparison and retained C2 pending independent validation and public artifact clearance. [V5 results](ML_V5_RESULTS.md) · [Promotion verification](ML_V5_PROMOTION_CHECK.md)
+
+## V6 research · 1 January 2027
+
+The model card above describes serving C2. The V6 word-weighted hybrid reached 92.62% macro F1 on the known development cohort and uses a private schema-2 export. Its warning tradeoffs, comparison with the refitted V5 hybrid and qualification gaps are recorded separately. [V6 results](ML_V6_RESULTS.md)

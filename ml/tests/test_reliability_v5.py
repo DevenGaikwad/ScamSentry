@@ -1,4 +1,7 @@
 """Regression tests for new scientific reporting contracts."""
+import hashlib
+import json
+
 import numpy as np
 import pytest
 
@@ -80,7 +83,12 @@ def test_public_research_receipt_binds_current_baseline_and_notebook():
     comparison_execution = read_json(published / "COMPARISON_NOTEBOOK_VERIFICATION.json")
     figures = read_json(published / "FIGURE_PROVENANCE.json")
     assert execution["notebook_sha256"] == comparison_execution["archived_notebook_sha256"]
-    assert comparison_execution["current_notebook_sha256"] == digest(notebook)
+    current_notebook = read_json(notebook)
+    sections = current_notebook["cells"]
+    v5_count = next(index for index, cell in enumerate(sections) if cell["id"] == "v6-research-appendix")
+    v5_view = dict(current_notebook, cells=sections[:v5_count])
+    archive = (json.dumps(v5_view, ensure_ascii=False, indent=1) + "\n").encode()
+    assert comparison_execution["current_notebook_sha256"] == hashlib.sha256(archive).hexdigest()
     assert comparison_execution["summary_sha256"] == digest(summary_path)
     assert comparison_execution["figures_checked"] == 14
     assert comparison_execution["csv_files_checked"] == 9
