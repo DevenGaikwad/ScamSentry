@@ -12,6 +12,10 @@ export interface Bundle {
   schema_version:number; model_id:string; classes:string[]; normalizer:string; privacy_transform:string; ngram_range:number[];sublinear_tf:boolean;l2_normalize:boolean;
   vocabulary:string[];idf:number[];coefficients:number[][];intercept:number[];temperature:number;policy:{version:string;confidence:number;margin:number}
 }
+export interface ScoringModel {
+  readonly bundle:Pick<Bundle,'model_id'|'policy'>;
+  predict(text:string):Estimate;
+}
 const whitespace=new Set([9,10,11,12,13,32,133,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288])
 export function normalize(text:string):string {
   for(let i=0;i<text.length;i++){
@@ -129,7 +133,7 @@ export function extractUrls(text:string):{addresses:Address[];truncated:boolean}
   return {addresses,truncated:false}
 }
 function supported(text:string):boolean{const letters=Array.from(normalize(text)).filter(c=>/\p{L}/u.test(c));return letters.length>=8&&letters.every(c=>c>='a'&&c<='z')}
-export function analyze(text:string,model:LinearModel|null,source='text'):Analysis {
+export function analyze(text:string,model:ScoringModel|null,source='text'):Analysis {
   const meta={schema_version:2,policy_version:'ordinal_v2',observation_version:'local_context_v2',url_version:'lexical_v2',normalizer_version:'nfkc_ascii_ws_v1',model_id:model?.bundle.model_id??'unavailable'}
   const result=(risk:Risk,estimate:Estimate|null,obs:Observation[],urls:Address[],flags:string[],standalone=false,truncated=false):Analysis=>({...meta,risk,estimate,observations:obs,urls,quality_flags:flags,limitations:flags.map(k=>contract.limitations[k as keyof typeof contract.limitations]),standalone_url:standalone,links_truncated:truncated})
   let value:string

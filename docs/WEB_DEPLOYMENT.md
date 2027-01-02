@@ -1,10 +1,10 @@
 # Current browser deployment
 
-[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) is the public ScamSentry origin. The Evidence page presents the 91.87% V5 hybrid result, the matched C2 comparison and both development confusion matrices. The browser and Android use the approved C2 bundle. Verify the public page and actual Vercel alias for each rollout. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [V5 figures and measurement scope](../README.md#v5-development-figures)
+[https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/) is the public ScamSentry origin. The browser uses `ss-web-v6-d` for local inference. The Evidence page presents its matched development comparison with C2. Android uses C2. [Live Evidence](https://scamsentry-inspect.vercel.app/evidence) · [V6 release](ML_V6_WEB_RELEASE.md)
 
 The first public V5 comparison went live in the 10 December release from PR #6. That release receipt binds the GitHub merge, checked public file inventory and Vercel production deployment. Use the project's newest production receipt and alias for the current deployment ID. [First V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Current project checkpoint](PROJECT_STATE.md)
 
-The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The pre-comparison deployment `dpl_2JiT261gaKJEote3xTvuHtxnkCDx` is the verified rollback baseline. Its earlier artifact and 27 public file checks are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
+The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The V6 rollback target is `dpl_FYgj2BMEvkJDb5DF7XWfLfLiHjJV`, the verified C2 production deployment with V5 comparison evidence. Earlier browser releases are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
 
 Use a passing precompiled browser artifact and the existing hosting configuration for future releases. Keep the prior healthy deployment as rollback and verify the live alias, worker, model, static files and paths after publishing.
 

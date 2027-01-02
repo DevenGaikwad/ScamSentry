@@ -1,6 +1,7 @@
 import { test,expect } from '@playwright/test'
 import { mkdirSync,writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import manifest from '../../src/release-manifest.json' with { type: 'json' }
 const evidence=join(process.cwd(),'../assets/evidence/v3/browser')
 
 test.afterEach(async({page},info)=>{
@@ -24,7 +25,9 @@ test('real worker workflow, local input privacy, redacted report and responsive 
  await expect(page.getByRole('heading',{name:'Request for a secret',exact:true})).toBeVisible()
  await expect(page.getByText('review.test',{exact:true})).toBeVisible()
  await page.getByText('Inspect technical details',{exact:true}).click()
- await expect(page.getByText('ss-char-lr-0.1.0 · ordinal_v2',{exact:true})).toBeVisible()
+ await expect(page.getByText(`${manifest.model_id} · ${manifest.analysis_policy}`,{exact:true})).toBeVisible()
+ await expect(page.getByText('Historical class estimates, not probabilities of authenticity:',{exact:true})).toBeVisible()
+ expect(requests.some(r=>new URL(r.url).pathname===manifest.asset_path)).toBe(true)
  await page.screenshot({path:join(evidence,`web_${info.project.name}_result.png`),fullPage:true})
  await page.getByRole('button',{name:'Redacted report',exact:true}).click()
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible()
@@ -70,7 +73,7 @@ test('edits reject stale work and subsequent analysis uses new text',async({page
 })
 
 test('corrupt model yields a limited state and retains concrete rule observations',async({page})=>{
- await page.route('**/model/model-*.json',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text())+' '})})
+ await page.route('**/model/model-*.json',async route=>{const response=await route.fetch();const body=await response.text();await route.fulfill({response,body:body.replace(manifest.model_id,'ss-web-v6-x')})})
  await page.goto('/analyze');await page.getByLabel('Your message').fill('Please bring the laboratory project notes after class.')
  await page.getByRole('button',{name:'Analyze message',exact:true}).click();await expect(page.getByRole('heading',{name:'Unable to assess reliably',exact:true})).toBeVisible()
  await page.getByText(/Scope and limitations/).click();await expect(page.getByText('The validated message model is unavailable. Only local observations are available.',{exact:true})).toBeVisible()
@@ -82,6 +85,6 @@ test('scope limits, standalone link and evidence navigation',async({page})=>{
  await page.goto('/analyze');await page.getByLabel('Your message').fill('a'.repeat(4001));await expect(page.getByRole('button',{name:'Analyze message',exact:true})).toBeDisabled()
  await page.getByLabel('Your message').fill('HTTP://Example.ORG:80/notes');await page.getByRole('button',{name:'Analyze message',exact:true}).click()
  await expect(page.getByRole('heading',{name:'Needs checking',exact:true})).toBeVisible();await expect(page.getByText('example.org',{exact:true})).toBeVisible()
- await page.goto('/evidence');await expect(page.getByRole('heading',{name:'Hybrid logistic regression · macro F1',exact:true})).toBeVisible()
+ await page.goto('/evidence');await expect(page.getByRole('heading',{name:'V6 browser model · macro F1',exact:true})).toBeVisible()
  await page.goto('/privacy');await expect(page.getByRole('heading',{name:'Memory, not a message database',exact:true})).toBeVisible()
 })

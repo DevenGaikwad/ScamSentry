@@ -1,6 +1,8 @@
 # V6 grouped reliability research · 1 January 2027
 
-**Decision. Retain the serving C2 model, `ss-char-lr-0.1.0`.** The locked V6 word-weighted hybrid with one representative per training group scored **92.62% macro F1** versus **90.00%** for the exact C2 serving bundle. The paired gain was **+2.62 percentage points** on 861 previously studied development messages in 813 designated groups, with a 95% whole-group interval of **+0.34 to +5.36 points**. This is research evidence. Production qualification requires an independent cohort, approval to distribute the derived bundle and a compatible serving path. [Protocol](ML_V6_RESEARCH_PROTOCOL.md) · [Verified aggregates](../ml/artifacts/v6/v6-20270101-01/summary.json)
+This is the original offline study. The separately minimized V6 browser release has its own model identity, checksum and evaluation receipt. [Browser release report](ML_V6_WEB_RELEASE.md)
+
+**Decision at the offline checkpoint. Retain C2 `ss-char-lr-0.1.0`.** The locked V6 word-weighted hybrid with one representative per training group scored **92.62% macro F1** versus **90.00%** for the exact C2 bundle. The paired gain was **+2.62 percentage points** on 861 previously studied development messages in 813 designated groups, with a 95% whole-group interval of **+0.34 to +5.36 points**. [Protocol](ML_V6_RESEARCH_PROTOCOL.md) · [Verified aggregates](../ml/artifacts/v6/v6-20270101-01/summary.json)
 
 ## Matched development comparison
 
@@ -45,6 +47,6 @@ Training-group out-of-fold macro F1 for the selected D recipe rose across the 50
 
 Arm D's JSON was 4,080,072 bytes, 72.2% larger than C2. The local gzip estimates were 625,630 and 1,002,836 bytes. On the study host the exact shipping and staged candidate exports had warm Python p95 scores of 1.44 ms and 2.19 ms per message. These measurements are host observations. The existing TypeScript research scorer matched Python on 869 cases per asset with zero class, feature-count or policy differences. The production schema-1 loader rejected both schema-2 candidates as designed. The serving test exercised the exact C2 model through the certificate-valid production browser origin. [Node parity](../ml/artifacts/v6/v6-20270101-01/node-parity.json) · [Deployment runbook](WEB_DEPLOYMENT.md)
 
-Release remains held because there is no eligible independent English three-class evaluation cohort, derived-weight distribution is pending and the candidate needs a separately reviewed serving adapter. The live frontend describes the preserved V5 study. The V6 documentation and notebook retain their own labels and study cohort. The existing claims of local processing and limited research scope apply.
+At the study checkpoint, the exact private export had no eligible independent English three-class evaluation cohort, public distribution clearance or production adapter. The published release derivative and its research-preview status are documented separately. [V6 web release](ML_V6_WEB_RELEASE.md)
 
 Prospective sample planning suggests about 1,162 independent groups in one illustrative macro-F1 scenario, with 1,484 ordinary groups for a separate paired warning scenario with 0.6% discordance. These are planning scenarios. Design final enrollment for class support, case mix, exact false-warning bounds and within-group dependence before unblinding. [Planning assumptions](../ml/artifacts/v6/v6-20270101-01/prospective-planning.json)

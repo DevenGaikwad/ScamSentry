@@ -1,0 +1,18 @@
+{
+  "browser": "159.0.8154.6",
+  "worker": "/assets/analysis.worker-pEnb2a6j.js",
+  "cases": 869,
+  "scored": 841,
+  "differences": 0,
+  "maxProbabilityDelta": 7.771561172376096e-16,
+  "maxLogitDelta": 7.105427357601002e-15,
+  "coldWorkerMs": 547,
+  "warmMs": {
+    "p50": 0.5,
+    "p95": 2.0999999998603016,
+    "p99": 4.899999999906868
+  },
+  "localOnly": true,
+  "developmentRows": 861,
+  "syntheticRows": 8
+}

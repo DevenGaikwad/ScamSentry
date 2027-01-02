@@ -43,3 +43,7 @@ For a short faculty demo, start with the V5 comparison table and matched confusi
 ## V6 research appendix
 
 The canonical notebook preserves its V5 cells and adds a CPU-only V6 appendix using checksum-verified aggregates. It compares the exact C2 shipping model, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. New charts and CSVs use a separate `v6/` output directory. This section describes research. The current web analyzer serves C2. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
+
+## V6 browser release appendix
+
+The final public notebook section checks the exact browser release evidence by SHA-256, displays its comparison with C2 and exports a separate metrics CSV and figure. It distinguishes release-model evidence from the original private V6 arm D and the archived C2 test. [Release report](../../docs/ML_V6_WEB_RELEASE.md)

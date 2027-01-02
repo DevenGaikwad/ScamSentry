@@ -8,3 +8,7 @@ Native Compose screens use shared light and dark editorial palettes, bundled Arc
 - See the attached verification and inspection reports for executed build, emulator and package checks, and DOWNLOAD_SHA256SUMS.txt for exact download bytes. Physical-phone performance, accessibility, first-use offline OCR and 16 KB runtime require device evidence.
 
 The preceding v0.2.0-preview is available in the release history.
+
+## Browser V6 research release
+
+ScamSentry now uses the V6 hybrid in its local browser worker. The matched development comparison reached 92.62% macro F1 and 97.79% accuracy. The Android download above retains C2. [Browser release and evidence](docs/ML_V6_WEB_RELEASE.md)

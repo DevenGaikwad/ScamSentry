@@ -12,6 +12,7 @@ ScamSentry is an academic research preview for inspecting suspicious messages an
 | --- | --- | --- |
 | Start | Paste or type a message or link | Type, paste, share text, or review text from a selected screenshot |
 | Processing | Local Web Worker after app and model assets load | On-device Kotlin analysis and bundled Latin OCR |
+| Model | V6 hybrid, `ss-web-v6-d` | C2, `ss-char-lr-0.1.0` |
 | Presentation | Light/dark palettes, readable headline, right-angle pipeline, pointer brackets, and optional page motion | Native Compose, shared palettes and mark, optional pipeline motion, phone and wider-window layouts |
 | Retention | Draft and result stay in memory. Browser theme and motion preferences can persist. | History starts off. When enabled, save up to 200 redacted summaries by choice. |
 | Output | Review and download a redacted report | Review and share a redacted report |
@@ -44,7 +45,7 @@ Android blocks in-place updates from the previous preview because the two releas
 
 ![ScamSentry local-analysis screen showing the higher-risk result and its supporting observations](assets/evidence/v4/browser-analysis-result.png)
 
-**Latest V5 model comparison**
+**Archived V5 model comparison**
 
 ![ScamSentry Evidence page showing the 91.87% hybrid macro F1 headline and the C2 head-to-head comparison table](assets/evidence/ml-v5/browser-v5-evidence.jpg)
 
@@ -70,11 +71,24 @@ The home and OCR captures show the release-like emulator build. The dark editor 
 
 [Live model evidence](https://scamsentry-inspect.vercel.app/evidence) · [View the notebook on GitHub](ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Run and reproduction notes](ml/notebooks/README.md)
 
+### V6 browser research preview
+
+The browser serves the minimized V6 hybrid `ss-web-v6-d`. These scores compare its exact released bytes with C2 on the same **861 known development messages in 813 groups**.
+
+| Metric | C2 | V6 browser |
+| --- | ---: | ---: |
+| Macro F1 | 90.00% | 92.62% |
+| Accuracy | 97.10% | 97.79% |
+| Smishing-like precision | 88.31% | 90.91% |
+| Smishing-like recall | 90.67% | 93.33% |
+
+The paired macro-F1 gain was **+2.62 percentage points** (95% group-bootstrap interval **+0.35 to +5.33**). Under `ordinal_v2`, automatic higher warnings went from **61 to 63** among 75 smishing-like messages and from **4 to 6** among 786 ordinary or promotional messages. Site analysis remains local. Independent evaluation is pending. [V6 release and provenance](docs/ML_V6_WEB_RELEASE.md) · [Live Evidence](https://scamsentry-inspect.vercel.app/evidence)
+
 ### V6 grouped reliability research
 
-The locked word-weighted hybrid reached **92.62% macro F1** and **97.79% accuracy** on 861 known development messages in 813 designated groups. The exact C2 bundle scored **90.00% macro F1** on the same cases. The paired gain was **+2.62 percentage points** (95% whole-group interval **+0.34 to +5.36 points**). The paired comparison with a V5 hybrid refit was inconclusive. Automatic higher warnings among ordinary or promotional messages rose from 4 to 6. C2 serves the live analyzer while independent validation, weight clearance and runtime integration remain open. [V6 results](docs/ML_V6_RESULTS.md) · [Study protocol](docs/ML_V6_RESEARCH_PROTOCOL.md) · [Dataset decisions](ml/artifacts/v6/v6-20270101-01/source_review.json)
+The private V6 arm D used the same development cohort and reached **92.62% macro F1** and **97.79% accuracy**. Its paired gain over C2 was **+2.62 percentage points** (95% whole-group interval **+0.34 to +5.36 points**). The comparison with a V5 hybrid refit was inconclusive. Arm D's results document the original study. [V6 study results](docs/ML_V6_RESULTS.md) · [Study protocol](docs/ML_V6_RESEARCH_PROTOCOL.md) · [Dataset decisions](ml/artifacts/v6/v6-20270101-01/source_review.json)
 
-### Latest V5 head-to-head comparison
+### Archived V5 head-to-head comparison
 
 <!-- v5-comparison:start -->
 
@@ -91,7 +105,7 @@ Both columns use the same **861 known development messages across 813 groups**.
 | Smishing-like false negatives | 7 | 7 |
 | Smishing-like true negatives | 777 | 779 |
 
-Paired macro-F1 gain **+1.87 percentage points** (95% group-bootstrap interval **−0.38 to +4.47 percentage points**, 4,000 draws). The interval includes zero. The live analyzer serves **ss-char-lr-0.1.0**. The hybrid is the research candidate.
+Paired macro-F1 gain **+1.87 percentage points** (95% group-bootstrap interval **−0.38 to +4.47 percentage points**, 4,000 draws). The interval includes zero. At the V5 checkpoint the browser served **ss-char-lr-0.1.0**. The hybrid was the research candidate.
 
 Automatic higher warnings among 786 ordinary or promotional messages went from **4 to 5** under ordinal v2. The table's confusion counts describe model predictions.
 
@@ -111,7 +125,7 @@ The left selection panel uses training-fold scores. The paired intervals and con
 
 ### Archived C2 held-out benchmark
 
-The shipping estimator is **ss-char-lr-0.1.0**, a character TF-IDF model with multinomial logistic regression and scalar-temperature calibration. The frozen historical test had 861 records across 813 groups. Macro F1 was **90.38%**, accuracy **96.98%**, and smishing-like recall **65 / 75**. These figures describe the historical evaluation.
+The Android preview uses **ss-char-lr-0.1.0**, the former browser estimator. The frozen C2 historical test had 861 records across 813 groups. Macro F1 was **90.38%**, accuracy **96.98%**, and smishing-like recall **65 / 75**. These figures describe the historical evaluation.
 
 **Historical confusion matrix** · True classes are rows. The second panel shows percentages within each true class.
 
@@ -123,7 +137,7 @@ The shipping estimator is **ss-char-lr-0.1.0**, a character TF-IDF model with mu
 
 [Robustness chart](assets/evidence/ml-notebook/08_historical_robustness.png) · [Figure provenance](assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
 
-The [v4 model comparison](docs/ML_V4_RESULTS.md) completed 12 grouped fold fits. Each configuration missed the predefined smishing recall floor. The shipping model remains the approved baseline. The research scope is English short messages. See the [model card](docs/MODEL_CARD.md) and [historical results](docs/EVALUATION_RESULTS.md) for severe noise sensitivity, evaluation limits, and class counts.
+The V4 comparison completed 12 grouped fold fits. Each configuration missed its predefined smishing recall floor. The research scope covers English short messages. [V4 results](docs/ML_V4_RESULTS.md) · [Model card](docs/MODEL_CARD.md) · [Historical results](docs/EVALUATION_RESULTS.md)
 
 ## Build and review
 

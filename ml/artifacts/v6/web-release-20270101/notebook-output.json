@@ -1,0 +1,13 @@
+{
+  "source_path": "ml/artifacts/v6/web-release-20270101/evaluation.json",
+  "source_sha256": "6e2482a88e41f300438998d595eef8faf8e9a5a1d97f5d19ae8853b854fc9dff",
+  "model_id": "ss-web-v6-d",
+  "model_sha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+  "cohort": "known development",
+  "rows": 861,
+  "groups": 813,
+  "files": {
+    "v6_web_comparison.csv": "b3c8e11cdc9690caa960471a9c93340431db24be989c24b03f97bac27e72342a",
+    "v6_web_comparison.png": "a06ef649276d192989044332f046bd02ab218e307b473601ad471acc25b537cf"
+  }
+}

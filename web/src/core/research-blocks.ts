@@ -1,11 +1,22 @@
-/** Research-only schema 2. The production worker continues to use schema 1. */
-import { minimize, normalize } from './engine'
+/** Schema 2 TF-IDF blocks shared by research and the released browser model. */
+import { minimize, normalize, type ScoringModel } from './engine'
 
 const features = {
   char: { version: 'nfkc_ascii_ws_v1', range: [3, 5], separator: '' },
   word: { version: 'ascii_words_2plus_ngrams_v1', range: [1, 2], separator: ' ' },
 } as const
 const classes = ['ordinary', 'promotional-or-spam', 'smishing-like']
+const featureKeys = 'fnv1a64-ascii-v1'
+
+function featureKey(term: string): string | null {
+  let value = 0xcbf29ce484222325n
+  for (let i = 0; i < term.length; i++) {
+    const byte = term.charCodeAt(i)
+    if (byte > 0x7f) return null
+    value = BigInt.asUintN(64, (value ^ BigInt(byte)) * 0x100000001b3n)
+  }
+  return value.toString(16).padStart(16, '0')
+}
 
 export interface Block {
   kind: keyof typeof features
@@ -20,6 +31,7 @@ export interface Block {
 
 export interface BlockBundle {
   schema_version: number
+  feature_keys?: typeof featureKeys
   model_id: string
   classes: string[]
   normalizer: string
@@ -48,6 +60,7 @@ function validateBundle(input: unknown): BlockBundle {
   if (!input || typeof input !== 'object') throw new Error('Invalid research contract')
   const bundle = input as BlockBundle
   if (bundle.schema_version !== 2 || bundle.final_l2 !== false ||
+      ('feature_keys' in bundle && bundle.feature_keys !== featureKeys) ||
       bundle.normalizer !== features.char.version || bundle.privacy_transform !== 'typed_tokens_v1' ||
       typeof bundle.model_id !== 'string' || !bundle.model_id.trim() ||
       JSON.stringify(bundle.classes) !== JSON.stringify(classes) ||
@@ -74,6 +87,9 @@ function validateBundle(input: unknown): BlockBundle {
         !vector(block.idf, terms.length, positive) || !positive(block.weight)) {
       throw new Error('Invalid research block parameters')
     }
+    if (bundle.feature_keys && terms.some(term => !/^[0-9a-f]{16}$/.test(term))) {
+      throw new Error('Invalid encoded feature key')
+    }
     kinds.add(block.kind)
     width += terms.length
   }
@@ -90,8 +106,8 @@ function validateBundle(input: unknown): BlockBundle {
   return bundle
 }
 
-export class ResearchBlocks {
-  private readonly bundle: BlockBundle
+export class ResearchBlocks implements ScoringModel {
+  readonly bundle: BlockBundle
   private readonly maps: Map<string, number>[]
 
   constructor(input: unknown) {
@@ -113,7 +129,9 @@ export class ResearchBlocks {
       for (let size = definition.range[0]; size <= definition.range[1]; size++) {
         for (let i = 0; i <= values.length - size; i++) {
           const term = values.slice(i, i + size).join(definition.separator)
-          const index = this.maps[blockIndex].get(term)
+          const key = this.bundle.feature_keys ? featureKey(term) : term
+          if (key === null) continue
+          const index = this.maps[blockIndex].get(key)
           if (index !== undefined) counts.set(index, (counts.get(index) ?? 0) + 1)
         }
       }
