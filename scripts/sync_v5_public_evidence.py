@@ -108,7 +108,7 @@ def synchronize(check):
     matching = [cell for cell in contents["cells"] if cell["id"] == "v5-head-to-head"]
     if len(matching) != 1:
         raise ValueError("Expected one dedicated notebook comparison cell")
-    matching[0]["source"] = ("## Latest V5 head-to-head comparison\n\n" + table + "\n").splitlines(keepends=True)
+    matching[0]["source"] = ("## Archived V5 head-to-head comparison\n\n" + table + "\n").splitlines(keepends=True)
     for path, expected in (
         (web, json.dumps(data, ensure_ascii=False, indent=2) + "\n"),
         (readme, before + START + "\n\n" + table + "\n\n" + END + after),

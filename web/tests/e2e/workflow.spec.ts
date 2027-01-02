@@ -60,6 +60,32 @@ test('real worker workflow, local input privacy, redacted report and responsive 
 
 })
 
+test('a tab from the C2 release can still start its original worker', async ({ page }) => {
+  await page.goto('/analyze')
+  const result = await page.evaluate(async () => {
+    const worker = new Worker('/assets/analysis.worker-RwoWKVhw.js', { type: 'module' })
+    try {
+      return await new Promise<{ modelId: string; policy: string; scored: boolean }>((resolve, reject) => {
+        worker.onerror = () => reject(new Error('Previous analysis worker is unavailable'))
+        worker.onmessage = ({ data }) => {
+          if (data.type === 'error') reject(new Error('Previous analysis worker failed to score'))
+          if (data.type === 'result') {
+            resolve({
+              modelId: data.result.model_id,
+              policy: data.result.policy_version,
+              scored: !data.model_error && Boolean(data.result.estimate),
+            })
+          }
+        }
+        worker.postMessage({ id: 1, text: 'Please bring the project notes to the library after class.', source: 'text' })
+      })
+    } finally {
+      worker.terminate()
+    }
+  })
+  expect(result).toEqual({ modelId: 'ss-char-lr-0.1.0', policy: 'ordinal_v2', scored: true })
+})
+
 test('edits reject stale work and subsequent analysis uses new text',async({page})=>{
  let release:()=>void=()=>{};let started:()=>void=()=>{}
  const gate=new Promise<void>(r=>release=r),requested=new Promise<void>(r=>started=r)

@@ -2,7 +2,7 @@
 
 [Open in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook source](ScamSentry_ML_Evidence.ipynb) · [V5 figure gallery](../../README.md#v5-development-figures) · [Historical figure provenance](../../assets/evidence/ml-notebook/FIGURE_PROVENANCE.json)
 
-Use a CPU runtime and choose **Runtime → Run all**. The default run reads hash-checked, aggregate evidence from the checkout or public repository. It exports fourteen PNGs, nine CSVs and a SHA-256 figure manifest under **scamsentry_evidence/**. The manifest records each chart’s partition and sample counts, the source SHA-256 values, and the runtime versions. Local Jupyter can run the same notebook with NumPy, pandas, Matplotlib and IPython.
+Use a CPU runtime and choose **Runtime → Run all**. The default run reads hash-checked, aggregate evidence from the checkout or public repository. It exports the archived evidence and separate V6 study and browser-release outputs under **scamsentry_evidence/**. Each section has its own SHA-256 manifest. The manifest records each chart’s partition and sample counts, the source SHA-256 values, and the runtime versions. Local Jupyter can run the same notebook with NumPy, pandas, Matplotlib and IPython.
 
 The archived ten-plot revision passed both local input routes and a Google-hosted Colab CPU run. The execution record links the tested commit and records the generated files, the optional local C2 fit, and the source-archive checks. [Notebook verification](../../assets/evidence/ml-notebook/EXECUTION_VERIFICATION.json)
 
@@ -18,7 +18,7 @@ The archived ten-plot revision passed both local input routes and a Google-hoste
 
 The training correlation export includes both Pearson and Spearman values. The ranking figure shows a 101-point threshold grid and exact summary scores from the archived probabilities. Historical test AP and AUROC remain separate. The model card gives the interpretation and limits. [Model card](../../docs/MODEL_CARD.md) · [Historical results](../../docs/EVALUATION_RESULTS.md) · [V4 results](../../docs/ML_V4_RESULTS.md)
 
-The notebook opens with the latest V5 head-to-head comparison. The Markdown table is visible before execution, and the V5 code cell recalculates it from hash-checked aggregates. The updated notebook ran locally on CPU and reproduced 14 PNGs and nine CSVs. The earlier hosted execution remains available at its pinned revision. [Updated execution receipt](../../assets/evidence/ml-v5/COMPARISON_NOTEBOOK_VERIFICATION.json) · [Earlier hosted Colab revision](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/b9fd3fe9dbc9cd31e7cd07b0bfe211b2c414653a/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Live comparison](https://scamsentry-inspect.vercel.app/evidence)
+The introduction names the live browser model and its verified cohort. The archived V5 table is visible before execution, and the V5 cell checks its historical aggregates. The V5 checkpoint reproduced 14 PNGs and nine CSVs locally. The earlier hosted execution remains available at its pinned revision. [Updated execution receipt](../../assets/evidence/ml-v5/COMPARISON_NOTEBOOK_VERIFICATION.json) · [Earlier hosted Colab revision](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/b9fd3fe9dbc9cd31e7cd07b0bfe211b2c414653a/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Live comparison](https://scamsentry-inspect.vercel.app/evidence)
 
 ## Rebuild the aggregate input
 
@@ -42,8 +42,8 @@ For a short faculty demo, start with the V5 comparison table and matched confusi
 
 ## V6 research appendix
 
-The canonical notebook preserves its V5 cells and adds a CPU-only V6 appendix using checksum-verified aggregates. It compares the exact C2 shipping model, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. New charts and CSVs use a separate `v6/` output directory. This section describes research. The current web analyzer serves C2. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
+The CPU-only offline V6 appendix compares the exact C2 reference, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. Its checksum-verified charts and CSVs are exported under `v6/`. At this offline checkpoint, C2 served the browser. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
 
 ## V6 browser release appendix
 
-The final public notebook section checks the exact browser release evidence by SHA-256, displays its comparison with C2 and exports a separate metrics CSV and figure. It distinguishes release-model evidence from the original private V6 arm D and the archived C2 test. [Release report](../../docs/ML_V6_WEB_RELEASE.md)
+The final section checks the exact evidence for the live `ss-web-v6-d` model by SHA-256 and compares it with C2. It exports two figures and three CSVs covering smishing-like precision–recall, top-label calibration, per-class results and a separate warning table. The notebook was run through all 14 code cells locally on CPU with two input paths and identical exported figures and tables. [Release report](../../docs/ML_V6_WEB_RELEASE.md) · [Execution receipt](../../ml/artifacts/v6/web-release-20270101/notebook-post-release.json) · [Verified revision in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/9927fbea8a3ecb08a837fe7a22d9589d8458ac01/ml/notebooks/ScamSentry_ML_Evidence.ipynb)

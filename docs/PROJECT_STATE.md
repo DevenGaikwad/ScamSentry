@@ -3,6 +3,7 @@
 ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/). Its Evidence page presents the matched V6 browser comparison with C2. The browser release uses `ss-web-v6-d`. Android 0.3.0-preview, versionCode 3, continues to use C2 `ss-char-lr-0.1.0`.
 
 - [Live model comparison](https://scamsentry-inspect.vercel.app/evidence) · [V6 browser release](ML_V6_WEB_RELEASE.md)
+- [Current V6 deployment and open-tab compatibility](../ml/artifacts/v6/web-release-20270101/post-release-deployment.json)
 - [V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Deployment and verification](WEB_DEPLOYMENT.md)
 - [Native preview and checksums](https://github.com/DevenGaikwad/ScamSentry/releases/tag/v0.3.0-preview)
 - [Native acceptance and open device checks](V4_ACCEPTANCE.md)

@@ -4,11 +4,15 @@
 
 The first public V5 comparison went live in the 10 December release from PR #6. That release receipt binds the GitHub merge, checked public file inventory and Vercel production deployment. Use the project's newest production receipt and alias for the current deployment ID. [First V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Current project checkpoint](PROJECT_STATE.md)
 
-The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The V6 rollback target is `dpl_FYgj2BMEvkJDb5DF7XWfLfLiHjJV`, the verified C2 production deployment with V5 comparison evidence. Earlier browser releases are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
+The standalone Vercel project `scamsentry` serves the preferred address on Hobby hosting. The existing project-level 307 rule preserves paths and queries from the legacy hostname. The retained C2 deployment `dpl_FYgj2BMEvkJDb5DF7XWfLfLiHjJV` contains the V5 comparison evidence. Earlier browser releases are archived below. [Pre-comparison deployment receipt](../assets/evidence/v4/RELEASE_RECEIPT.json) · [Archived public HTTP checks](../assets/evidence/v4/PUBLIC_HTTP_VERIFICATION.json)
 
 Use a passing precompiled browser artifact and the existing hosting configuration for future releases. Keep the prior healthy deployment as rollback and verify the live alias, worker, model, static files and paths after publishing.
 
-The V6 deployment is `dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS`. The exact staged static files were promoted through the existing project. All 28 public responses matched the tested build. A fresh live browser analysis loaded V6, displayed class estimates, and produced a redacted preview. The deployed Evidence page and legacy redirect were verified. [V6 production receipt](../ml/artifacts/v6/web-release-20270101/deployment.json)
+The current V6 deployment is `dpl_Dsi24bYCi8MJYXcG1KNzRsRzJwTg`. The canonical alias points to the verified package of 29 public assets and the existing hosting configuration. The only added asset is the previous C2 worker. The initial V6 deployment `dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS` is the rollback target for this compatibility update. All 28 public responses on that initial deployment matched the tested build. A fresh live browser analysis loaded V6, displayed class estimates, and produced a redacted preview. The deployed Evidence page and legacy redirect were also checked at that initial release. [Current compatibility receipt](../ml/artifacts/v6/web-release-20270101/post-release-deployment.json) · [Initial V6 production receipt](../ml/artifacts/v6/web-release-20270101/deployment.json)
+
+### Previously open browser tabs
+
+The first V6 deployment omitted the previous C2 worker. A C2 page already open at the rollout could fail on its first analysis because the page loads that worker only at first use. The compatibility package retains the exact `analysis.worker-RwoWKVhw.js` bytes published by the preceding deployment. The build verifies its SHA-256, and the browser suite verifies that the worker starts with the matching C2 bundle. Fresh or reloaded pages reference the existing V6 worker and model. The static model and worker identifiers are content-addressed, and the HTML routes revalidate on navigation.
 
 ## Historical v3.1 motion deployment
 

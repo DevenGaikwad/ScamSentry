@@ -1,6 +1,6 @@
 # Reproduce the ML pipeline
 
-[Open the Colab evidence notebook](notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook execution and figure generation](notebooks/README.md)
+[Open in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/main/ml/notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook source](notebooks/ScamSentry_ML_Evidence.ipynb) · [Notebook execution and figure generation](notebooks/README.md)
 
 Run from `ml` after installing the local package and pinned requirements. The app bundle is already exported; raw/processed messages are not distributed. Obtain the primary source from the registered original publisher, verify the pinned digest, and keep it under the ignored `data/raw` directory.
 
@@ -48,3 +48,5 @@ python -m pip install -r ml/requirements-lock.txt
 python scripts/fetch_source.py
 PYTHONPATH=ml/src python -m scamsentry_ml.research_v6 --run v6-reproduction-01
 ```
+
+The published V6 browser artifact has a separate checksum-bound evaluation. Run `python scripts/sync_v6_web_evidence.py` from the repository root to verify the website values against it. Any replay of the released models uses those same bytes. [Browser verification and reproduction](../docs/ML_V6_WEB_RELEASE.md)

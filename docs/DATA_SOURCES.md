@@ -28,3 +28,5 @@ The promotion follow-up reviewed metadata for five additional published collecti
 ## V6 browser derivative
 
 The published V6 browser artifact uses the registered Mishra–Soni corpus and a private training run. The release screened feature support across training groups, encoded numeric indices and excluded original messages and literal vocabulary. The source is published by Sandhya Mishra and Devpriya Soni under CC BY 4.0. SCOWL supported lexical screening. [Browser release methodology](ML_V6_WEB_RELEASE.md) · [Dataset and licence](https://doi.org/10.17632/f45bkkt8pr.1) · [Additional notices](../THIRD_PARTY_NOTICES.md)
+
+The V6 study and post-release source check admitted zero additional training records or independent evaluation groups. The documented review includes candidate lineage, English task fit and the intake rules for independent evaluation. [Source review and intake](ML_V6_RESEARCH_PROTOCOL.md#independent-validation-of-the-released-browser-model)

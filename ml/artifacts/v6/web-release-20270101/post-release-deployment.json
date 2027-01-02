@@ -1,0 +1,102 @@
+{
+  "date_local": "2027-01-02",
+  "time_zone": "Asia/Kolkata",
+  "scope": "Cached browser tab compatibility for the owner-approved V6 research preview",
+  "production_origin": "https://scamsentry-inspect.vercel.app",
+  "production_deployment": "dpl_Dsi24bYCi8MJYXcG1KNzRsRzJwTg",
+  "ready_state": "READY",
+  "vercel_project": "scamsentry",
+  "staging_deployment": "dpl_48kGsQiz9y9sXbs3A4fqi3BCrik7",
+  "immediate_rollback_deployment": "dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS",
+  "archived_c2_deployment": "dpl_FYgj2BMEvkJDb5DF7XWfLfLiHjJV",
+  "tested_source_commit": "9927fbea8a3ecb08a837fe7a22d9589d8458ac01",
+  "tested_source_tree": "c844cf14143061bac6907d8d9d1fedc077a5c4da",
+  "pull_request": "https://github.com/DevenGaikwad/ScamSentry/pull/9",
+  "browser_model": {
+    "id": "ss-web-v6-d",
+    "analysis_policy": "ordinal_v2",
+    "bytes": 3108266,
+    "sha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+    "worker": "assets/analysis.worker-pEnb2a6j.js",
+    "worker_sha256": "985fd71ad0809ec6ddb5279740a2d01acde2c8499850c9e85520eaa30810e03b",
+    "entry_worker_references": [
+      "assets/analysis.worker-pEnb2a6j.js"
+    ]
+  },
+  "matching_input_inventory": {
+    "scope": "Vercel deployment source inventories compared with the CI-verified precompiled package",
+    "canonical_alias_verified": true,
+    "staging_matching_file_inputs": 30,
+    "production_matching_file_inputs": 30,
+    "previous_deployment_inputs_unchanged": 29,
+    "original_public_assets_unchanged": 28,
+    "public_files_in_build": 29,
+    "static_output_sha256": "781cd0f1cd1227e00e2f920087c9a1aa4872e70f8f3e3beff6b466c423f0ed5c",
+    "hosting_config_sha1": "ffe80f8b08fa8982659f95f8b2ef857001e8ecb7",
+    "added_file": {
+      "path": "assets/analysis.worker-RwoWKVhw.js",
+      "bytes": 12512,
+      "sha256": "0f1071fb13024ec2a45dd3397e6f62ffdf915fc1ffca9dd5227a54efed8f8304"
+    },
+    "verified_config": {
+      "clean_urls": true,
+      "connect_and_worker_same_origin": true,
+      "html_revalidates": true,
+      "versioned_assets_immutable": true
+    },
+    "legacy_redirect_rule": {
+      "id": "5bf5b702-8377-4d30-a140-0b2f520a13c6",
+      "active": true,
+      "status": 307,
+      "from_host": "scamsentry-bay.vercel.app",
+      "to_host": "scamsentry-inspect.vercel.app",
+      "preserves_path_and_query": true
+    }
+  },
+  "hosted_verification": {
+    "workflow": "https://github.com/DevenGaikwad/ScamSentry/actions/runs/53236274340",
+    "browser": {
+      "job_id": 164860903690,
+      "passed_e2e": 72,
+      "conclusion": "success",
+      "production_build_sha256": "781cd0f1cd1227e00e2f920087c9a1aa4872e70f8f3e3beff6b466c423f0ed5c"
+    },
+    "python": "success",
+    "android_build_and_unit": "success",
+    "windows": "success",
+    "android_emulator": {
+      "attempt_1_job_id": 164861384221,
+      "attempt_2_job_id": 164966064928,
+      "outcome": "The connected release-like benchmark failed on both attempts. The retry passed 17 native debug instrumentation cases.",
+      "published_android_source_changed": false,
+      "published_apk_model": "ss-char-lr-0.1.0",
+      "published_apk_release": "v0.3.0-preview"
+    }
+  },
+  "browser_rollout_reproduction": {
+    "browser": "159.0.8154.6",
+    "cases": [
+      {
+        "compatibility_asset_present": false,
+        "previous_open_tab": "worker-unavailable",
+        "old_worker_http": 404,
+        "reloaded_tab": "ss-web-v6-d",
+        "same_origin_gets_only": true
+      },
+      {
+        "compatibility_asset_present": true,
+        "previous_open_tab": "ss-char-lr-0.1.0",
+        "old_worker_http": 200,
+        "reloaded_tab": "ss-web-v6-d",
+        "same_origin_gets_only": true
+      }
+    ],
+    "scope": "Local origin switched between exact C2 and V6 compiled app files; public HTTP probe separate."
+  },
+  "initial_public_http_and_interactive_smoke": "deployment.json",
+  "fresh_public_interactive_check_for_compatibility_deployment": {
+    "status": "blocked",
+    "reason": "Cloud browser automatic approval review did not authorize navigation because the session had reached its usage limit.",
+    "verified_for_this_deployment": "Vercel production alias, routing configuration and matching package inventory. Functional verification uses the checked build and local rollout replay."
+  }
+}
