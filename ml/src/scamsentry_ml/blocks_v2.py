@@ -1,10 +1,23 @@
-"""Research-only portable block contract; production schema 1 remains frozen."""
+"""Portable TF-IDF blocks for archived research and the browser release."""
 from collections import Counter
 import math
 import re
 from .contracts import normalize,privacy_transform,ngrams
 
 WORD_VERSION='ascii_words_2plus_ngrams_v1'
+FEATURE_KEYS = "fnv1a64-ascii-v1"
+
+
+def feature_key(term):
+    """Stable 64-bit feature index shared by Python and the browser."""
+    if not term.isascii():
+        return None
+    value = 0xcbf29ce484222325
+    for byte in term.encode("ascii"):
+        value = ((value ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+    return f"{value:016x}"
+
+
 def words(text):
     return re.findall(r"[a-z]+(?:'[a-z]+)?",normalize(privacy_transform(text)))
 def word_features(text,low=1,high=2):
@@ -16,10 +29,13 @@ class PortableBlocks:
     def __init__(self,bundle):
         self.bundle=validate_blocks(bundle)
         self.maps=[{s:i for i,s in enumerate(b['vocabulary'])} for b in bundle['blocks']]
+        self.keyed = "feature_keys" in bundle
     def predict(self,text):
         weights={};offset=0;norms=[]
         for b,vocab in zip(self.bundle['blocks'],self.maps):
             features=char_features(text) if b['kind']=='char' else word_features(text,*b['ngram_range'])
+            if self.keyed:
+                features = (feature_key(term) for term in features)
             counts=Counter(vocab[g] for g in features if g in vocab)
             raw={i:(1+math.log(c))*b['idf'][i] for i,c in counts.items()}
             norm=math.sqrt(sum(v*v for v in raw.values()));norms.append(norm)
@@ -39,6 +55,8 @@ def export_blocks(features,estimator,temperature,model_id):
 def validate_blocks(bundle):
     from .common import CLASSES
     if bundle.get('schema_version')!=2 or bundle.get('classes')!=CLASSES or bundle.get('normalizer')!='nfkc_ascii_ws_v1' or bundle.get('privacy_transform')!='typed_tokens_v1' or bundle.get('final_l2') is not False: raise ValueError('Unsupported block contract')
+    if "feature_keys" in bundle and bundle["feature_keys"] != FEATURE_KEYS:
+        raise ValueError("Invalid feature key encoding")
     blocks=bundle.get('blocks',[])
     if not 1<=len(blocks)<=2 or len({b['kind'] for b in blocks})!=len(blocks):raise ValueError('Invalid blocks')
     n=0
@@ -47,6 +65,8 @@ def validate_blocks(bundle):
         if expected is None or b['feature_version']!=expected or b['ngram_range']!=([3,5] if b['kind']=='char' else [1,2]) or b['sublinear_tf'] is not True or b['l2_normalize'] is not True:raise ValueError('Invalid feature block')
         vocab=b['vocabulary'];idf=b['idf']
         if not 1<=len(vocab)<=60000 or len(set(vocab))!=len(vocab) or any(not isinstance(t,str) or not t for t in vocab) or len(idf)!=len(vocab):raise ValueError('Invalid block vocabulary')
+        if "feature_keys" in bundle and any(not re.fullmatch(r"[0-9a-f]{16}", term) for term in vocab):
+            raise ValueError("Invalid feature key")
         if not isinstance(b['weight'],(int,float)) or isinstance(b['weight'],bool) or not math.isfinite(b['weight']) or b['weight']<=0 or any(not isinstance(x,(int,float)) or isinstance(x,bool) or not math.isfinite(x) or x<=0 for x in idf):raise ValueError('Invalid block parameters')
         n+=len(vocab)
     if len(bundle['coefficients'])!=3 or any(len(r)!=n for r in bundle['coefficients']) or len(bundle['intercept'])!=3:raise ValueError('Parameter shape mismatch')

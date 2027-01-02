@@ -33,16 +33,19 @@ SPLITS = ROOT / "artifacts/splits.json"
 RAW = ROOT / "data/raw/Dataset_5971.csv"
 
 
-def load_partitions():
+def load_partitions(roles=PARTS):
+    roles = tuple(roles)
+    if not roles or len(set(roles)) != len(roles) or not set(roles) <= set(PARTS):
+        raise ValueError("Expected distinct registered research partitions")
     registry = {source["source_id"]: source for source in validate_sources()}
     source = registry["mendeley_smishing_v1"]
     if source["eligibility_status"] != "eligible" or digest(RAW) != source["download_sha256"]:
         raise ValueError("Expected the reviewed original Mendeley CSV")
     membership = {
         row["record_id"]: row for row in verify(SPLITS)["membership"]
-        if row["partition"] in PARTS
+        if row["partition"] in roles
     }
-    parts = {p: [] for p in PARTS}
+    parts = {p: [] for p in roles}
     actual = {"ham": 0, "spam": 1, "smishing": 2}
     with RAW.open(encoding="utf-8-sig", newline="") as stream:
         for index, raw in enumerate(csv.DictReader(stream)):

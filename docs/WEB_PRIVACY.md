@@ -8,4 +8,4 @@ Reports contain the product category, version metadata, observed-pattern names a
 
 Tests use fictional canaries to inspect request URLs/methods and assert no input is transmitted. Raw real user examples are not part of test artifacts. Browser OCR is not in this preview. Native Android retention and exports have their own documented boundaries in PRIVACY.md.
 
-Provider content terms were reviewed on 16 November 2026. Only public code, compatible fonts, fictional demos and attributed model-derived assets are eligible for hosting. Raw training messages and private app content are excluded. Model vocabularies can reveal fragments; typed minimization is not differential privacy. Source rights and hosting eligibility remain independent checks.
+The public V6 bundle uses numeric feature indices and learned parameters. The release restricts vocabulary to terms recurring across training groups after identifier screening and omits raw training messages and literal vocabulary. The screen and index provide limited privacy guarantees. [Release artifact and source](ML_V6_WEB_RELEASE.md)

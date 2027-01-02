@@ -1,0 +1,58 @@
+{
+  "backend": "local IPython CPU",
+  "hosted_colab_execution": "not measured",
+  "notebook_sha256": "8d174f62bdaa1c4e689d58317b36608096f97d7254d99e2df375943516d638aa",
+  "verified_remote_input_commit": "f65e34b1df7a5a66e9e14809da05bc7b7d685726",
+  "verified_aggregate_sha256": "ad63d5b3e86e4c49cfac06450d5fcfbadb7be4d8fda031e643f50df8beec0962",
+  "execution_routes": [
+    "clean checkout",
+    "pinned public GitHub aggregates from outside checkout"
+  ],
+  "code_cells": 13,
+  "v5_figures": 14,
+  "v5_csv": 9,
+  "v6_figures": 3,
+  "v6_csv": 4,
+  "all_outputs_byte_identical_between_routes": true,
+  "v5_bytes_identical_to_current_archived_replay": true,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  },
+  "v6_output_provenance": {
+    "source": "ml/artifacts/v6/v6-20270101-01/summary.json",
+    "source_sha256": "ad63d5b3e86e4c49cfac06450d5fcfbadb7be4d8fda031e643f50df8beec0962",
+    "source_commit": "f65e34b1df7a5a66e9e14809da05bc7b7d685726",
+    "protocol": "ss-reliability-v6-group-representatives-01",
+    "cohort": "matched previously studied development",
+    "support": {
+      "rows": 861,
+      "groups": 813,
+      "rows_by_class": {
+        "ordinary": 725,
+        "promotional-or-spam": 61,
+        "smishing-like": 75
+      },
+      "groups_by_class": {
+        "ordinary": 715,
+        "promotional-or-spam": 54,
+        "smishing-like": 44
+      }
+    },
+    "serving_model": "ss-char-lr-0.1.0",
+    "candidate": "ss-offline-v6-d",
+    "figures": {
+      "01_v6_factorial_intervals.png": "799734af24a5f92a7d1a7c370fed0e255c69e7357e38285e4ed906909702e353",
+      "02_v6_confusion_matrices.png": "bf7258e9de915a49454d9343af193c1bb1685611e23300d6fa67533c4b341147",
+      "03_v6_policy_warnings.png": "853186f88391f55f680b1bc45fd662c5d94484ab708209b5b99de78307ed35e3"
+    },
+    "csv": {
+      "v6_model_comparison.csv": "e2481e3f8793adaccc4578704bb3a1545c116eb925d05944b93c03e212e58725",
+      "v6_class_metrics.csv": "c7c95887db090a339eecb36a2b273e32edaf6ed97546ca3c21c7954535ba6ccf",
+      "v6_warning_counts.csv": "a970a6f51d6be94fc0a0fdabe3ff1b95ea3f0fdfcf6349b92d3f2da1dd877362",
+      "v6_factorial.csv": "385b1738894a6811998435c073b4eaf94820e539b0393cf7a1f27eb426fed9d7"
+    }
+  }
+}

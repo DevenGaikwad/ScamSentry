@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test'
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import benchmark from '../../src/benchmark.json' with { type: 'json' }
+import comparison from '../../src/v6-comparison.json' with { type: 'json' }
 
 const evidence = join(process.cwd(), '../assets/evidence/v3/browser')
 const canary = 'FICTIONAL_PRIVATE_CANARY_V3_8KQ'
@@ -41,24 +42,27 @@ test('public routes, native history, not-found and exact creator credit', async 
   await capture(page, 'not-found')
 })
 
-test('the latest evidence leads with the matched hybrid result and identifies the serving model', async ({ page }) => {
+test('the evidence leads with the verified V6 result and identifies the serving model', async ({ page }) => {
   await page.goto('/evidence')
-  const lead = page.getByRole('region', { name: 'Hybrid logistic regression · macro F1' })
-  await expect(lead.locator('.benchmark-number')).toHaveText('91.87%')
+  const lead = page.getByRole('region', { name: 'V6 browser model · macro F1' })
+  await expect(lead.locator('.benchmark-number')).toHaveText(comparison.rows[0][2])
   await expect(lead).toContainText('90.00% macro F1')
   await expect(lead).toContainText('861 known development messages across 813 groups')
-  await expect(lead).toContainText('C2 serves the live analyzer')
-  await expect(lead).toContainText('−0.38 to +4.47 percentage points')
-  const table = page.getByRole('table', { name: 'V5 model comparison on known development' })
-  await expect(table.getByRole('row', { name: /^Macro F1/ }).getByRole('cell')).toHaveText(['90.00%', '91.87%'])
-  await expect(table.getByRole('row', { name: /^Accuracy/ }).getByRole('cell')).toHaveText(['97.10%', '97.56%'])
+  await expect(lead).toContainText('V6 serves the browser analyzer')
+  await expect(lead).toContainText('Independent validation is pending')
+  await expect(lead).toContainText(`${comparison.interval_pp[0]} to ${comparison.interval_pp[1]} percentage points`)
+  const table = page.getByRole('table', { name: 'V6 browser model comparison on known development' })
+  await expect(table.getByRole('row', { name: /^Macro F1/ }).getByRole('cell')).toHaveText(['90.00%', '92.62%'])
+  await expect(table.getByRole('row', { name: /^Accuracy/ }).getByRole('cell')).toHaveText(['97.10%', '97.79%'])
+  await expect(table.getByRole('row', { name: /^Smishing-like precision/ }).getByRole('cell')).toHaveText(['88.31%', '90.91%'])
+  await expect(table.getByRole('row', { name: /^Smishing-like recall/ }).getByRole('cell')).toHaveText(['90.67%', '93.33%'])
   await expect(table.getByRole('row', { name: /^Smishing-like false positives/ }).getByRole('cell')).toHaveText(['9', '7'])
   await page.getByText('Matched development confusion matrices', { exact: true }).click()
   const baselineCounts = page.getByRole('table', { name: 'C2 baseline · known development · 861 messages' })
-  const hybridCounts = page.getByRole('table', { name: 'Hybrid logistic regression · known development · 861 messages' })
+  const hybridCounts = page.getByRole('table', { name: 'V6 browser model · known development · 861 messages' })
   await expect(baselineCounts.locator('tbody td')).toHaveText(['720', '3', '2', '725', '6', '48', '7', '61', '1', '6', '68', '75'])
-  await expect(hybridCounts.locator('tbody td')).toHaveText(['721', '1', '3', '725', '6', '51', '4', '61', '1', '6', '68', '75'])
-  await expect(page.getByRole('link', { name: 'View the V5 study figures' })).toHaveAttribute('href', /#v5-development-figures$/)
+  await expect(hybridCounts.locator('tbody td')).toHaveText(['721', '1', '3', '725', '6', '51', '4', '61', '0', '5', '70', '75'])
+  await expect(page.getByRole('link', { name: 'Read the V6 release evidence' })).toHaveAttribute('href', /ML_V6_WEB_RELEASE\.md$/)
   await expect(page.getByText(/Archived C2 held-out test under/)).toContainText('Macro F1 90.38%')
   await expect(page.getByRole('link', { name: 'Open the comparison in Colab' })).toHaveAttribute('href', /colab\.research\.google\.com.*ScamSentry_ML_Evidence\.ipynb/)
 })

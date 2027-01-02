@@ -38,3 +38,13 @@ PYTHONPATH=ml/src python -m scamsentry_ml.reliability_evidence --run-dir ml/arti
 ~~~
 
 If the primary publisher is unavailable, place a permitted byte-identical CSV at **ml/data/raw/Dataset_5971.csv**. The loader checks the registered digest and the identities of each admitted row. Run names are unique and the runner rejects an existing output folder. Numeric model files and raw inputs stay in ignored private paths. The research evaluator writes aggregates, calibration evidence and run provenance. [Protocol](../docs/ML_V5_PROTOCOL.md) · [Results](../docs/ML_V5_RESULTS.md)
+
+## Reproduce the V6 research study
+
+Use the verified publisher CSV already registered for V5 and the existing ML lockfile. The V6 runner stages its own private bundles, checks paired development evidence and leaves the historical test sealed. Use a fresh run name. [Protocol](../docs/ML_V6_RESEARCH_PROTOCOL.md) · [Results](../docs/ML_V6_RESULTS.md)
+
+```bash
+python -m pip install -r ml/requirements-lock.txt
+python scripts/fetch_source.py
+PYTHONPATH=ml/src python -m scamsentry_ml.research_v6 --run v6-reproduction-01
+```

@@ -1,10 +1,12 @@
 {
-  "schema_version": 1,
-  "model_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
-  "model_id": "ss-char-lr-0.1.0",
-  "protocol_id": "ss-group-v1",
-  "evaluation_report": "../runs/baseline_char_lr_001/final_test.json",
+  "schema_version": 2,
+  "model_sha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+  "model_id": "ss-web-v6-d",
+  "protocol_id": "ss-v6-web-development-v1",
+  "evaluation_report": "ml/artifacts/v6/web-release-20270101/evaluation.json",
+  "analysis_policy": "ordinal_v2",
+  "feature_keys": "fnv1a64-ascii-v1",
   "format": "utf8-json-float64",
-  "byte_size": 2369544,
-  "asset_path": "/model/model-14927b442dc9f33a.json"
+  "byte_size": 3108266,
+  "asset_path": "/model/model-3ec693318f4f666d.json"
 }

@@ -1,0 +1,97 @@
+{
+  "utc": "2027-01-01T10:50:17.695349+00:00",
+  "source_base": "32f1af50dc86f14d3af35385189dc6309bf14ad1",
+  "research_program": {
+    "protocol": "ss-reliability-v6-group-representatives-01",
+    "v5_registry": "configs/reliability_v5.json",
+    "reference_study": "artifacts/v5/reliability_20261209_01/summary.json",
+    "seed": 42,
+    "folds": 3,
+    "threads": 2,
+    "maximum_fits": 56,
+    "wall_seconds": 960,
+    "bootstrap_repetitions": 4000,
+    "learning_fractions": [
+      0.5,
+      0.75
+    ],
+    "minimum_slice_per_class": 20,
+    "reference_recipes": [
+      "control",
+      "hybrid",
+      "hybrid_margin"
+    ],
+    "challengers": [
+      {
+        "name": "hybrid_compact",
+        "family": "hybrid",
+        "loss": "logistic",
+        "weights": [
+          1.0,
+          0.5
+        ],
+        "C": 3,
+        "min_df": 2,
+        "budget": 12000
+      },
+      {
+        "name": "hybrid_word_weighted",
+        "family": "hybrid",
+        "loss": "logistic",
+        "weights": [
+          0.8,
+          1.15
+        ],
+        "C": 4,
+        "min_df": 2,
+        "budget": 24000
+      },
+      {
+        "name": "nb_ratio_char",
+        "family": "char",
+        "loss": "nb_ratio",
+        "C": 2,
+        "min_df": 2,
+        "budget": 20000
+      },
+      {
+        "name": "nb_ratio_hybrid",
+        "family": "hybrid",
+        "loss": "nb_ratio",
+        "weights": [
+          1.0,
+          0.75
+        ],
+        "C": 4,
+        "min_df": 2,
+        "budget": 26000
+      }
+    ]
+  },
+  "input_sha256": {
+    "csv": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e",
+    "split": "34781f082c5b76e75b8ada075a7dec1385e90f58d104444a4810e1491ead6cf9",
+    "champion": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa"
+  },
+  "implementation_sha256": {
+    "reliability_v6.json": "06d7419de3661787930b4497d44ab847c4d55cdca7449e6ebf9c77403a7202bb",
+    "ML_V6_RESEARCH_PROTOCOL.md": "f9b28628540922d443b114bd72f3c39191ddb276f79dae03854cb8c6bc67a8fc",
+    "research_v6.py": "641646763106dc23e90cb7ad7ed68798c1158231d7e1e747b2e42128d6efdac9",
+    "research_v4.py": "9e83b61be76f3cd417669c5b279670129cc2f3acd1b59bcbc275eb78e443ec43",
+    "requirements-lock.txt": "fa293d6b860ca296ab8ef64b54ed635e5b024c290bffda46ab2ad90ed77854dc"
+  },
+  "python": "3.12.16",
+  "architecture": "x86_64",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "threads": 2,
+  "external_requirements": {
+    "min_macro_gain": 0.02,
+    "min_smishing_recall": 0.9,
+    "min_smishing_recall_lower": 0.85,
+    "max_ordinary_high": 0.01,
+    "max_ordinary_high_upper": 0.02,
+    "max_ordinary_high_delta_upper": 0.005
+  },
+  "independent_evaluation": "no admitted cohort"
+}

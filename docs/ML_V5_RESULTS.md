@@ -1,5 +1,7 @@
 # ScamSentry offline model reliability study
 
+This report records the earlier V5 checkpoint, when C2 served both platforms. [Current browser release](ML_V6_WEB_RELEASE.md)
+
 The 9 December 2026 experiment completed **28 model fits** on the frozen ss-group-v1 partitions. The 10 December diagnostics used the saved estimators. The live browser and Android app serve **ss-char-lr-0.1.0**. Their manifests bind the classifier by ID and SHA-256, so new weights require a change to protected client assets. Production adoption is held. [Protocol](ML_V5_PROTOCOL.md) · [Fit evidence](../ml/artifacts/v5/reliability_20261209_01/summary.json) · [Diagnostics](../ml/artifacts/v5/reliability_20261209_01/diagnostics.json)
 
 ## Population and training

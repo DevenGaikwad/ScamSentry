@@ -1,0 +1,56 @@
+{
+  "A": {
+    "model_id": "ss-offline-v6-a",
+    "schema_version": 1,
+    "byte_size": 2369657,
+    "model_sha256": "fe62f7184f8fd9d9bace79f989ba765fb718d86569a55a653512ddada7db2057",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  },
+  "B": {
+    "model_id": "ss-offline-v6-b",
+    "schema_version": 1,
+    "byte_size": 2368322,
+    "model_sha256": "5403ccca0d14982250de4858433b0aa0c241b0801fb794a943e8489aef3b5eb6",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  },
+  "C": {
+    "model_id": "ss-offline-v6-c",
+    "schema_version": 2,
+    "byte_size": 4218961,
+    "model_sha256": "299826378eb55b6d405c7cd7d0225735909027505445d0b8c06dafd682bf789a",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  },
+  "D": {
+    "model_id": "ss-offline-v6-d",
+    "schema_version": 2,
+    "byte_size": 4080072,
+    "model_sha256": "15d6ba32ff953ad1b24d80efe993927b9bba88f5ed3fb3ea6bb2634edea707e1",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  },
+  "V5_hybrid_refit": {
+    "model_id": "ss-offline-v6-v5-hybrid-refit",
+    "schema_version": 2,
+    "byte_size": 4982264,
+    "model_sha256": "dac88135ea0aa5cb79b7d82ce1880567171b5df4eafecbf8b7288a051463f206",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  },
+  "V5_margin_refit": {
+    "model_id": "ss-offline-v6-v5-margin-refit",
+    "schema_version": 2,
+    "byte_size": 4777268,
+    "model_sha256": "2db32fa6168ebfbb9f2e23f3146d275452fa0123351e2b1a8b80490ec3457bdc",
+    "format": "utf8-json-float64",
+    "promotion_status": "research_only",
+    "analysis_policy": "ordinal_v2"
+  }
+}

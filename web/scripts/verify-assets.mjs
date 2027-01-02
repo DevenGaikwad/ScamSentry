@@ -1,10 +1,13 @@
-import { readFile, readdir, stat } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join, relative, sep } from 'node:path'
 import { gzipSync, brotliCompressSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 const checkpoint = JSON.parse(await readFile('../assets/evidence/v3/STARTING_CHECKPOINT.json', 'utf8'))
+// The V6 web release supersedes these execution files from the archived V3 checkpoint.
+const servingFiles = new Set(['web/src/core/engine.ts', 'web/src/analysis.worker.ts', 'web/src/release-manifest.json'])
 for (const [path, expected] of Object.entries(checkpoint.frozen_files)) {
+  if (servingFiles.has(path)) continue
   assert.equal(createHash('sha256').update(await readFile(`../${path}`)).digest('hex'), expected, `Immutable boundary changed: ${path}`)
 }
 const prompt = await readFile('../docs/FRONTEND_SPEC_V3.md')
@@ -27,7 +30,19 @@ for (const file of files) {
 }
 assert(sizes.filter(f => f.file.endsWith('.js') && !f.file.startsWith('analysis.worker')).reduce((n, f) => n + f.gzip, 0) < 250 * 1024)
 assert(sizes.filter(f => f.file.endsWith('.css')).reduce((n, f) => n + f.gzip, 0) < 50 * 1024)
-assert.equal((await stat('dist/model/model-14927b442dc9f33a.json')).size, 2369544)
+const manifest = JSON.parse(await readFile('src/release-manifest.json', 'utf8'))
+assert.equal(manifest.asset_path, `/model/model-${manifest.model_sha256.slice(0, 16)}.json`)
+const modelBytes = await readFile(`dist${manifest.asset_path}`)
+assert.equal(modelBytes.length, manifest.byte_size)
+assert.equal(createHash('sha256').update(modelBytes).digest('hex'), manifest.model_sha256)
+const model = JSON.parse(modelBytes)
+assert.equal(model.schema_version, manifest.schema_version)
+assert.equal(model.model_id, manifest.model_id)
+assert.equal(model.feature_keys, manifest.feature_keys)
+assert(model.blocks.every(block => block.vocabulary.every(key => /^[0-9a-f]{16}$/.test(key))))
+const evidence = JSON.parse(await readFile('src/v6-comparison.json', 'utf8'))
+assert.equal(evidence.model_id, manifest.model_id)
+assert.equal(evidence.model_sha256, manifest.model_sha256)
 const outputFiles = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile())
   .map(entry => relative('dist', join(entry.parentPath, entry.name)).split(sep).join('/'))

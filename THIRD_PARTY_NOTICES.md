@@ -4,7 +4,8 @@ This file does not replace applicable upstream licences. No endorsement is impli
 
 | Component | Attribution / terms | Distribution |
 |---|---|---|
-| Primary training corpus | Sandhya Mishra; Devpriya Soni (2022), Mendeley Data V1, DOI 10.17632/f45bkkt8pr.1. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Raw corpus excluded. Bundled trained model derives from minimized, normalized, deduplicated and grouped records; this attribution accompanies that artifact. |
+| Primary training corpus | © Sandhya Mishra and Devpriya Soni (2022), [Mendeley Data V1](https://doi.org/10.17632/f45bkkt8pr.1). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Models derive from minimized, normalized, deduplicated and grouped records. V6 additionally screens features, fits a release-specific head and calibrates it. |
+| SCOWL 2020.12.07 | Kevin Atkinson and contributors. [Pinned upstream archive](https://downloads.sourceforge.net/project/wordlist/SCOWL/2020.12.07/scowl-2020.12.07.tar.gz) · [Copyright and permissions](assets/licenses/SCOWL-2020.12.07.txt) | Used during V6 training to screen lexical features and likely names. The browser asset contains numeric feature indices. |
 | Archivo | Archivo Project Authors, SIL OFL 1.1 | Bundled web font and static Latin Android display instance |
 | Geist Mono | Geist Project Authors, SIL OFL 1.1 | Bundled web and static Latin Android metadata fonts |
 | AndroidX / Compose / Room / DataStore | Android Open Source Project, Apache 2.0 | Gradle-resolved app dependencies; preserve dependency notices |

@@ -1,4 +1,12 @@
-# Model card: ss-char-lr-0.1.0
+# ScamSentry model cards
+
+## Browser V6 · ss-web-v6-d
+
+The browser research preview uses character 3–5-grams and word 1–2-grams, separately L2-normalized TF–IDF blocks, block weights 0.8 and 1.15, class-balanced multinomial logistic regression, and a scalar temperature fit on separate calibration groups. The worker validates the released schema-2 bytes and keeps the existing `ordinal_v2` warning policy. The release refit used one representative per training group and restricted features to recurring terms after local identifier screening. The numeric export uses 64-bit feature indices.
+
+On 861 known development messages across 813 groups, the released model scored **92.62% macro F1**, **97.79% accuracy**, **90.91% smishing-like precision**, and **93.33% smishing-like recall**. The cohort is historical and previously studied. The independent evaluation and contemporary language/campaign limits remain open. The browser release report gives the exact checksum, evidence and scope. [V6 web release report](ML_V6_WEB_RELEASE.md)
+
+## Android C2 and archived browser baseline · ss-char-lr-0.1.0
 
 Research preview for English short-message resemblance, not authentication or guaranteed scam detection. Owner/integration: Deven Sachin Gaikwad. Version 0.1.0. Prepared 16 November 2026.
 
@@ -24,4 +32,8 @@ New exploratory word/character/hybrid comparisons are documented in [MODEL_COMPA
 
 ## V5 offline comparison · 10 December 2026
 
-The live model card applies to the original C2 artifact. The completed V5 study compared 28 fits from the same historical source using training-group cross-validation, distinct calibration groups and known development. The strongest observed development macro F1 was 91.87% with character/word logistic regression. The archived test metrics above describe the serving model. The web and Android manifests bind that serving classifier to the exact digest. The follow-up reproduced the V5 comparison and retained C2 pending independent validation and public artifact clearance. [V5 results](ML_V5_RESULTS.md) · [Promotion verification](ML_V5_PROMOTION_CHECK.md)
+The V5 study compared 28 fits from the same historical source using training-group cross-validation, distinct calibration groups and known development. Its strongest observed development macro F1 was 91.87% with character/word logistic regression. The V5 checkpoint retained C2. [V5 results](ML_V5_RESULTS.md) · [V5 promotion verification](ML_V5_PROMOTION_CHECK.md)
+
+## V6 research · 1 January 2027
+
+The original V6 arm D reached 92.62% macro F1 on known development using a private schema-2 export. Its warning tradeoffs, refitted V5 comparison and qualification gaps remain part of the historical study. [V6 study results](ML_V6_RESULTS.md)

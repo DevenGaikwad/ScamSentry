@@ -24,3 +24,7 @@ Aggregate length, script/quality heuristic, source URL presence and designated-g
 The offline study used the exact registered Mishra–Soni CSV. After the primary publisher download returned HTTP 403, the private recovered copy passed the registered SHA-256 and the frozen per-record checks. The reviewed additional sources supplied zero training rows and zero independent evaluation groups. The machine-readable record states dispositions by purpose, including derived-weight release. [Source review](../ml/manifests/reliability_v5_sources.json) · [V5 results](ML_V5_RESULTS.md)
 
 The promotion follow-up reviewed metadata for five additional published collections. None qualified for the current independent three-class study, and the existing aggregate-only public scope still applies to V5. [Follow-up source decisions](ML_V5_PROMOTION_CHECK.md#source-review)
+
+## V6 browser derivative
+
+The published V6 browser artifact uses the registered Mishra–Soni corpus and a private training run. The release screened feature support across training groups, encoded numeric indices and excluded original messages and literal vocabulary. The source is published by Sandhya Mishra and Devpriya Soni under CC BY 4.0. SCOWL supported lexical screening. [Browser release methodology](ML_V6_WEB_RELEASE.md) · [Dataset and licence](https://doi.org/10.17632/f45bkkt8pr.1) · [Additional notices](../THIRD_PARTY_NOTICES.md)

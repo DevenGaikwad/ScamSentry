@@ -39,3 +39,11 @@ The builder verifies the split and processed-data digests, then cross-checks lab
 Set **RUN_TRAINING_DEMO** in the notebook when you want to run a separate C2 fit. Use a Python 3.12 CPU runtime with access to GitHub, PyPI and the registered dataset publisher. If the publisher download fails, set **TRAINING_CSV** to a runtime copy of the exact registered CSV. The SHA-256 check applies to either route. Training recreates the frozen split and uses an isolated pinned environment. The aggregate **optional_training_demo.json** records the run ID, checked hashes, development metrics, calibration scope and runtime versions. The temporary checkout and trained files are cleaned up when the cell completes.
 
 For a short faculty demo, start with the V5 comparison table and matched confusion matrices. Use the split chart to explain which records went into training, calibration, development and the historical test. Then show the training correlation and the archived C2 confusion and OCR-like robustness figures with their original scopes. [Matched confusion figure](../../assets/evidence/ml-v5/12_v5_development_confusion.png)
+
+## V6 research appendix
+
+The canonical notebook preserves its V5 cells and adds a CPU-only V6 appendix using checksum-verified aggregates. It compares the exact C2 shipping model, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. New charts and CSVs use a separate `v6/` output directory. This section describes research. The current web analyzer serves C2. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
+
+## V6 browser release appendix
+
+The final public notebook section checks the exact browser release evidence by SHA-256, displays its comparison with C2 and exports a separate metrics CSV and figure. It distinguishes release-model evidence from the original private V6 arm D and the archived C2 test. [Release report](../../docs/ML_V6_WEB_RELEASE.md)

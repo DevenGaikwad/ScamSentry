@@ -1,8 +1,8 @@
 # Current continuation checkpoint
 
-ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/). Its Evidence page presents the V5 matched comparison of C2 and hybrid logistic regression. Android 0.3.0-preview, versionCode 3, is published. The live analyzer uses the verified C2 bundle, `ss-char-lr-0.1.0`.
+ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](https://scamsentry-inspect.vercel.app/). Its Evidence page presents the matched V6 browser comparison with C2. The browser release uses `ss-web-v6-d`. Android 0.3.0-preview, versionCode 3, continues to use C2 `ss-char-lr-0.1.0`.
 
-- [Live model comparison](https://scamsentry-inspect.vercel.app/evidence) · [V5 development figures](../README.md#v5-development-figures)
+- [Live model comparison](https://scamsentry-inspect.vercel.app/evidence) · [V6 browser release](ML_V6_WEB_RELEASE.md)
 - [V5 comparison release](https://github.com/DevenGaikwad/ScamSentry/pull/6) · [Deployment and verification](WEB_DEPLOYMENT.md)
 - [Native preview and checksums](https://github.com/DevenGaikwad/ScamSentry/releases/tag/v0.3.0-preview)
 - [Native acceptance and open device checks](V4_ACCEPTANCE.md)
@@ -10,9 +10,13 @@ ScamSentry browser 0.4.0 is live at [https://scamsentry-inspect.vercel.app/](htt
 
 Distribution is complete within the research preview scope. Physical Android device work and independent prospective model evaluation are tracked as open. The legacy hostname redirects to the preferred origin, and repository pushes require the separate precompiled Vercel upload.
 
+## V6 offline research checkpoint · 1 January 2027
+
+The original offline V6 study completed 54 fits and froze its selected arm before scoring known development. It reached 92.62% macro F1 against 90.00% for C2. That checkpoint kept C2 on both platforms. The later browser release uses a separately screened and refitted derivative. [V6 results](ML_V6_RESULTS.md)
+
 ## V5 offline research checkpoint · 10 December 2026
 
-The offline study completed 28 documented fits. On previously studied development cases, hybrid logistic regression scored 91.87% macro F1. The training-fold selection chose the hybrid SVM, which scored 90.42% macro F1 and missed 10 of 75 smishing-like messages on that development set. The shipped reference scored 90.00% with seven misses. The follow-up verified score parity and reproduced the paired comparison. Promotion requires an eligible new independent cohort and clearance for public weights. The Vercel site and Android preview still serve the checksum-bound C2 model. [Research results](ML_V5_RESULTS.md) · [Current promotion decision](ML_V5_PROMOTION_CHECK.md)
+The offline study completed 28 documented fits. On previously studied development cases, hybrid logistic regression scored 91.87% macro F1. The training-fold selection chose the hybrid SVM, which scored 90.42% macro F1 and missed 10 of 75 smishing-like messages on that development set. The shipped reference scored 90.00% with seven misses. The follow-up verified score parity and reproduced the paired comparison. Promotion requires an eligible new independent cohort and clearance for public weights. At that checkpoint, the website and Android preview served the checksum-bound C2 model. [Research results](ML_V5_RESULTS.md) · [Current promotion decision](ML_V5_PROMOTION_CHECK.md)
 
 ## Historical v3.1 continuation checkpoint
 

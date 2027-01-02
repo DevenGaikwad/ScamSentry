@@ -1,0 +1,65 @@
+{
+  "node": "24.24.0",
+  "results": [
+    {
+      "key": "shipped",
+      "schema": 1,
+      "model_id": "ss-char-lr-0.1.0",
+      "artifact_sha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+      "cases": 869,
+      "classDifferences": 0,
+      "normDifferences": 0,
+      "activeDifferences": 0,
+      "policyDifferences": 0,
+      "maxProbabilityDelta": 2.1649348980190553e-15,
+      "maxLogitDelta": 9.769962616701378e-15,
+      "maxNormDelta": 1.4210854715202004e-13,
+      "productionLoaderAccepts": true,
+      "node_warm_ms": {
+        "p50": 0.21096299999999246,
+        "p95": 0.9903560000000198,
+        "p99": 1.7663149999998495
+      }
+    },
+    {
+      "key": "C",
+      "schema": 2,
+      "model_id": "ss-offline-v6-c",
+      "artifact_sha256": "299826378eb55b6d405c7cd7d0225735909027505445d0b8c06dafd682bf789a",
+      "cases": 869,
+      "classDifferences": 0,
+      "normDifferences": 0,
+      "activeDifferences": 0,
+      "policyDifferences": 0,
+      "maxProbabilityDelta": 9.992007221626409e-16,
+      "maxLogitDelta": 7.993605777301127e-15,
+      "maxNormDelta": 1.1102230246251565e-15,
+      "productionLoaderAccepts": false,
+      "node_warm_ms": {
+        "p50": 0.28680500000018583,
+        "p95": 1.246045000000322,
+        "p99": 2.164162999999917
+      }
+    },
+    {
+      "key": "D",
+      "schema": 2,
+      "model_id": "ss-offline-v6-d",
+      "artifact_sha256": "15d6ba32ff953ad1b24d80efe993927b9bba88f5ed3fb3ea6bb2634edea707e1",
+      "cases": 869,
+      "classDifferences": 0,
+      "normDifferences": 0,
+      "activeDifferences": 0,
+      "policyDifferences": 0,
+      "maxProbabilityDelta": 1.1102230246251565e-15,
+      "maxLogitDelta": 6.217248937900877e-15,
+      "maxNormDelta": 8.881784197001252e-16,
+      "productionLoaderAccepts": false,
+      "node_warm_ms": {
+        "p50": 0.30902800000012576,
+        "p95": 1.029323000000204,
+        "p99": 2.3595729999997275
+      }
+    }
+  ]
+}
