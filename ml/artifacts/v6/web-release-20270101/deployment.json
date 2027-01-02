@@ -1,0 +1,60 @@
+{
+  "date_local": "2027-01-02",
+  "time_zone": "Asia/Kolkata",
+  "scope": "Owner-approved browser research preview",
+  "bundle_model": "ss-web-v6-d",
+  "analysis_policy": "ordinal_v2",
+  "build_source": "2461d1fa27d3f3995356043f620e32fb89d6efe5",
+  "build_source_tree": "5ce8e06321ae9082dced9df207134ee6436f4313",
+  "vercel_project": "scamsentry",
+  "preview_deployment": "dpl_4JM4LVXsCjnrGzicrvWdKPCj9Ezv",
+  "production_deployment": "dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS",
+  "rollback_deployment": "dpl_FYgj2BMEvkJDb5DF7XWfLfLiHjJV",
+  "packaging": "Verified static files with the existing deployment configuration",
+  "staged_file_input_count": 29,
+  "production_http": {
+    "origin": "https://scamsentry-inspect.vercel.app",
+    "files_checked": 28,
+    "matching": 28,
+    "mismatch": [],
+    "model_sha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+    "model_bytes": 3108266,
+    "immutable_cache": true,
+    "security_headers": true,
+    "legacy_redirect": {
+      "status": 307,
+      "location": "https://scamsentry-inspect.vercel.app/evidence?source=v6-verification&read=1"
+    }
+  },
+  "live_browser": {
+    "route": "/analyze",
+    "fixture": "Built-in fictional class reminder",
+    "risk": "Lower observed risk",
+    "verified_model": "ss-web-v6-d",
+    "policy": "ordinal_v2",
+    "class_estimates_rendered": true,
+    "redacted_preview_verified": true,
+    "evidence_metrics_and_attribution_verified": true
+  },
+  "local_verification": {
+    "python_tests_passed": 85,
+    "web_unit_tests_passed": 89,
+    "production_build_passed": true,
+    "worker_parity_cases": 869,
+    "worker_decision_or_feature_count_differences": 0,
+    "browser_suite_initial": {
+      "passed": 66,
+      "failed": 3
+    },
+    "mobile_motion_failure_retest": "Passed on C2 and V6",
+    "firefox_motion_failures": "Both reproduced on C2",
+    "protected_css_sha256": "a17ac923912cebd350ad5be67b6a617ea53ab6055b7b85b92b62a8e0d13c0470",
+    "npm_audit_reported_total": 0,
+    "colab_notebook_local_cpu_cells_executed": 14
+  },
+  "android": {
+    "download": "v0.3.0-preview",
+    "model": "ss-char-lr-0.1.0",
+    "uses_existing_apk": true
+  }
+}

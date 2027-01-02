@@ -8,6 +8,8 @@ The standalone Vercel project `scamsentry` serves the preferred address on Hobby
 
 Use a passing precompiled browser artifact and the existing hosting configuration for future releases. Keep the prior healthy deployment as rollback and verify the live alias, worker, model, static files and paths after publishing.
 
+The V6 deployment is `dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS`. The exact staged static files were promoted through the existing project. All 28 public responses matched the tested build. A fresh live browser analysis loaded V6, displayed class estimates, and produced a redacted preview. The deployed Evidence page and legacy redirect were verified. [V6 production receipt](../ml/artifacts/v6/web-release-20270101/deployment.json)
+
 ## Historical v3.1 motion deployment
 
 The earlier deployment `dpl_DPMbrs8DMDG7nni1AKRZNSRsaQCV` served browser 0.3.1 from tested source `f9eb62f13f68f79da5a6a212bd9c817e1f6c3d05` and merged source `3766d195c41e793e66edcbf472432f766c0e27d5`. The recovered CI artifact SHA-256 was `e753319ebed0ce4f64da5e3df2e94fa90247b160b35dfa61fea5a0c36c55e110`. All 27 public files matched CI bytes, including the worker and model. The recorded probes verified 404 responses and the path-preserving legacy 307. [Release evidence](../assets/evidence/v3/motion/final/RELEASE_VERIFICATION.json) · [Public verification](../assets/evidence/v3/motion/final/PUBLIC_HTTP_VERIFICATION.json)
