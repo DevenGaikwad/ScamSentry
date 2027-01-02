@@ -30,6 +30,10 @@ for (const file of files) {
 }
 assert(sizes.filter(f => f.file.endsWith('.js') && !f.file.startsWith('analysis.worker')).reduce((n, f) => n + f.gzip, 0) < 250 * 1024)
 assert(sizes.filter(f => f.file.endsWith('.css')).reduce((n, f) => n + f.gzip, 0) < 50 * 1024)
+// Already-open tabs from the preceding release request this immutable worker on first use.
+const previousWorker = await readFile('dist/assets/analysis.worker-RwoWKVhw.js')
+assert.equal(createHash('sha256').update(previousWorker).digest('hex'),
+  '0f1071fb13024ec2a45dd3397e6f62ffdf915fc1ffca9dd5227a54efed8f8304')
 const manifest = JSON.parse(await readFile('src/release-manifest.json', 'utf8'))
 assert.equal(manifest.asset_path, `/model/model-${manifest.model_sha256.slice(0, 16)}.json`)
 const modelBytes = await readFile(`dist${manifest.asset_path}`)

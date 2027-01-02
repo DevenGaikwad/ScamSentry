@@ -2,3 +2,5 @@
 *.json text eol=lf
 *.sh text eol=lf
 gradlew text eol=lf
+# The archived rollout worker is checked against its published bytes.
+web/public/assets/analysis.worker-RwoWKVhw.js -text -diff

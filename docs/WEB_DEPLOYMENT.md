@@ -10,6 +10,10 @@ Use a passing precompiled browser artifact and the existing hosting configuratio
 
 The V6 deployment is `dpl_7yZ5vJqUbvy7yn4gjohsy1VLK6AS`. The exact staged static files were promoted through the existing project. All 28 public responses matched the tested build. A fresh live browser analysis loaded V6, displayed class estimates, and produced a redacted preview. The deployed Evidence page and legacy redirect were verified. [V6 production receipt](../ml/artifacts/v6/web-release-20270101/deployment.json)
 
+### Previously open browser tabs
+
+The first V6 deployment omitted the previous C2 worker. A C2 page already open at the rollout could fail on its first analysis because the page loads that worker only at first use. The compatibility package retains the exact `analysis.worker-RwoWKVhw.js` bytes published by the preceding deployment. The build verifies its SHA-256, and the browser suite verifies that the worker starts with the matching C2 bundle. Fresh or reloaded pages reference the existing V6 worker and model. The static model and worker identifiers are content-addressed, and the HTML routes revalidate on navigation.
+
 ## Historical v3.1 motion deployment
 
 The earlier deployment `dpl_DPMbrs8DMDG7nni1AKRZNSRsaQCV` served browser 0.3.1 from tested source `f9eb62f13f68f79da5a6a212bd9c817e1f6c3d05` and merged source `3766d195c41e793e66edcbf472432f766c0e27d5`. The recovered CI artifact SHA-256 was `e753319ebed0ce4f64da5e3df2e94fa90247b160b35dfa61fea5a0c36c55e110`. All 27 public files matched CI bytes, including the worker and model. The recorded probes verified 404 responses and the path-preserving legacy 307. [Release evidence](../assets/evidence/v3/motion/final/RELEASE_VERIFICATION.json) · [Public verification](../assets/evidence/v3/motion/final/PUBLIC_HTTP_VERIFICATION.json)

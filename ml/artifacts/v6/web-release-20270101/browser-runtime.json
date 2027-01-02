@@ -1,0 +1,121 @@
+{
+  "browser": "159.0.8154.6",
+  "platform": "linux",
+  "architecture": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "scope": "Single host, alternated release order, fresh browser context per cold run, exact compiled workers, fictional English inputs.",
+  "fixtureCodePoints": [
+    59,
+    151,
+    3599
+  ],
+  "sameOriginGetsOnly": true,
+  "releases": [
+    {
+      "worker": "/assets/analysis.worker-RwoWKVhw.js",
+      "modelPath": "/model/model-14927b442dc9f33a.json",
+      "id": "ss-char-lr-0.1.0",
+      "modelSha256": "14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa",
+      "modelBytes": 2369544,
+      "workerSha256": "0f1071fb13024ec2a45dd3397e6f62ffdf915fc1ffca9dd5227a54efed8f8304",
+      "modelGzipBytes": 626401,
+      "coldWorkerTotalMs": {
+        "samples": 10,
+        "p50": 217.8,
+        "p95": 306.7,
+        "p99": 306.7
+      },
+      "coldModelRequestMs": {
+        "samples": 10,
+        "p50": 99.343,
+        "p95": 196.535,
+        "p99": 196.535
+      },
+      "coldNonScoringMs": {
+        "samples": 10,
+        "p50": 160.1,
+        "p95": 295.9,
+        "p99": 295.9
+      },
+      "warmAnalysisMs": [
+        {
+          "samples": 100,
+          "p50": 0.4,
+          "p95": 1.4,
+          "p99": 2.5
+        },
+        {
+          "samples": 100,
+          "p50": 0.6,
+          "p95": 2.3,
+          "p99": 6.9
+        },
+        {
+          "samples": 100,
+          "p50": 5.5,
+          "p95": 13.7,
+          "p99": 18.1
+        }
+      ],
+      "warmWorkerTotalMs": {
+        "samples": 300,
+        "p50": 0.8,
+        "p95": 8.6,
+        "p99": 15.6
+      }
+    },
+    {
+      "worker": "/assets/analysis.worker-pEnb2a6j.js",
+      "modelPath": "/model/model-3ec693318f4f666d.json",
+      "id": "ss-web-v6-d",
+      "modelSha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+      "modelBytes": 3108266,
+      "workerSha256": "985fd71ad0809ec6ddb5279740a2d01acde2c8499850c9e85520eaa30810e03b",
+      "modelGzipBytes": 1121701,
+      "coldWorkerTotalMs": {
+        "samples": 10,
+        "p50": 349.5,
+        "p95": 534.4,
+        "p99": 534.4
+      },
+      "coldModelRequestMs": {
+        "samples": 10,
+        "p50": 211.839,
+        "p95": 354.91,
+        "p99": 354.91
+      },
+      "coldNonScoringMs": {
+        "samples": 10,
+        "p50": 335.1,
+        "p95": 523.6,
+        "p99": 523.6
+      },
+      "warmAnalysisMs": [
+        {
+          "samples": 100,
+          "p50": 0.5,
+          "p95": 2.9,
+          "p99": 3.6
+        },
+        {
+          "samples": 100,
+          "p50": 0.9,
+          "p95": 3.7,
+          "p99": 5.4
+        },
+        {
+          "samples": 100,
+          "p50": 8.5,
+          "p95": 33.3,
+          "p99": 49.8
+        }
+      ],
+      "warmWorkerTotalMs": {
+        "samples": 300,
+        "p50": 1.3,
+        "p95": 17,
+        "p99": 40.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_path": "ml/artifacts/v6/web-release-20270101/evaluation.json",
+  "source_sha256": "6e2482a88e41f300438998d595eef8faf8e9a5a1d97f5d19ae8853b854fc9dff",
+  "model_id": "ss-web-v6-d",
+  "model_sha256": "3ec693318f4f666dfb378175a3ecd8c7910eefebc94ec28f6caadee8b2fb365c",
+  "cohort": "known development",
+  "rows": 861,
+  "groups": 813,
+  "files": {
+    "v6_web_comparison.csv": "b3c8e11cdc9690caa960471a9c93340431db24be989c24b03f97bac27e72342a",
+    "v6_web_comparison.png": "a06ef649276d192989044332f046bd02ab218e307b473601ad471acc25b537cf",
+    "v6_web_ranking_and_calibration.png": "a9a632e24037c0f829b1b12954f4faf593620ada66a02e3d345dbf849d3e68b3",
+    "v6_web_class_metrics.csv": "88d2023fbc29342e1eb93e22394106f3659606355691a61160963d7570e2bcd5",
+    "v6_web_policy_counts.csv": "5bb6c10ef193bf48565d1aebc5aad7665b41beca0f1c09e3d0ab1dbae6dc805c"
+  },
+  "notebook_sha256": "3f5904f513f04798ec664e5d8d2a59f9e5e2e59b0643f72ba8068477d9091e94",
+  "code_cells_executed": 14,
+  "verified_cpu_paths": [
+    "fresh local execution from a checkout",
+    "fresh local execution from public GitHub aggregates"
+  ],
+  "figure_and_csv_bytes_match": true
+}
