@@ -1,6 +1,6 @@
 # ScamSentry V6 browser research release
 
-The browser release uses `ss-web-v6-d` and `ordinal_v2`. The Android 0.3.0-preview download uses C2 `ss-char-lr-0.1.0`. [Live analyzer](https://scamsentry-inspect.vercel.app/analyze) · [Live evidence](https://scamsentry-inspect.vercel.app/evidence) · [Android release](https://github.com/DevenGaikwad/ScamSentry/releases/tag/v0.3.0-preview)
+The browser release uses `ss-web-v6-d` and `ordinal_v2`. The Android 0.3.0-preview download uses C2 `ss-char-lr-0.1.0`. [Live analyzer](https://scamsentry-inspect.vercel.app/analyze) · [Live evidence](https://scamsentry-inspect.vercel.app/evidence) · [Current deployment receipt](../ml/artifacts/v6/web-release-20270101/post-release-deployment.json) · [Android release](https://github.com/DevenGaikwad/ScamSentry/releases/tag/v0.3.0-preview)
 
 ## Matched evaluation
 

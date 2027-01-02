@@ -42,8 +42,8 @@ For a short faculty demo, start with the V5 comparison table and matched confusi
 
 ## V6 research appendix
 
-The canonical notebook preserves its V5 cells and adds a CPU-only V6 appendix using checksum-verified aggregates. It compares the exact C2 shipping model, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. New charts and CSVs use a separate `v6/` output directory. This section describes research. The current web analyzer serves C2. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
+The CPU-only offline V6 appendix compares the exact C2 reference, the V5 hybrid refit and the four V6 ablation arms on the same 861 known development messages. Its checksum-verified charts and CSVs are exported under `v6/`. At this offline checkpoint, C2 served the browser. [V6 results](../../docs/ML_V6_RESULTS.md) · [V6 evidence](../../ml/artifacts/v6/v6-20270101-01/summary.json)
 
 ## V6 browser release appendix
 
-The final public notebook section checks the exact browser release evidence by SHA-256, displays its comparison with C2, with per-class results and a separate warning table. It exports two figures and three CSVs, including the smishing-like precision–recall curve and top-label calibration. It distinguishes release-model evidence from the original private V6 arm D and the archived C2 test. [Release report](../../docs/ML_V6_WEB_RELEASE.md)
+The final section checks the exact evidence for the live `ss-web-v6-d` model by SHA-256 and compares it with C2. It exports two figures and three CSVs covering smishing-like precision–recall, top-label calibration, per-class results and a separate warning table. The notebook was run through all 14 code cells locally on CPU with two input paths and identical exported figures and tables. [Release report](../../docs/ML_V6_WEB_RELEASE.md) · [Execution receipt](../../ml/artifacts/v6/web-release-20270101/notebook-post-release.json) · [Verified revision in Colab](https://colab.research.google.com/github/DevenGaikwad/ScamSentry/blob/9927fbea8a3ecb08a837fe7a22d9589d8458ac01/ml/notebooks/ScamSentry_ML_Evidence.ipynb)

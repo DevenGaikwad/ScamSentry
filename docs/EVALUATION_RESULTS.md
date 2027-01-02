@@ -1,6 +1,6 @@
-# Actual evaluation results — research preview
+# Archived C2 held-out evaluation
 
-Frozen model `ss-char-lr-0.1.0`. Protocol `ss-group-v1`. Final-test artifact SHA-256 `14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa`. All figures below are from saved aggregate files; this report does not rerun or retune the test.
+Frozen model `ss-char-lr-0.1.0`. Protocol `ss-group-v1`. Final-test artifact SHA-256 `14927b442dc9f33a35ad7086bd522b87e1110a73a6d1b2826b73ac1bf1a8a8fa`. All figures below are from the saved C2 aggregates. The current browser comparison has its own known-development cohort and release record. [V6 browser release](ML_V6_WEB_RELEASE.md)
 
 The held-out set contains 861 records in 813 designated groups. Macro-F1 is **0.904**, with 95% group-bootstrap interval **0.861–0.945** (300 percentile resamples, group unit, seed 42). Accuracy is 96.98%. This is historical single-source performance, not current scam-prevention effectiveness.
 
@@ -29,7 +29,7 @@ Selective coverage (higher/lower accepted, checking/unable abstained): 89.08%. A
 | transparent_rules | 0.330 |
 | Character-feature MLP, best early-stopped epoch | 0.862 |
 
-The deployed character LR C2 is the strongest deployable character LR in the bounded C search. Alternative feature families remain separate research comparisons, not hidden losers. The direct Unicode character runtime has parity/integrity and maintenance advantages. Three group-aware folds within train average 0.867. The neural alternative has 128,131 parameters and no mobile export claim. The learning curve uses one seed and cannot quantify full variability.
+The character LR C2, now used in the Android preview, was the strongest deployable character LR in this bounded C search. The direct Unicode character runtime has parity, integrity and maintenance advantages. Three group-aware folds within train average 0.867. The neural alternative has 128,131 parameters. Its evidence is limited to the development comparison. The learning curve uses one seed and cannot quantify full variability.
 
 ## Robustness and error interpretation
 
